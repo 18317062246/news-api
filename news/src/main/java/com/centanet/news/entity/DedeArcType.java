@@ -19,27 +19,35 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value="DedeArctype对象", description="")
-public class DedeArctype implements Serializable {
+@ApiModel(value="DedeArcType对象", description="文章栏目表")
+public class DedeArcType implements Serializable {
 
     private static final long serialVersionUID=1L;
 
+    @ApiModelProperty(value = "文章栏目ID")
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    private Integer topid;
+    @ApiModelProperty(value = "父栏目id")
+    private Integer topId;
 
-    private Integer sortrank;
+    @ApiModelProperty(value = "排序")
+    private Integer sortRank;
 
+    @ApiModelProperty(value = "栏目名称")
     private String typename;
 
-    private String typedir;
+    @ApiModelProperty(value = "栏目地址")
+    private String typeDir;
 
+    @ApiModelProperty(value = "城市")
     private String city;
 
+    @ApiModelProperty(value = "经纪人")
     @TableField("houseAgent")
     private String houseAgent;
 
+    @ApiModelProperty(value = "栏目位置，默认为空，取出左边和右侧栏 右侧设为right，百科设为baike")
     private String location;
 
 

@@ -1,6 +1,6 @@
 package com.centanet.news.service;
 
-import com.centanet.news.entity.DedeArctype;
+import com.centanet.news.entity.DedeArcType;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @author 邓天天
  * @since 2020-07-06
  */
-public interface IDedeArctypeService extends IService<DedeArctype> {
+public interface IDedeArcTypeService extends IService<DedeArcType> {
 
 }

@@ -1,6 +1,6 @@
 package com.centanet.news.mapper;
 
-import com.centanet.news.entity.DedeArctype;
+import com.centanet.news.entity.DedeArcType;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @author 邓天天
  * @since 2020-07-06
  */
-public interface DedeArctypeMapper extends BaseMapper<DedeArctype> {
+public interface DedeArcTypeMapper extends BaseMapper<DedeArcType> {
 
 }

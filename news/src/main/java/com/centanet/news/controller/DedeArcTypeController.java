@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2020-07-06
  */
 @RestController
-@RequestMapping("/news/dede-arctype")
-public class DedeArctypeController {
+@RequestMapping("/news/dede-arcType")
+public class DedeArcTypeController {
 
 }
 

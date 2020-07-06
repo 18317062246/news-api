@@ -1,8 +1,8 @@
 package com.centanet.news.service.impl;
 
-import com.centanet.news.entity.DedeArctype;
-import com.centanet.news.mapper.DedeArctypeMapper;
-import com.centanet.news.service.IDedeArctypeService;
+import com.centanet.news.entity.DedeArcType;
+import com.centanet.news.mapper.DedeArcTypeMapper;
+import com.centanet.news.service.IDedeArcTypeService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +15,6 @@ import org.springframework.stereotype.Service;
  * @since 2020-07-06
  */
 @Service
-public class DedeArctypeServiceImpl extends ServiceImpl<DedeArctypeMapper, DedeArctype> implements IDedeArctypeService {
+public class DedeArcTypeServiceImpl extends ServiceImpl<DedeArcTypeMapper, DedeArcType> implements IDedeArcTypeService {
 
 }
