@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2020-07-06
  */
 @RestController
-@RequestMapping("/news/dede-viewhistory")
-public class DedeViewhistoryController {
+@RequestMapping("/news/dede-viewHistory")
+public class DedeViewHistoryController {
 
 }
 

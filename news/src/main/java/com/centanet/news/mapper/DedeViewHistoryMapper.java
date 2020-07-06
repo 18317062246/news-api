@@ -1,6 +1,6 @@
 package com.centanet.news.mapper;
 
-import com.centanet.news.entity.DedeViewhistory;
+import com.centanet.news.entity.DedeViewHistory;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @author 邓天天
  * @since 2020-07-06
  */
-public interface DedeViewhistoryMapper extends BaseMapper<DedeViewhistory> {
+public interface DedeViewHistoryMapper extends BaseMapper<DedeViewHistory> {
 
 }

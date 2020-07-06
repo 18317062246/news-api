@@ -1,6 +1,6 @@
 package com.centanet.news.service;
 
-import com.centanet.news.entity.DedeViewhistory;
+import com.centanet.news.entity.DedeViewHistory;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @author 邓天天
  * @since 2020-07-06
  */
-public interface IDedeViewhistoryService extends IService<DedeViewhistory> {
+public interface IDedeViewHistoryService extends IService<DedeViewHistory> {
 
 }
