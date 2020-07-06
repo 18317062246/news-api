@@ -29,12 +29,15 @@ public class DedeArchives implements Serializable {
     private Integer id;
 
     @ApiModelProperty(value = "父文章id")
+    @TableField("typeid")
     private Integer typeId;
 
     @ApiModelProperty(value = "现在不用的字段")
+    @TableField("typeid2")
     private String typeId2;
 
     @ApiModelProperty(value = "排序字段")
+    @TableField("sortrank")
     private Integer sortRank;
 
     @ApiModelProperty(value = "类型 url表示跳转文章 content表示仅有内容")
@@ -53,12 +56,15 @@ public class DedeArchives implements Serializable {
     private String source;
 
     @ApiModelProperty(value = "缩列图")
+    @TableField("litpic")
     private String litPic;
 
     @ApiModelProperty(value = "发布时间戳")
+    @TableField("pubdate")
     private Integer pubDate;
 
     @ApiModelProperty(value = "更新时间戳")
+    @TableField("senddate")
     private Integer sendDate;
 
     @ApiModelProperty(value = "关键字")

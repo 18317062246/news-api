@@ -15,8 +15,8 @@ public class Result {
      * 这个字段用来判断当前返回的状态的。成功是true，失败是false
      */
     private boolean success;
-    private Integer resultCode;
-    private String message;
+    private Integer code;
+    private String msg;
     private Map<String,Object> data = new LinkedHashMap<>();
 
     private Result(){}
@@ -24,15 +24,15 @@ public class Result {
     public static Result ok(){
         Result result = new Result();
         result.success(true);
-        result.setResultCode(ResultCode.SUCCESS);
-        result.setMessage("操作成功");
+        result.setCode(ResultCode.SUCCESS);
+        result.setMsg("成功");
         return result;
     }
     public static Result error() {
         Result result = new Result();
         result.success(false);
-        result.setResultCode(ResultCode.ERROR);
-        result.setMessage("操作失败");
+        result.setCode(ResultCode.ERROR);
+        result.setMsg("操作失败");
         return result;
     }
 
@@ -42,12 +42,12 @@ public class Result {
         this.success = success;
         return this;
     }
-    public Result message(String message){
-        this.message = message;
+    public Result msg(String msg){
+        this.msg = msg;
         return this;
     }
-    public Result code(int resultCode){
-        this.resultCode = resultCode;
+    public Result code(int code){
+        this.code = code;
         return this;
     }
     public Result data(String key, Object value){

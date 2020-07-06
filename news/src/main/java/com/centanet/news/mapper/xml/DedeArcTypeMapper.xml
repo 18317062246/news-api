@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.centanet.news.mapper.DedeArcTypeMapper">
+    <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultType="com.centanet.news.entity.dto.ArcTypeDTO">
+        select id,typename as 'columnsName',typedir as 'url',location,topid
+        from dede_arctype
+        where city = #{cityEn}
+
+    </select>
 
 </mapper>
