@@ -18,21 +18,26 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value="DedeNewsrelated对象", description="")
-public class DedeNewsrelated implements Serializable {
+@ApiModel(value="DedeNewsRelated对象", description="")
+public class DedeNewsRelated implements Serializable {
 
     private static final long serialVersionUID=1L;
 
+    @ApiModelProperty(value = "主键id")
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    private Integer newsid;
+    @ApiModelProperty(value = "文章id")
+    private Integer newsId;
 
-    private String oid;
+    @ApiModelProperty(value = "楼盘id")
+    private String oId;
 
-    private String otype;
+    @ApiModelProperty(value = "楼盘类型")
+    private String oType;
 
-    private Integer pubdate;
+    @ApiModelProperty(value = "发布时间戳")
+    private Integer pubDate;
 
 
 }
