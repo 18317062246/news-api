@@ -19,44 +19,60 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value="DedeArchives对象", description="")
+@ApiModel(value="DedeArchives对象", description="文章相关信息")
 public class DedeArchives implements Serializable {
 
     private static final long serialVersionUID=1L;
 
+    @ApiModelProperty(value = "文章id")
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    private Integer typeid;
+    @ApiModelProperty(value = "父文章id")
+    private Integer typeId;
 
-    private String typeid2;
+    @ApiModelProperty(value = "现在不用的字段")
+    private String typeId2;
 
-    private Integer sortrank;
+    @ApiModelProperty(value = "排序字段")
+    private Integer sortRank;
 
+    @ApiModelProperty(value = "类型 url表示跳转文章 content表示仅有内容")
     private String flag;
 
+    @ApiModelProperty(value = "点击量")
     private Integer click;
 
+    @ApiModelProperty(value = "文章标题")
     private String title;
 
+    @ApiModelProperty(value = "文章作者")
     private String writer;
 
+    @ApiModelProperty(value = "文章来源")
     private String source;
 
-    private String litpic;
+    @ApiModelProperty(value = "缩列图")
+    private String litPic;
 
-    private Integer pubdate;
+    @ApiModelProperty(value = "发布时间戳")
+    private Integer pubDate;
 
-    private Integer senddate;
+    @ApiModelProperty(value = "更新时间戳")
+    private Integer sendDate;
 
+    @ApiModelProperty(value = "关键字")
     private String keywords;
 
+    @ApiModelProperty(value = "简介")
     private String description;
 
+    @ApiModelProperty(value = "标签")
     private String label;
 
+    @ApiModelProperty(value = "上下架1表示上架。0表示下架（相当于逻辑删除）")
     @TableField("Upper")
-    private Integer Upper;
+    private Integer upper;
 
 
 }
