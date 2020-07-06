@@ -18,19 +18,23 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value="DedeAddonarticle对象", description="")
-public class DedeAddonarticle implements Serializable {
+@ApiModel(value="DedeAddonArticle对象", description="文章内容")
+public class DedeAddonArticle implements Serializable {
 
     private static final long serialVersionUID=1L;
 
-    @TableId(value = "aid", type = IdType.AUTO)
+    @ApiModelProperty(value = "文章编号id")
+    @TableId(value = "aid", type = IdType.INPUT)
     private Integer aid;
 
-    private Integer typeid;
+    @ApiModelProperty(value = "文章栏目id")
+    private Integer typeId;
 
+    @ApiModelProperty(value = "文章内容")
     private String body;
 
-    private String redirecturl;
+    @ApiModelProperty(value = "跳转URL")
+    private String redirectUrl;
 
 
 }

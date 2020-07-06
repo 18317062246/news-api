@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/news/dede-addonarticle")
-public class DedeAddonarticleController {
+public class DedeAddonArticleController {
 
 }
 
