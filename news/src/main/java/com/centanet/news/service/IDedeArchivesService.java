@@ -1,5 +1,6 @@
 package com.centanet.news.service;
 
+import com.centanet.common.Result;
 import com.centanet.news.entity.DedeArchives;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.centanet.news.entity.dto.ArchivesDTO;
@@ -16,6 +17,11 @@ import java.util.List;
  * @since 2020-07-06
  */
 public interface IDedeArchivesService extends IService<DedeArchives> {
-    List<ArchivesDTO> listArchivesByCondition(ArchivesVO archivesVO);
+    /**
+     * 业务逻辑都应该写在service里面。不要写在controller里面
+     * @param archivesVO
+     * @return
+     */
+    Result listArchivesByCondition(ArchivesVO archivesVO);
 
 }

@@ -50,8 +50,7 @@ public class DedeArchivesController {
             return Result.error().msg("平台不支持");
         }
 
-
-        return Result.ok().machineName().data("Result:",dedeArchivesService.listArchivesByCondition(archivesVO));
+        return dedeArchivesService.listArchivesByCondition(archivesVO);
     }
 
 }

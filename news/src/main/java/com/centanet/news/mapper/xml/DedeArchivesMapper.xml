@@ -7,7 +7,42 @@
         a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
-        where b.city = 'tj' and b.id = 1013
+        where
+        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='heb' or cityEn=='sy'">
+            (b.city = #{cityEn} or b.city = 'dss')
+        </if>
+        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='heb' and cityEn!='sy'">
+            b.city = #{cityEn}
+        </if>
+        <if test="typeId !=null">
+            and b.id = #{typeId}
+        </if>
+        <if test="title != null">
+            and a.title like concat('%',#{title},'%')
+        </if>
+        <if test="source != null">
+            and a.source like concat('%',#{source},'%')
+        </if>
+        <if test="writer != null">
+            and a.writer like concat('%',#{source},'%')
+        </if>
+        <if test="description != null">
+            and a.description like concat('%',#{description},'%')
+        </if>
+        order by
+        case #{order}
+            when 1 then a.senddate
+            when 2 then a.click
+            when 3 then a.sortrank
+            else a.pubdate
+        end
+        <if test="isDesc == 1">
+            desc
+        </if>
+        <if test="isDesc != 1">
+            asc
+        </if>
+
     </select>
 
 </mapper>

@@ -45,12 +45,12 @@ public class ArchivesVO {
      *
      */
 
-    private Long page;
+    private Integer page;
 
     /** 页面大小 **（分页功能参数之一）** 默认值15
      *
      */
-    private Long pageSize;
+    private Integer pageSize;
 
     /**
     *  上下架状态参数。（默认值等于1）（1是上架） 默认值1

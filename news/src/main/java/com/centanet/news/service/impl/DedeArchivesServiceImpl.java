@@ -1,5 +1,6 @@
 package com.centanet.news.service.impl;
 
+import com.centanet.common.Result;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.ArchivesDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
@@ -8,6 +9,7 @@ import com.centanet.news.service.IDedeArchivesService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -22,7 +24,63 @@ import java.util.List;
 public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, DedeArchives> implements IDedeArchivesService {
 
     @Override
-    public List<ArchivesDTO> listArchivesByCondition(ArchivesVO archivesVO) {
-        return this.baseMapper.listArchivesByCondition(archivesVO);
+    public Result listArchivesByCondition(ArchivesVO archivesVO) {
+        /**
+         * 设置分页参数
+         * 默认page=1，pagesize=15，order=0,isdesc=1 upper默认值是1
+         */
+        if (archivesVO.getPage() == null) {
+            archivesVO.setPage(1);
+        }
+        if (archivesVO.getPageSize() == null) {
+            archivesVO.setPageSize(15);
+        }
+        if (archivesVO.getOrder() == null) {
+            archivesVO.setOrder(1);
+        }
+        if (archivesVO.getIsDesc() == null) {
+            archivesVO.setIsDesc(1);
+        }
+        if (archivesVO.getUpper() == null) {
+            archivesVO.setUpper(1);
+        }
+
+        // 不分页直接查询，这样会浪费数据库性能。但是我没想好如何在数据库查询已经分了也页的情况获取总条数
+        List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
+        // 总条数
+        int total = list.size();
+        int pageSize = archivesVO.getPageSize();
+        // 总页数
+        int pageTotal = 1;
+        if (total%pageSize !=0) {
+            pageTotal = (total/pageSize) + 1;
+        }
+        if (total%pageSize ==0) {
+            pageTotal = (total/pageSize);
+        }
+
+        /**
+         * 获取指定页的数据
+         */
+        if (archivesVO.getPage() < 1){
+            archivesVO.setPage(1);
+        }
+        if (archivesVO.getPage() > pageTotal) {
+            archivesVO.setPage(pageTotal);
+        }
+        // 获取自定页数据
+        List<ArchivesDTO> listTemp = new ArrayList<>();
+        int page = archivesVO.getPage();
+
+        if (total != 0) {
+            for (int i = (page-1)*pageSize; i< (Math.min(page * pageSize, total)); i++) {
+                listTemp.add(list.get(i));
+            }
+        }
+
+
+
+        return Result.ok().machineName().data("Result:",listTemp)
+                .total(total).data("pageTotal",pageTotal);
     }
 }
