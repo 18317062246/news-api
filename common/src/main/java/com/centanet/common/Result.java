@@ -2,8 +2,10 @@ package com.centanet.common;
 
 import lombok.Data;
 
+import java.net.UnknownHostException;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.net.InetAddress;
 
 /**
  * @author wbdengtt
@@ -18,6 +20,8 @@ public class Result {
     private Integer code;
     private String msg;
     private Map<String,Object> data = new LinkedHashMap<>();
+    private Integer total;
+    private String machineName;
 
     private Result(){}
 
@@ -50,6 +54,10 @@ public class Result {
         this.code = code;
         return this;
     }
+    public Result total(int total) {
+        this.total = total;
+        return this;
+    }
     public Result data(String key, Object value){
         this.data.put(key, value);
         return this;
@@ -58,5 +66,16 @@ public class Result {
         this.setData(map);
         return this;
     }
+
+    public Result machineName(){
+        try {
+            this.machineName = InetAddress.getLocalHost().getHostName();
+
+        } catch (UnknownHostException e) {
+            e.printStackTrace();
+        }
+        return this;
+    }
+
 
 }

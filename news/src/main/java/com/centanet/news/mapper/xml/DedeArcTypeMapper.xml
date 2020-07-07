@@ -1,11 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.centanet.news.mapper.DedeArcTypeMapper">
-    <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultType="com.centanet.news.entity.dto.ArcTypeDTO">
+
+    <resultMap id="ArcTypeDTOMap" type="com.centanet.news.entity.dto.ArcTypeDTO">
+        <id property="id" column="id"/>
+        <result property="columnsName" column="columnsName"/>
+        <result property="url" column="url"/>
+        <result property="location" column="location"/>
+        <result property="topId" column="topid"/>
+        <collection property="childList" ofType="com.centanet.news.entity.dto.ArcTypeDTO">
+            <id property="id" column="bid"/>
+            <result property="columnsName" column="bcolumnsName"/>
+            <result property="url" column="burl"/>
+            <result property="location" column="blocation"/>
+            <result property="topId" column="btopid"/>
+        </collection>
+    </resultMap>
+
+    <select id="listArcType0" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultType="com.centanet.news.entity.dto.ArcTypeDTO">
         select id,typename as 'columnsName',typedir as 'url',location,topid
         from dede_arctype
-        where city = #{cityEn}
+        where
+        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='heb' or cityEn=='sy'">
+            (city = #{cityEn} or city = 'dss')
+        </if>
+        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='heb' and cityEn!='sy'">
+            city = #{cityEn}
+        </if>
+        <if test="id !=null">
+            and topid = #{id}
+        </if>
+        <if test="agent !=null and agent !=''">
+            and houseAgent = #{agent}
+        </if>
+        <if test="location ==null or location ==''">
+            and (location = 'right' or location is null)
+        </if>
+        <if test="location !=null and location !=''">
+            and location = #{location}
+        </if>
 
+    </select>
+
+    <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultMap="ArcTypeDTOMap">
+        select a.id,a.typename as 'columnsName',a.typedir as 'url',a.location,a.topid ,
+        b.id as 'bid',b.typename as 'bcolumnsName',b.typedir as 'burl',b.location as 'blocation',
+        b.topid as 'btopid'
+        from
+        dede_arctype a
+        left join  dede_arctype b on b.topid = a.id
+        where
+        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='heb' or cityEn=='sy'">
+            (a.city = #{cityEn} or a.city = 'dss')
+        </if>
+        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='heb' and cityEn!='sy'">
+            a.city = #{cityEn}
+        </if>
+        <if test="id !=null">
+            and a.topid = #{id}
+        </if>
+        <if test="agent !=null and agent !=''">
+            and a.houseAgent = #{agent}
+        </if>
+        <if test="location ==null or location ==''">
+            and (a.location = 'right' or a.location is null)
+        </if>
+        <if test="location !=null and location !=''">
+            and a.location = #{location}
+        </if>
     </select>
 
 </mapper>

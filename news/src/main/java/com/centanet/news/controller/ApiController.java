@@ -1,6 +1,7 @@
 package com.centanet.news.controller;
 
 import com.centanet.common.Result;
+import com.centanet.news.entity.dto.ArcTypeDTO;
 import com.centanet.news.entity.vo.ArcTypeVO;
 import com.centanet.news.helpper.PlatformSupportHelper;
 import com.centanet.news.service.IDedeArcTypeService;
@@ -11,34 +12,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.List;
 
 /**
  * @Author: wbdengtt
  * @Date: 2020/7/6 15:17
  */
 @RestController
-@RequestMapping("/api")
 public class ApiController {
 
-    @Autowired
-    private IDedeArcTypeService dedeArcTypeService;
 
-    /**
-     * 资讯类型接口
-     * @return
-     */
-    @GetMapping("getcolumnlist")
-    public Result getColumnList(ArcTypeVO arcTypeVO) {
-        if (arcTypeVO.getPlatform() == null || arcTypeVO.getPlatform() == null) {
-            return Result.error().msg("参数错误");
-        }
-        // 如果平台不支持
-        if (!PlatformSupportHelper.isPlatformSupport(arcTypeVO.getPlatform())) {
-            return Result.error().msg("平台不支持");
-        }
-        System.out.println("API controller没有出错");
-        return Result.ok().data("Result:",dedeArcTypeService.listArcType(arcTypeVO));
-    }
 
     /**
      * 获取文章列表接口
