@@ -1,0 +1,76 @@
+package com.centanet.news.entity.dto;
+
+import lombok.Data;
+
+/**
+ * @Author: wbdengtt
+ * @Date: 2020/7/7 14:10
+ */
+@Data
+public class ArchivesDTO {
+    /**
+     * 文章id
+     */
+    private Integer id;
+
+    /**
+     * 标题
+     */
+    private String title;
+
+    /**
+     * 来源
+     */
+    private String source;
+
+    /**
+     * 作者
+     */
+    private String writer;
+
+    /**
+     * 时间
+     */
+    private Integer pubDate;
+
+    /**
+     * 简介
+     */
+    private String description;
+
+    /**
+     * 图片地址
+     */
+    private String litpic;
+
+    /**
+     * 点击量
+     */
+    private Integer click;
+
+    /**
+     * 新闻标签
+     */
+    private String label;
+
+    /**
+     * 栏目id
+     */
+    private Integer typeid;
+
+    /**
+     * 栏目名称
+     */
+    private String typename;
+
+    /**
+     * 栏目地址，栏目表的数据
+     */
+    private String typedir;
+
+    /**
+     * 经纪人
+     */
+    private String houseAgent;
+
+}

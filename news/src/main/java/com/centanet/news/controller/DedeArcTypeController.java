@@ -36,7 +36,7 @@ public class DedeArcTypeController {
      */
     @GetMapping("/api/getcolumnlist")
     public Result getColumnList(ArcTypeVO arcTypeVO) {
-        if (arcTypeVO.getPlatform() == null || arcTypeVO.getPlatform() == null) {
+        if (arcTypeVO.getPlatform() == null || arcTypeVO.getCityEn() == null) {
             return Result.error().msg("参数错误");
         }
         // 如果平台不支持

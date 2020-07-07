@@ -1,10 +1,14 @@
 package com.centanet.news.service.impl;
 
 import com.centanet.news.entity.DedeArchives;
+import com.centanet.news.entity.dto.ArchivesDTO;
+import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.mapper.DedeArchivesMapper;
 import com.centanet.news.service.IDedeArchivesService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * <p>
@@ -17,4 +21,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, DedeArchives> implements IDedeArchivesService {
 
+    @Override
+    public List<ArchivesDTO> listArchivesByCondition(ArchivesVO archivesVO) {
+        return this.baseMapper.listArchivesByCondition(archivesVO);
+    }
 }

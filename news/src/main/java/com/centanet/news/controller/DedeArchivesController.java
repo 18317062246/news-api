@@ -2,6 +2,8 @@ package com.centanet.news.controller;
 
 
 import com.centanet.common.Result;
+import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.helpper.PlatformSupportHelper;
 import com.centanet.news.service.IDedeArchivesService;
 import net.bytebuddy.asm.Advice;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +36,22 @@ public class DedeArchivesController {
     @ResponseBody
     public Result listArchives(){
         return Result.ok().data("item",dedeArchivesService.getById(280));
+    }
+
+    @GetMapping("getnewslist")
+    @ResponseBody
+    public Result getNewsList(ArchivesVO archivesVO) {
+        // 老规矩 平台和参数这两个参数必须有
+        if (archivesVO.getPlatform() == null || archivesVO.getCityEn() == null) {
+            return Result.error().msg("参数错误");
+        }
+        // 如果平台不支持
+        if (!PlatformSupportHelper.isPlatformSupport(archivesVO.getPlatform())) {
+            return Result.error().msg("平台不支持");
+        }
+
+
+        return Result.ok().machineName().data("Result:",dedeArchivesService.listArchivesByCondition(archivesVO));
     }
 
 }

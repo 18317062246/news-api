@@ -2,6 +2,10 @@ package com.centanet.news.mapper;
 
 import com.centanet.news.entity.DedeArchives;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.centanet.news.entity.dto.ArchivesDTO;
+import com.centanet.news.entity.vo.ArchivesVO;
+
+import java.util.List;
 
 /**
  * <p>
@@ -12,5 +16,13 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @since 2020-07-06
  */
 public interface DedeArchivesMapper extends BaseMapper<DedeArchives> {
+    /**
+     * 多条件查询。没有分页操作。等查出来程序处理
+     * 查询条件包括： typeId，title（模糊匹配） source（模糊匹配）
+     * Writer（模糊匹配） description（模糊匹配）
+     * @param archivesVO
+     * @return
+     */
+    List<ArchivesDTO> listArchivesByCondition(ArchivesVO archivesVO);
 
 }
