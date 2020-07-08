@@ -14,72 +14,86 @@ public class ToViewArchivesDTO {
     /**
      * 文章id
      */
+    @JsonProperty("Id")
     private Integer id;
 
     /**
      * 标题
      */
+    @JsonProperty("Title")
     private String title;
 
     /**
      * 来源
      */
+    @JsonProperty("Source")
     private String source;
 
     /**
      * 作者
      */
+    @JsonProperty("Writer")
     private String writer;
 
     /**
      * 时间
      */
+    @JsonProperty("PublishDate")
     private Integer pubDate;
 
     /**
      * 简介
      */
+    @JsonProperty("Description")
     private String description;
 
     /**
      * 图片地址
      */
+    @JsonProperty("LitPic")
     private String litPic;
 
     /**
      * 点击量
      */
+    @JsonProperty("Click")
     private Integer click;
 
     /**
      * 新闻标签
      * 实际要的是个标签列表。需要进行转换
      */
+    @JsonProperty("LabelList")
     private List<String> labelList;
 
     /**
      * 栏目id
      */
+    @JsonProperty("TypeID")
     private Integer typeId;
 
     /**
      * 栏目名称
      */
+    @JsonProperty("TypeName")
     private String typename;
 
     /**
      * 栏目地址，栏目表的数据
      */
+    @JsonProperty("TypeDir")
     private String typeDir;
 
     /**
      * 经纪人
      */
+    @JsonProperty("HouseAgent")
     private String houseAgent;
 
     /**
      * 地址，需要手动拼接 **bj/detail/18682.html(城市/detail/文章id.html)**
      */
+    @JsonProperty("Filename")
     private String filename;
 
     /**

@@ -50,10 +50,10 @@
         dede_arctype a
         left join  dede_arctype b on b.topid = a.id
         where
-        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='heb' or cityEn=='sy'">
+        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
             (a.city = #{cityEn} or a.city = 'dss')
         </if>
-        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='heb' and cityEn!='sy'">
+        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
             a.city = #{cityEn}
         </if>
         <if test="id !=null">

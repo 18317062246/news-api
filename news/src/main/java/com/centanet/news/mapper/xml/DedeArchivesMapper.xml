@@ -9,10 +9,10 @@
         INNER JOIN dede_arctype b on b.id = a.typeid
         inner join dede_addonarticle c on c.aid = a.id
         where
-        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='heb' or cityEn=='sy'">
+        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
             (b.city = #{cityEn} or b.city = 'dss')
         </if>
-        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='heb' and cityEn!='sy'">
+        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
             b.city = #{cityEn}
         </if>
         <if test="platform == 'wechat'">

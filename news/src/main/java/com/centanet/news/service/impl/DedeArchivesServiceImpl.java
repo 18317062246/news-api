@@ -5,8 +5,10 @@ import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.ArchivesDTO;
 import com.centanet.news.entity.dto.NewsContentDTO;
 import com.centanet.news.entity.dto.ToViewArchivesDTO;
+import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
+import com.centanet.news.helpper.TranslateNewsContentDTOHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
 import com.centanet.news.service.IDedeArchivesService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -97,8 +99,20 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
     @Override
     public Result getNewsContentById(Integer id) {
+        /**
+         * id 精准查询其实应该是只有一个值
+         */
         List<NewsContentDTO> newsContentDTO = this.baseMapper.getNewsContentById(id);
-        return Result.ok().data("items",newsContentDTO);
+        if (newsContentDTO.size() == 0) {
+            return Result.ok().msg("这个id没有对应的数据");
+        }
+        /**
+         * 漫天过海，偷梁换柱
+         */
+
+        ToViewNewsContentDTO toViewNewsContentDTO = new ToViewNewsContentDTO();
+        TranslateNewsContentDTOHelper.translate(newsContentDTO.get(0),toViewNewsContentDTO);
+        return Result.ok().data("items",toViewNewsContentDTO);
     }
 
     @Override

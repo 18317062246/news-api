@@ -3,6 +3,8 @@ package com.centanet.news.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -25,17 +27,22 @@ public class DedeNewsRelated implements Serializable {
 
     @ApiModelProperty(value = "主键id")
     @TableId(value = "id", type = IdType.AUTO)
+    @JsonProperty("Id")
     private Integer id;
 
+    @JsonProperty("newsid")
     @ApiModelProperty(value = "文章id")
     private Integer newsId;
 
+    @JsonProperty("oid")
     @ApiModelProperty(value = "楼盘id")
     private String oId;
 
+    @JsonProperty("otype")
     @ApiModelProperty(value = "楼盘类型")
     private String oType;
 
+    @JsonProperty("pubdate")
     @ApiModelProperty(value = "发布时间戳")
     private Integer pubDate;
 
