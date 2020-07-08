@@ -3,6 +3,7 @@ package com.centanet.news.service.impl;
 import com.centanet.common.Result;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.ArchivesDTO;
+import com.centanet.news.entity.dto.NewsContentDTO;
 import com.centanet.news.entity.dto.ToViewArchivesDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
@@ -92,5 +93,11 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         return Result.ok().machineName().data("Result:",toViewArchivesDTOList)
                 .total(total).data("pageTotal",pageTotal);
+    }
+
+    @Override
+    public Result getNewsContentById(Integer id) {
+        List<NewsContentDTO> newsContentDTO = this.baseMapper.getNewsContentById(id);
+        return Result.ok().data("items",newsContentDTO);
     }
 }

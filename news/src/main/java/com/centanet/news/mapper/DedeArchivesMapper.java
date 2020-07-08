@@ -3,6 +3,7 @@ package com.centanet.news.mapper;
 import com.centanet.news.entity.DedeArchives;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.centanet.news.entity.dto.ArchivesDTO;
+import com.centanet.news.entity.dto.NewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 
 import java.util.List;
@@ -24,5 +25,13 @@ public interface DedeArchivesMapper extends BaseMapper<DedeArchives> {
      * @return
      */
     List<ArchivesDTO> listArchivesByCondition(ArchivesVO archivesVO);
+
+    /**
+     * 对应接口https://news.centanet.com/api/getnewscontent
+     * 根据id获取 资讯详情
+     * @param id
+     * @return
+     */
+    List<NewsContentDTO> getNewsContentById(Integer id);
 
 }

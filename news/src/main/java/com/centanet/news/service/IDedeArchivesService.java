@@ -24,4 +24,11 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      */
     Result listArchivesByCondition(ArchivesVO archivesVO);
 
+    /**
+     * 根据id查询文章内容 对应接口https://news.centanet.com/api/getnewscontent
+     * @param id
+     * @return
+     */
+    Result getNewsContentById(Integer id);
+
 }

@@ -5,6 +5,7 @@ import lombok.Data;
 /**
  * @Author: wbdengtt
  * @Date: 2020/7/7 14:10
+ * 为接口 https://news.centanet.com /api /getnewslist 服务
  */
 @Data
 public class ArchivesDTO {

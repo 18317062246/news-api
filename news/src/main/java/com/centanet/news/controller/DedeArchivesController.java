@@ -5,13 +5,10 @@ import com.centanet.common.Result;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.helpper.PlatformSupportHelper;
 import com.centanet.news.service.IDedeArchivesService;
+import com.sun.org.glassfish.gmbal.ParameterNames;
 import net.bytebuddy.asm.Advice;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -51,6 +48,16 @@ public class DedeArchivesController {
         }
 
         return dedeArchivesService.listArchivesByCondition(archivesVO);
+    }
+
+    @GetMapping("getnewscontent")
+    @ResponseBody
+    public Result getNewsContent(@RequestParam("cityen")String city,@RequestParam("paltform") String platform, @RequestParam("newsid") Integer id) {
+        // 如果平台不支持
+        if (!PlatformSupportHelper.isPlatformSupport(platform)) {
+            return Result.error().msg("平台不支持");
+        }
+        return dedeArchivesService.getNewsContentById(id);
     }
 
 }

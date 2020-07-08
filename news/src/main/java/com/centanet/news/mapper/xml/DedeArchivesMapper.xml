@@ -48,5 +48,37 @@
         </if>
 
     </select>
+    <resultMap id="NewsContentDTOMap" type="com.centanet.news.entity.dto.NewsContentDTO">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="pubdate" property="pubdate"/>
+        <result column="body" property="body"/>
+        <result column="redirecturl" property="redirecturl"/>
+        <result column="source" property="source"/>
+        <result column="winter" property="winter"/>
+        <result column="description" property="description"/>
+        <result column="typename" property="typename"/>
+        <result column="typeid" property="typeid"/>
+        <result column="litpic" property="litpic"/>
+        <result column="houseAgent" property="houseAgent"/>
+        <result column="flag" property="flag"/>
+        <collection property="newsRelated" ofType="com.centanet.news.entity.DedeNewsRelated">
+            <id column="did" property="id"/>
+            <result column="newsid" property="newsId"/>
+            <result column="oid" property="oId"/>
+            <result column="otype" property="oType"/>
+            <result column="dpubDate" property="pubDate"/>
+        </collection>
+    </resultMap>
+    <select id="getNewsContentById" parameterType="Integer" resultMap="NewsContentDTOMap">
+        select
+        a.id,a.title,a.pubdate,c.body,c.redirecturl,a.source,a.writer,a.description,b.typename,a.typeid,a.litpic,b.houseAgent,a.flag,
+        d.id as 'did',d.newsid,d.oid,d.otype,d.pubdate as 'dpubDate'
+        from dede_archives a
+        INNER JOIN dede_addonarticle c on a.id = c.aid
+        INNER JOIN dede_arctype b on b.id = a.typeid
+        left JOIN dede_newsrelated d on d.newsid = a.id
+        where a.id = #{id}
+    </select>
 
 </mapper>
