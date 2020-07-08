@@ -21,10 +21,10 @@
         select id,typename as 'columnsName',typedir as 'url',location,topid
         from dede_arctype
         where
-        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='heb' or cityEn=='sy'">
+        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
             (city = #{cityEn} or city = 'dss')
         </if>
-        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='heb' and cityEn!='sy'">
+        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
             city = #{cityEn}
         </if>
         <if test="id !=null">
