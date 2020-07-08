@@ -1,5 +1,6 @@
 package com.centanet.common;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.net.UnknownHostException;
@@ -16,12 +17,20 @@ public class Result {
     /**
      * 这个字段用来判断当前返回的状态的。成功是true，失败是false
      */
+    @JsonProperty("Success")
     private boolean success;
+    @JsonProperty("Code")
     private Integer code;
+    @JsonProperty("Msg")
     private String msg;
+    @JsonProperty("Result")
     private Map<String,Object> data = new LinkedHashMap<>();
+    @JsonProperty("Total")
     private Integer total;
+    @JsonProperty("Machine")
     private String machineName;
+    @JsonProperty("Elapsed")
+    private Integer elapsed;
 
     private Result(){}
 
@@ -74,6 +83,11 @@ public class Result {
         } catch (UnknownHostException e) {
             e.printStackTrace();
         }
+        return this;
+    }
+
+    public Result elapsed(Integer elapsed) {
+        this.elapsed = elapsed;
         return this;
     }
 
