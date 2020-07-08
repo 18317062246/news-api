@@ -1,0 +1,72 @@
+package com.centanet.news.helpper;
+
+import com.centanet.news.entity.dto.ArchivesDTO;
+import com.centanet.news.entity.dto.ToViewArchivesDTO;
+import org.springframework.beans.BeanUtils;
+
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * @Author: wbdengtt
+ * @Date: 2020/7/8 8:56
+ * 作用是为了转化 ArchivesDTO为ToViewArchivesDTO
+ */
+public class TranslateArchivesDTOHelper {
+
+    /**
+     * label转换成labelList
+     */
+    public static List<String> translateLabel(String label) {
+        List<String> labelList = Arrays.asList(label.split(",;"));
+        return labelList;
+    }
+    /**
+     * filename 地址拼接
+     */
+    public static String translateFilename(String city,Integer aid) {
+        StringBuilder sb = new StringBuilder(city);
+        sb.append("/detail/").append(aid).append(".html");
+        return sb.toString();
+    }
+
+    public static void translate(ArchivesDTO archivesDTO, ToViewArchivesDTO toViewArchivesDTO) {
+        BeanUtils.copyProperties(archivesDTO,toViewArchivesDTO);
+        /**
+         * filename这个属性需要手动转换
+         */
+        toViewArchivesDTO.setFilename(TranslateArchivesDTOHelper.translateFilename(archivesDTO.getCity(),archivesDTO.getId()));
+        /**
+         * labelList也需要手动转换
+         */
+        if (archivesDTO.getLabel() != null) {
+            toViewArchivesDTO.setLabelList(TranslateArchivesDTOHelper.translateLabel(archivesDTO.getLabel()));
+        }
+        /**
+         * 数据库是非空属性。不用空置校验
+         */
+        toViewArchivesDTO.setPublishDate(archivesDTO.getPubDate());
+        /**
+         * 数据库是非空属性，不需要空值校验
+         */
+        toViewArchivesDTO.setFullTitle(archivesDTO.getTitle());
+
+        /**
+         * litPic也要手动转
+         */
+        if (archivesDTO.getLitpic()!=null) {
+            toViewArchivesDTO.setLitPic(archivesDTO.getLitpic());
+        }
+        /**
+         * typeId手动转
+         */
+        toViewArchivesDTO.setTypeId(archivesDTO.getTypeid());
+
+        /**
+         * typeDir手动转
+         */
+        toViewArchivesDTO.setTypeDir(archivesDTO.getTypedir());
+
+
+    }
+}

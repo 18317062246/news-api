@@ -3,7 +3,9 @@ package com.centanet.news.service.impl;
 import com.centanet.common.Result;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.ArchivesDTO;
+import com.centanet.news.entity.dto.ToViewArchivesDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.helpper.TranslateArchivesDTOHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
 import com.centanet.news.service.IDedeArchivesService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -78,9 +80,17 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             }
         }
 
+        /**
+         * 漫天过海，进行转换
+         */
+        List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
+        for (int i= 0; i<listTemp.size();i++) {
+            ToViewArchivesDTO toViewArchivesDTO = new ToViewArchivesDTO();
+            TranslateArchivesDTOHelper.translate(listTemp.get(i),toViewArchivesDTO);
+            toViewArchivesDTOList.add(toViewArchivesDTO);
+        }
 
-
-        return Result.ok().machineName().data("Result:",listTemp)
+        return Result.ok().machineName().data("Result:",toViewArchivesDTOList)
                 .total(total).data("pageTotal",pageTotal);
     }
 }

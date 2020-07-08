@@ -73,4 +73,9 @@ public class ArchivesDTO {
      */
     private String houseAgent;
 
+    /**
+     * 城市
+     */
+    private String city;
+
 }

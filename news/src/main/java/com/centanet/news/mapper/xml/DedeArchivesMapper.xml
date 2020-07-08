@@ -4,15 +4,19 @@
 
     <select id="listArchivesByCondition" parameterType="com.centanet.news.entity.vo.ArchivesVO" resultType="com.centanet.news.entity.dto.ArchivesDTO">
         select a.id,a.title,a.source,a.writer,a.pubdate ,a.description,a.litpic,
-        a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent
+        a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent,b.city
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
+        inner join dede_addonarticle c on c.aid = a.id
         where
         <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='heb' or cityEn=='sy'">
             (b.city = #{cityEn} or b.city = 'dss')
         </if>
         <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='heb' and cityEn!='sy'">
             b.city = #{cityEn}
+        </if>
+        <if test="platform == 'wechat'">
+            and c.redirecturl = ''
         </if>
         <if test="typeId !=null">
             and b.id = #{typeId}
