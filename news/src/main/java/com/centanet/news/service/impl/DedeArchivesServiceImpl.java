@@ -100,4 +100,9 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         List<NewsContentDTO> newsContentDTO = this.baseMapper.getNewsContentById(id);
         return Result.ok().data("items",newsContentDTO);
     }
+
+    @Override
+    public Integer addClick(Integer id) {
+        return this.baseMapper.addClick(id);
+    }
 }

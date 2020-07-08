@@ -81,4 +81,8 @@
         where a.id = #{id}
     </select>
 
+    <update id="addClick" parameterType="Integer">
+        update dede_archives set click = click+1 where id = #{id}
+    </update>
+
 </mapper>

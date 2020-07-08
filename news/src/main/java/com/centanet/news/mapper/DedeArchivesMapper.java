@@ -34,4 +34,11 @@ public interface DedeArchivesMapper extends BaseMapper<DedeArchives> {
      */
     List<NewsContentDTO> getNewsContentById(Integer id);
 
+    /**
+     * 添加点击量+1
+     * @param id 输入文章的id
+     * @return 受影响的条数
+     */
+    Integer addClick(Integer id);
+
 }

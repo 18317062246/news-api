@@ -31,4 +31,11 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      */
     Result getNewsContentById(Integer id);
 
+    /**
+     * 点击量+1
+     * @param id 文章参数
+     * @return 受影响的条数
+     */
+    Integer addClick(Integer id);
+
 }

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.centanet.news.mapper.DedeViewHistoryMapper">
-
+    <insert id="addNewsVisit" parameterType="com.centanet.news.entity.vo.ViewHistoryVO">
+        INSERT into
+        dede_viewhistory(HistoryValue,CityEn,AppName,HistorytUrl,Referer)
+        VALUES(
+        #{newsId},#{cityEn},#{platform},#{url},#{referer}
+        )
+    </insert>
 </mapper>
