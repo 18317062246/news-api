@@ -30,7 +30,7 @@ public class Result {
     @JsonProperty("Machine")
     private String machineName;
     @JsonProperty("Elapsed")
-    private Integer elapsed;
+    private Long elapsed;
 
     private Result(){}
 
@@ -86,7 +86,7 @@ public class Result {
         return this;
     }
 
-    public Result elapsed(Integer elapsed) {
+    public Result elapsed(Long elapsed) {
         this.elapsed = elapsed;
         return this;
     }

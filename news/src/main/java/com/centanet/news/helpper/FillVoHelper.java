@@ -1,5 +1,6 @@
 package com.centanet.news.helpper;
 
+import com.centanet.news.entity.vo.ArcTypeVO;
 import com.centanet.news.entity.vo.ArchivesVO;
 
 import java.util.Map;
@@ -86,6 +87,20 @@ public class FillVoHelper {
          */
         if (paramMap.get("isdesc") != null) {
             archivesVO.setIsDesc(Integer.valueOf(paramMap.get("isdesc")));
+        }
+    }
+
+    public static void FillArcTypeVO(Map<String,String> paramMap, ArcTypeVO arcTypeVO){
+        arcTypeVO.setCityEn(paramMap.get("cityen"));
+        arcTypeVO.setPlatform(paramMap.get("platform"));
+        if (paramMap.get("id") != null) {
+            arcTypeVO.setId(Integer.valueOf(paramMap.get("id")));
+        }
+        if (paramMap.get("agent") != null) {
+            arcTypeVO.setAgent(paramMap.get("agent"));
+        }
+        if (paramMap.get("location") != null) {
+            arcTypeVO.setLocation(paramMap.get("location"));
         }
     }
 }

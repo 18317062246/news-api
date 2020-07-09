@@ -1,5 +1,6 @@
 package com.centanet.news.service.impl;
 
+import com.centanet.common.Result;
 import com.centanet.news.entity.DedeArcType;
 import com.centanet.news.entity.dto.ArcTypeDTO;
 import com.centanet.news.entity.vo.ArcTypeVO;
@@ -22,8 +23,22 @@ import java.util.List;
 public class DedeArcTypeServiceImpl extends ServiceImpl<DedeArcTypeMapper, DedeArcType> implements IDedeArcTypeService {
 
     @Override
-    public List<ArcTypeDTO> listArcType(ArcTypeVO arcTypeVO) {
-        System.out.println("serviceImpl也被正确调用");
-        return this.baseMapper.listArcType(arcTypeVO);
+    public Result listArcType(ArcTypeVO arcTypeVO) {
+
+
+        /**
+         * 那个节点结构最多只有三级 一级和二级，和三级
+         * 而且0是顶级节点。那就是说我从0开始。应该是能够捕获全部的
+         * 如果给我的id为空。我就从0开始。不为空正常
+         */
+        if (arcTypeVO.getId() == null){
+            arcTypeVO.setId(0);
+        }
+        Long start = System.currentTimeMillis();
+        List<ArcTypeDTO> list = this.baseMapper.listArcType(arcTypeVO);
+        Long usedTime = System.currentTimeMillis() - start;
+        return Result.ok().data("items",list).msg("操作成功").machineName().total(list.size()).elapsed(usedTime);
+
+
     }
 }

@@ -1,5 +1,6 @@
 package com.centanet.news.service;
 
+import com.centanet.common.Result;
 import com.centanet.news.entity.DedeArcType;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.centanet.news.entity.dto.ArcTypeDTO;
@@ -21,6 +22,6 @@ public interface IDedeArcTypeService extends IService<DedeArcType> {
      * @param arcTypeVO
      * @return
      */
-    List<ArcTypeDTO> listArcType(ArcTypeVO arcTypeVO);
+    Result listArcType(ArcTypeVO arcTypeVO);
 
 }

@@ -4,15 +4,16 @@ package com.centanet.news.controller;
 import com.centanet.common.Result;
 import com.centanet.news.entity.dto.ArcTypeDTO;
 import com.centanet.news.entity.vo.ArcTypeVO;
-import com.centanet.news.helpper.PlatformSupportHelper;
+import com.centanet.news.helpper.FillVoHelper;
+import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArcTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -35,17 +36,19 @@ public class DedeArcTypeController {
      * 2020年7月7日13:28:55 已经完工。但是我的返回格式可能有问题。我看目前的是多级格式，一程接一程嵌套。但是我目前的就只有两级格式
      */
     @GetMapping("/api/getcolumnlist")
-    public Result getColumnList(ArcTypeVO arcTypeVO) {
-        if (arcTypeVO.getPlatform() == null || arcTypeVO.getCityEn() == null) {
-            return Result.error().msg("参数错误");
+    public Result getColumnList(HttpServletRequest request, ArcTypeVO arcTypeVO) {
+        // 老规矩 平台和参数这两个参数必须有
+        // 不区分大小写。获取参数
+        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
+        // 验证平台和城市参数是否上传.以及验证平台是否支持
+        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (result != null) {
+            return result;
         }
-        // 如果平台不支持
-        if (!PlatformSupportHelper.isPlatformSupport(arcTypeVO.getPlatform())) {
-            return Result.error().msg("平台不支持");
-        }
-        List<ArcTypeDTO> list = dedeArcTypeService.listArcType(arcTypeVO);
-        int total = list.size();
-        return Result.ok().data("Result", list).machineName().total(total);
+        FillVoHelper.FillArcTypeVO(allParameterMap,arcTypeVO);
+        return dedeArcTypeService.listArcType(arcTypeVO);
+
     }
 
 }

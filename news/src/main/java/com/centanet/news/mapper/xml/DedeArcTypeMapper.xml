@@ -14,6 +14,13 @@
             <result property="url" column="burl"/>
             <result property="location" column="blocation"/>
             <result property="topId" column="btopid"/>
+            <collection property="childList" ofType="com.centanet.news.entity.dto.ArcTypeDTO">
+                <id property="id" column="cid"/>
+                <result property="columnsName" column="ccolumnsName"/>
+                <result property="url" column="curl"/>
+                <result property="location" column="clocation"/>
+                <result property="topId" column="ctopid"/>
+            </collection>
         </collection>
     </resultMap>
 
@@ -45,10 +52,12 @@
     <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultMap="ArcTypeDTOMap">
         select a.id,a.typename as 'columnsName',a.typedir as 'url',a.location,a.topid ,
         b.id as 'bid',b.typename as 'bcolumnsName',b.typedir as 'burl',b.location as 'blocation',
-        b.topid as 'btopid'
+        b.topid as 'btopid',
+        c.id as 'cid',c.typename as 'ccolumnsName',c.typedir as 'curl',c.location as 'clocation',c.topid as 'ctopid'
         from
         dede_arctype a
-        left join  dede_arctype b on b.topid = a.id
+        left join dede_arctype b on b.topid = a.id
+        LEFT JOIN dede_arctype c on c.topid = b.id
         where
         <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
             (a.city = #{cityEn} or a.city = 'dss')
