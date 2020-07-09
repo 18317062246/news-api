@@ -7,6 +7,7 @@ import com.centanet.news.entity.vo.WechatUpdateVO;
 import com.centanet.news.helpper.PlatformSupportHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,17 +41,10 @@ public class DedeArchivesController {
 
     @GetMapping("getnewslist")
     @ResponseBody
-    public Result getNewsList(ArchivesVO archivesVO) {
-        // 老规矩 平台和参数这两个参数必须有
-        if (archivesVO.getPlatform() == null || archivesVO.getCityEn() == null) {
-            return Result.error().msg("参数错误");
-        }
-        // 如果平台不支持
-        if (!PlatformSupportHelper.isPlatformSupport(archivesVO.getPlatform())) {
-            return Result.error().msg("平台不支持");
-        }
+    public Result getNewsList(HttpServletRequest request,ArchivesVO archivesVO) {
 
-        return dedeArchivesService.listArchivesByCondition(archivesVO);
+
+        return dedeArchivesService.listArchivesByCondition(request,archivesVO);
     }
 
     /**

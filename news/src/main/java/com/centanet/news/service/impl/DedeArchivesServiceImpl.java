@@ -11,10 +11,7 @@ import com.centanet.news.entity.dto.ToViewArchivesDTO;
 import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
-import com.centanet.news.helpper.PlatformSupportHelper;
-import com.centanet.news.helpper.RequestHelper;
-import com.centanet.news.helpper.TranslateArchivesDTOHelper;
-import com.centanet.news.helpper.TranslateNewsContentDTOHelper;
+import com.centanet.news.helpper.*;
 import com.centanet.news.mapper.DedeArchivesMapper;
 import com.centanet.news.service.IDedeArcTypeService;
 import com.centanet.news.service.IDedeArchivesService;
@@ -42,8 +39,19 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     IDedeArcTypeService dedeArcTypeService;
 
     @Override
-    public Result listArchivesByCondition(ArchivesVO archivesVO) {
+    public Result listArchivesByCondition(HttpServletRequest request,ArchivesVO archivesVO) {
+        // 老规矩 平台和参数这两个参数必须有
+        // 不区分大小写。获取参数
+        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
+        // 验证平台和城市参数是否上传.以及验证平台是否支持
+        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (result != null) {
+            return result;
+        }
+
         /**
+         * 获取文章列表 接口二
          * 设置分页参数
          * 默认page=1，pagesize=15，order=0,isdesc=1 upper默认值是1
          */
@@ -62,6 +70,10 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (archivesVO.getUpper() == null) {
             archivesVO.setUpper(1);
         }
+
+        //对Vo进行填充
+        FillVoHelper.FillArchivesVo(allParameterMap,archivesVO);
+
 
         // 不分页直接查询，这样会浪费数据库性能。但是我没想好如何在数据库查询已经分了也页的情况获取总条数
         List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);

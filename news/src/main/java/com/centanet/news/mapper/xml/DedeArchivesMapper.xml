@@ -28,7 +28,7 @@
             and a.source like concat('%',#{source},'%')
         </if>
         <if test="writer != null">
-            and a.writer like concat('%',#{source},'%')
+            and a.writer like concat('%',#{writer},'%')
         </if>
         <if test="description != null">
             and a.description like concat('%',#{description},'%')
