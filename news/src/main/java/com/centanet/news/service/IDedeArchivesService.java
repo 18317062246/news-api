@@ -5,7 +5,9 @@ import com.centanet.news.entity.DedeArchives;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.centanet.news.entity.dto.ArchivesDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.WechatUpdateVO;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -37,5 +39,15 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      * @return 受影响的条数
      */
     Integer addClick(Integer id);
+
+
+    /**
+     * 保存文章
+     * 对应接口 https://news.centanet.com/api/WechatUpdate
+     * @param request
+     * @param wechatUpdateVO
+     * @return
+     */
+    Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO);
 
 }

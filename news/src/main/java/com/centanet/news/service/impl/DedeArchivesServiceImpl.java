@@ -7,6 +7,9 @@ import com.centanet.news.entity.dto.NewsContentDTO;
 import com.centanet.news.entity.dto.ToViewArchivesDTO;
 import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.WechatUpdateVO;
+import com.centanet.news.helpper.PlatformSupportHelper;
+import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
 import com.centanet.news.helpper.TranslateNewsContentDTOHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
@@ -14,8 +17,10 @@ import com.centanet.news.service.IDedeArchivesService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -118,5 +123,31 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     @Override
     public Integer addClick(Integer id) {
         return this.baseMapper.addClick(id);
+    }
+
+    @Override
+    public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
+        /**
+         * 逻辑思路：参数全部从request获取，通过将K转成小写的形式，填充到WeChatUpdateVo里面
+         */
+        Map<String,String> paramMap = RequestHelper.getParameterMap(request);
+        Map<String,String> headMap = RequestHelper.getHeaderMap(request);
+
+        /**
+         * 验证平台和城市参数是否上传
+         */
+        String city = RequestHelper.getCity(paramMap,headMap);
+        String platform = RequestHelper.getPlatform(paramMap,headMap);
+
+        Result result = RequestHelper.verifyCityOrPlatform(city,platform);
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (result != null) {
+            return result;
+        }
+        /**
+         * 终于验证完了可以写业务逻辑了
+         */
+        return Result.ok().msg("这是为了测试我的平台和参数的公用方法对不对");
+
     }
 }

@@ -3,10 +3,13 @@ package com.centanet.news.controller;
 
 import com.centanet.common.Result;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.WechatUpdateVO;
 import com.centanet.news.helpper.PlatformSupportHelper;
 import com.centanet.news.service.IDedeArchivesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletRequest;
 
 /**
  * <p>
@@ -58,5 +61,15 @@ public class DedeArchivesController {
         return dedeArchivesService.getNewsContentById(id);
     }
 
+    /**
+     * 保存文章
+     * 对应接口 https://news.centanet.com/api/WechatUpdate
+     * @return
+     */
+    @GetMapping("wechatupdate")
+    public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
+
+        return dedeArchivesService.weChatUpdate(request,wechatUpdateVO);
+    }
 }
 
