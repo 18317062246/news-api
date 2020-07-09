@@ -50,4 +50,11 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      */
     Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO);
 
+    /**
+     * 删除文章（文章下架）
+     * 对应接口：https://news.centanet.com/api/WechatDelete
+     * @param request
+     * @return
+     */
+    Result weChatDelete(HttpServletRequest request);
 }

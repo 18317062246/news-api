@@ -67,9 +67,20 @@ public class DedeArchivesController {
      * @return
      */
     @GetMapping("wechatupdate")
+    @ResponseBody
     public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
 
         return dedeArchivesService.weChatUpdate(request,wechatUpdateVO);
+    }
+
+    /**
+     * 删除文章（文章下架）
+     * 对应接口：https://news.centanet.com/api/WechatDelete
+     */
+    @GetMapping("wechatdelete")
+    @ResponseBody
+    public Result weChatDelete(HttpServletRequest request) {
+        return dedeArchivesService.weChatDelete(request);
     }
 }
 

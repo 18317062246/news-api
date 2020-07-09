@@ -93,4 +93,25 @@ public class RequestHelper {
 
         return null;
     }
+
+    public static Map<String,String> getAllParameterMap(HttpServletRequest request) {
+        /**
+         * 先获取对象头和参数列表里面的参数
+         */
+        String cityEn = "cityen";
+        String platform = "platform";
+        Map<String,String> paramMap = RequestHelper.getParameterMap(request);
+        Map<String,String> headMap = RequestHelper.getHeaderMap(request);
+
+        // 将参数汇总到 一个Map
+        if (headMap.get(cityEn) != null) {
+            // 城市
+            paramMap.put(cityEn,headMap.get(cityEn).toLowerCase());
+        }
+        if (headMap.get(platform) != null) {
+            // 平台
+            paramMap.put(platform,headMap.get(platform).toLowerCase());
+        }
+        return paramMap;
+    }
 }

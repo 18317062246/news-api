@@ -136,7 +136,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     @Override
     public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
         /**
-         * 逻辑思路：参数全部从request获取，通过将K转成小写的形式，填充到WeChatUpdateVo里面
+         * 逻辑思路：参数全部从request获取，通过将K转成小写的形式
+         * 这里有很多冗余代码。优化空间很大
          */
         Map<String,String> paramMap = RequestHelper.getParameterMap(request);
         Map<String,String> headMap = RequestHelper.getHeaderMap(request);
@@ -199,5 +200,40 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         return Result.ok().msg("资讯更新成功").machineName();
 
+    }
+
+    /**
+     * 删除文章（文章下架）
+     * 对应接口：https://news.centanet.com/api/WechatDelete
+     * @param request
+     * @return
+     */
+    @Override
+    public Result weChatDelete(HttpServletRequest request) {
+
+        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
+
+        // 验证平台和城市参数是否上传
+        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (result != null) {
+            return result;
+        }
+
+        /**
+         * 真正的业务逻辑
+         */
+        String id = "newsid";
+        if (allParameterMap.get(id) == null) {
+            return Result.error().msg("参数错误：newsid为空");
+        }
+        DedeArchives dedeArchives = new DedeArchives();
+        dedeArchives.setId(Integer.valueOf(allParameterMap.get(id)));
+        dedeArchives.setUpper(0);
+        boolean deleted = this.updateById(dedeArchives);
+        if (deleted) {
+            return Result.ok().msg("文章下架成功");
+        }
+        return Result.error().msg("该文章id不存在，请检查参数");
     }
 }
