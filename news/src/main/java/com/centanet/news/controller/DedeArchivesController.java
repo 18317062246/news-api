@@ -5,11 +5,13 @@ import com.centanet.common.Result;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 import com.centanet.news.helpper.PlatformSupportHelper;
+import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.Map;
 
 /**
  * <p>
@@ -51,17 +53,34 @@ public class DedeArchivesController {
         return dedeArchivesService.listArchivesByCondition(archivesVO);
     }
 
+    /**
+     * 接口三 详情接口
+     * https://news.centanet.com/api/getnewscontent
+     * @param city
+     * @param platform
+     * @param id
+     * @return
+     */
     @GetMapping("getnewscontent")
     @ResponseBody
-    public Result getNewsContent(@RequestParam("cityen")String city,@RequestParam("paltform") String platform, @RequestParam("newsid") Integer id) {
-        // 如果平台不支持
-        if (!PlatformSupportHelper.isPlatformSupport(platform)) {
-            return Result.error().msg("平台不支持");
+    public Result getNewsContent(HttpServletRequest request,@RequestParam(value = "cityen",required = false)String city,@RequestParam(value = "platform",required = false) String platform, @RequestParam(value = "newsid", required = false) Integer id) {
+        // 不区分大小写。获取参数
+        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
+
+        // 验证平台和城市参数是否上传.以及验证平台是否支持
+        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (result != null) {
+            return result;
         }
-        return dedeArchivesService.getNewsContentById(id);
+        if (allParameterMap.get("newsid") == null) {
+            return Result.error().msg("必须上传newsid参数");
+        }
+        return dedeArchivesService.getNewsContentById(Integer.valueOf(allParameterMap.get("newsid")));
     }
 
     /**
+     * 接口六
      * 保存文章
      * 对应接口 https://news.centanet.com/api/WechatUpdate
      * @return
@@ -74,6 +93,7 @@ public class DedeArchivesController {
     }
 
     /**
+     * 接口七
      * 删除文章（文章下架）
      * 对应接口：https://news.centanet.com/api/WechatDelete
      */
