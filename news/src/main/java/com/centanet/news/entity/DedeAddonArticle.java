@@ -3,6 +3,8 @@ package com.centanet.news.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
+
+import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -19,6 +21,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @ApiModel(value="DedeAddonArticle对象", description="文章内容")
+@TableName("dede_addonarticle")
 public class DedeAddonArticle implements Serializable {
 
     private static final long serialVersionUID=1L;

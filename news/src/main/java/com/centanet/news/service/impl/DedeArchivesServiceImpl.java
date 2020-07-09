@@ -1,6 +1,9 @@
 package com.centanet.news.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.centanet.common.Result;
+import com.centanet.news.entity.DedeArcType;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.ArchivesDTO;
 import com.centanet.news.entity.dto.NewsContentDTO;
@@ -13,8 +16,10 @@ import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
 import com.centanet.news.helpper.TranslateNewsContentDTOHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
+import com.centanet.news.service.IDedeArcTypeService;
 import com.centanet.news.service.IDedeArchivesService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
@@ -32,6 +37,9 @@ import java.util.Map;
  */
 @Service
 public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, DedeArchives> implements IDedeArchivesService {
+
+    @Autowired
+    IDedeArcTypeService dedeArcTypeService;
 
     @Override
     public Result listArchivesByCondition(ArchivesVO archivesVO) {
@@ -146,8 +154,50 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
         /**
          * 终于验证完了可以写业务逻辑了
+         * 更新资讯
          */
-        return Result.ok().msg("这是为了测试我的平台和参数的公用方法对不对");
+        DedeArchives dedeArchives = new DedeArchives();
+        // 资讯id
+        if (paramMap.get("newsid") ==null) {
+            return Result.error().msg("资讯id为空无法进行操作");
+        }
+        dedeArchives.setId(Integer.valueOf(paramMap.get("newsid")));
+        // 标题
+        if (paramMap.get("title") !=null) {
+            dedeArchives.setTitle(paramMap.get("title"));
+        }
+        // 资讯摘要
+        if (paramMap.get("description") != null){
+            dedeArchives.setDescription(paramMap.get("description"));
+        }
+
+        // 上架状态
+        dedeArchives.setUpper(1);
+        boolean arch = this.updateById(dedeArchives);
+        if (!arch) {
+            return Result.error().msg("该资讯id可能不存在");
+        }
+
+        /**
+         * 更新资讯类型表
+         */
+        // 先获取资讯类型的id
+        dedeArchives = this.baseMapper.selectById(paramMap.get("newsid"));
+        Integer typeId = dedeArchives.getTypeId();
+        DedeArcType dedeArcType = new DedeArcType();
+        dedeArcType.setId(typeId);
+        // 经纪人编号
+        if (paramMap.get("houseagent") !=null) {
+            dedeArcType.setHouseAgent(paramMap.get("houseagent"));
+        }
+        //城市
+        dedeArcType.setCity(city);
+        boolean arcType = dedeArcTypeService.updateById(dedeArcType);
+        if (!arcType) {
+            return Result.ok().msg("该资讯资讯已经上架成功，但需要提醒该资讯与的栏目id（typeId） 无效");
+        }
+
+        return Result.ok().msg("资讯更新成功").machineName();
 
     }
 }
