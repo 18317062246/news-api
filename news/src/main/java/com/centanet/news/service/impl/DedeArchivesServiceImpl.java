@@ -146,6 +146,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
          */
         ToViewNewsContentDTO toViewNewsContentDTO = new ToViewNewsContentDTO();
         BeanUtils.copyProperties(newsContentDTO.get(0),toViewNewsContentDTO);
+        toViewNewsContentDTO.setTypeid2(Integer.valueOf(newsContentDTO.get(0).getTypeid()));
+        toViewNewsContentDTO.setPubDate(newsContentDTO.get(0).getPubdate().toString());
 
 
         time = System.currentTimeMillis() - time;

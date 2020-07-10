@@ -20,7 +20,7 @@ public class ToViewNewsContentDTO {
     @JsonProperty("Title")
     private String title;
     @JsonProperty("PublishDate")
-    private Integer pubdate;
+    private String pubDate;
     @JsonProperty("Sources")
     private String source;
     @JsonProperty("Write")
@@ -36,7 +36,7 @@ public class ToViewNewsContentDTO {
     @JsonProperty("Typename")
     private String typename;
     @JsonProperty("Typeid")
-    private String typeid;
+    private Integer typeid2;
     @JsonProperty("flag")
     private String flag;
     @JsonProperty("NewsRelated")
