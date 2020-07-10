@@ -67,6 +67,13 @@
                     <include>com/centanet/news/mapper/xml/*.xml</include>
                 </includes>
             </resource>
+            <!--我感觉打包没有把我的属性文件包含进去，手动包含设置下-->
+            <resource>
+                <directory>src/main/resources</directory>
+                <includes>
+                    <include>application.properties</include>
+                </includes>
+            </resource>
         </resources>
         <plugins>
             <plugin>
