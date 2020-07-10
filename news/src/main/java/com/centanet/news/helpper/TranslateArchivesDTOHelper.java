@@ -39,13 +39,10 @@ public class TranslateArchivesDTOHelper {
         /**
          * labelList也需要手动转换
          */
-        if (archivesDTO.getLabel() != null) {
+        if (archivesDTO.getLabel() != null && !archivesDTO.getLabel().equals("")) {
             toViewArchivesDTO.setLabelList(TranslateArchivesDTOHelper.translateLabel(archivesDTO.getLabel()));
         }
-        /**
-         * 数据库是非空属性。不用空置校验
-         */
-        toViewArchivesDTO.setPublishDate(archivesDTO.getPubDate());
+
         /**
          * 数据库是非空属性，不需要空值校验
          */
@@ -66,6 +63,13 @@ public class TranslateArchivesDTOHelper {
          * typeDir手动转
          */
         toViewArchivesDTO.setTypeDir(archivesDTO.getTypedir());
+
+        /**
+         * PublishDate手动转
+         */
+        toViewArchivesDTO.setPubDate1(archivesDTO.getPubDate().toString());
+
+        toViewArchivesDTO.setPublishDate2(archivesDTO.getPubDate().toString());
 
 
     }

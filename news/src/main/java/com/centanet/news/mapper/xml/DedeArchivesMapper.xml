@@ -21,6 +21,12 @@
         <if test="typeId !=null">
             and b.id = #{typeId}
         </if>
+        <if test="location ==null || location =='right'">
+            and (b.location is null or b.location = 'right')
+        </if>
+        <if test="location == 'baike'">
+            and b.location = 'baike'
+        </if>
         <if test="title != null">
             and a.title like concat('%',#{title},'%')
         </if>
@@ -69,6 +75,14 @@
     <if test="typeId !=null">
         and a.typeid = #{typeId}
     </if>
+
+        <if test="location ==null || location =='right'">
+            and (b.location is null or b.location = 'right')
+        </if>
+        <if test="location == 'baike'">
+            and b.location = 'baike'
+        </if>
+
     <if test="title != null">
         and a.title like concat('%',#{title},'%')
     </if>

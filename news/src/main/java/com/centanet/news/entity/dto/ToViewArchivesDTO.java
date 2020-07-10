@@ -39,7 +39,8 @@ public class ToViewArchivesDTO {
      * 时间
      */
     @JsonProperty("PublishDate")
-    private Integer pubDate;
+    // private Integer pubDate;
+    private String pubDate1;
 
     /**
      * 简介
@@ -104,6 +105,7 @@ public class ToViewArchivesDTO {
      * 发布时间 就是上面的pubDate
      */
     @JsonProperty(value = "pubdate")
-    private Integer publishDate;
+    //private Integer publishDate;
+    private String publishDate2;
 
 }

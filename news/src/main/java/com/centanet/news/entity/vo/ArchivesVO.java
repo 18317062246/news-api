@@ -66,4 +66,10 @@ public class ArchivesVO {
      *
      */
     private Integer isDesc;
+
+    /**
+     * location 参数
+     * null right baike
+     */
+    public String location;
 }
