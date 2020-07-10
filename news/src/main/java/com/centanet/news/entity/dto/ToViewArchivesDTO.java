@@ -14,7 +14,7 @@ public class ToViewArchivesDTO {
     /**
      * 文章id
      */
-    @JsonProperty("Id")
+    @JsonProperty("ID")
     private Integer id;
 
     /**
@@ -65,13 +65,6 @@ public class ToViewArchivesDTO {
      */
     @JsonProperty("LabelList")
     private List<String> labelList;
-
-    /**
-     * 栏目id
-     */
-    @JsonProperty("TypeID")
-    private Integer typeId;
-
     /**
      * 栏目名称
      */
@@ -85,6 +78,12 @@ public class ToViewArchivesDTO {
     private String typeDir;
 
     /**
+     * 栏目id
+     */
+    @JsonProperty("TypeID")
+    private Integer typeId;
+
+    /**
      * 经纪人
      */
     @JsonProperty("HouseAgent")
@@ -93,7 +92,7 @@ public class ToViewArchivesDTO {
     /**
      * 地址，需要手动拼接 **bj/detail/18682.html(城市/detail/文章id.html)**
      */
-    @JsonProperty("Filename")
+    @JsonProperty("filename")
     private String filename;
 
     /**

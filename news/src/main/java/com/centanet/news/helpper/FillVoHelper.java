@@ -24,7 +24,7 @@ public class FillVoHelper {
         /**
          * 栏目id （typeid还是typeid2（2这个参数没用））
          */
-        if (paramMap.get("typeid") != null) {
+        if (paramMap.get("typeid") != null && paramMap.get("typeid") != "") {
             archivesVO.setTypeId(Integer.valueOf(paramMap.get("typeid")));
         }
         /** 标题  （模糊查询）

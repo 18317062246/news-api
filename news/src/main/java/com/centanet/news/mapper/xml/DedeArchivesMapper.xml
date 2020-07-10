@@ -8,15 +8,15 @@
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
         left join dede_addonarticle c on c.aid = a.id
-        where
+        where a.upper = #{upper}
         <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
-            (b.city = #{cityEn} or b.city = 'dss')
+            and (b.city = #{cityEn} or b.city = 'dss')
         </if>
         <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
-            b.city = #{cityEn}
+            and b.city = #{cityEn}
         </if>
         <if test="platform == 'wechat'">
-            and c.redirecturl = ''
+            and c.body is not null
         </if>
         <if test="typeId !=null">
             and b.id = #{typeId}
@@ -46,8 +46,46 @@
         <if test="isDesc != 1">
             asc
         </if>
+        limit #{page} , #{pageSize}
 
     </select>
+    <!-- 对应接口https://news.centanet.com /api /getnewslist 查询总条数-->
+
+    <select id="countArchivesByCondition" parameterType="com.centanet.news.entity.vo.ArchivesVO" resultType="Integer">
+    select count(1)
+    from dede_archives a
+    INNER JOIN dede_arctype b on b.id = a.typeid
+    left join dede_addonarticle c on c.aid = a.id
+    where a.upper = #{upper}
+    <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
+       and (b.city = #{cityEn} or b.city = 'dss')
+    </if>
+    <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
+        and b.city = #{cityEn}
+    </if>
+    <if test="platform == 'wechat'">
+        and c.body is not null
+    </if>
+    <if test="typeId !=null">
+        and a.typeid = #{typeId}
+    </if>
+    <if test="title != null">
+        and a.title like concat('%',#{title},'%')
+    </if>
+    <if test="source != null">
+        and a.source like concat('%',#{source},'%')
+    </if>
+    <if test="writer != null">
+        and a.writer like concat('%',#{writer},'%')
+    </if>
+    <if test="description != null">
+        and a.description like concat('%',#{description},'%')
+    </if>
+    </select>
+
+
+
+
     <resultMap id="NewsContentDTOMap" type="com.centanet.news.entity.dto.NewsContentDTO">
         <id column="id" property="id"/>
         <result column="title" property="title"/>

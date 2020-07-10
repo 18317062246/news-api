@@ -67,7 +67,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             archivesVO.setPageSize(15);
         }
         if (archivesVO.getOrder() == null) {
-            archivesVO.setOrder(1);
+            archivesVO.setOrder(0);
         }
         if (archivesVO.getIsDesc() == null) {
             archivesVO.setIsDesc(1);
@@ -79,50 +79,49 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         //对Vo进行填充
         FillVoHelper.FillArchivesVo(allParameterMap,archivesVO);
 
-
-        // 不分页直接查询，这样会浪费数据库性能。但是我没想好如何在数据库查询已经分了也页的情况获取总条数
-        List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
+        //先查询数量在分页
         // 总条数
-        int total = list.size();
+        int total = this.baseMapper.countArchivesByCondition(archivesVO);
+
         int pageSize = archivesVO.getPageSize();
         // 总页数
-        int pageTotal = 1;
+        int pageTotal = 0;
         if (total%pageSize !=0) {
             pageTotal = (total/pageSize) + 1;
         }
         if (total%pageSize ==0) {
             pageTotal = (total/pageSize);
         }
-
         /**
-         * 获取指定页的数据
+         * 查询的page从0开始  limit a,b
+         * a= (page-1)*size
+         * b= size
          */
-        if (archivesVO.getPage() < 1){
+        if (archivesVO.getPage()<1) {
             archivesVO.setPage(1);
         }
         if (archivesVO.getPage() > pageTotal) {
             archivesVO.setPage(pageTotal);
         }
-        // 获取自定页数据
-        List<ArchivesDTO> listTemp = new ArrayList<>();
-        int page = archivesVO.getPage();
 
-        if (total != 0) {
-            for (int i = (page-1)*pageSize; i< (Math.min(page * pageSize, total)); i++) {
-                listTemp.add(list.get(i));
-            }
-        }
+        /**
+         * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
+         */
+        archivesVO.setPage((archivesVO.getPage()-1)*pageSize);
+
+        // limit参与查询
+        List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
+
 
         /**
          * 漫天过海，进行转换
          */
         List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
-        for (int i= 0; i<listTemp.size();i++) {
+        for (int i= 0; i<list.size();i++) {
             ToViewArchivesDTO toViewArchivesDTO = new ToViewArchivesDTO();
-            TranslateArchivesDTOHelper.translate(listTemp.get(i),toViewArchivesDTO);
+            TranslateArchivesDTOHelper.translate(list.get(i),toViewArchivesDTO);
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
-
         timeMillis = System.currentTimeMillis() - timeMillis;
         return Result.ok().machineName().data("NewsList:",toViewArchivesDTOList)
                 .total(total).data("pageTotal",pageTotal).elapsed(timeMillis);

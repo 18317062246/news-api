@@ -41,4 +41,11 @@ public interface DedeArchivesMapper extends BaseMapper<DedeArchives> {
      */
     Integer addClick(Integer id);
 
+    /**
+     * 对应列表接口 https://news.centanet.com /api /getnewslist 查询符合条件的总条数
+     * @param archivesVO
+     * @return
+     */
+    Integer countArchivesByCondition(ArchivesVO archivesVO);
+
 }
