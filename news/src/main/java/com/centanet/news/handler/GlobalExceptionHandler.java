@@ -17,4 +17,12 @@ public class GlobalExceptionHandler {
         exception.printStackTrace();
         return Result.error().msg("出现了异常，请联系相关人员");
     }
+
+    @ExceptionHandler(NumberFormatException.class)
+    @ResponseBody
+    public Result error(NumberFormatException e) {
+        e.printStackTrace();
+        return Result.error().msg("参数转换错误，请输入正确的类型");
+    }
+
 }

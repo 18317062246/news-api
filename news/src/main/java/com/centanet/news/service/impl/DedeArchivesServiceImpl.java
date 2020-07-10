@@ -40,6 +40,9 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
     @Override
     public Result listArchivesByCondition(HttpServletRequest request,ArchivesVO archivesVO) {
+        // 计算耗时
+        Long timeMillis = System.currentTimeMillis();
+
         // 老规矩 平台和参数这两个参数必须有
         // 不区分大小写。获取参数
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
@@ -118,17 +121,19 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
 
+        timeMillis = System.currentTimeMillis() - timeMillis;
         return Result.ok().machineName().data("Result:",toViewArchivesDTOList)
-                .total(total).data("pageTotal",pageTotal);
+                .total(total).data("pageTotal",pageTotal).elapsed(timeMillis);
     }
 
     @Override
     public Result getNewsContentById(Integer id) {
+        Long time = System.currentTimeMillis();
         /**
          * id 精准查询其实应该是只有一个值
          */
         List<NewsContentDTO> newsContentDTO = this.baseMapper.getNewsContentById(id);
-        if (newsContentDTO.size() == 0) {
+        if (newsContentDTO.isEmpty()) {
             return Result.ok().msg("这个id没有对应的数据");
         }
         /**
@@ -137,7 +142,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         ToViewNewsContentDTO toViewNewsContentDTO = new ToViewNewsContentDTO();
         TranslateNewsContentDTOHelper.translate(newsContentDTO.get(0),toViewNewsContentDTO);
-        return Result.ok().data("items",toViewNewsContentDTO);
+        time = System.currentTimeMillis() - time;
+        return Result.ok().data("items",toViewNewsContentDTO).machineName().msg("查询成功").elapsed(time).total(1);
     }
 
     @Override
@@ -147,6 +153,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
     @Override
     public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
+        Long time = System.currentTimeMillis();
         /**
          * 逻辑思路：参数全部从request获取，通过将K转成小写的形式
          * 这里有很多冗余代码。优化空间很大
@@ -210,7 +217,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             return Result.ok().msg("该资讯资讯已经上架成功，但需要提醒该资讯与的栏目id（typeId） 无效");
         }
 
-        return Result.ok().msg("资讯更新成功").machineName();
+        time = System.currentTimeMillis() - time;
+        return Result.ok().msg("资讯更新成功").machineName().elapsed(time).total(1);
 
     }
 
@@ -222,6 +230,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
      */
     @Override
     public Result weChatDelete(HttpServletRequest request) {
+        Long time = System.currentTimeMillis();
 
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
 
@@ -243,9 +252,11 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         dedeArchives.setId(Integer.valueOf(allParameterMap.get(id)));
         dedeArchives.setUpper(0);
         boolean deleted = this.updateById(dedeArchives);
+
+        time = System.currentTimeMillis() - time;
         if (deleted) {
-            return Result.ok().msg("文章下架成功");
+            return Result.ok().msg("文章下架成功").machineName().elapsed(time).total(1);
         }
-        return Result.error().msg("该文章id不存在，请检查参数");
+        return Result.error().msg("该文章id不存在，请检查参数").machineName().elapsed(time);
     }
 }

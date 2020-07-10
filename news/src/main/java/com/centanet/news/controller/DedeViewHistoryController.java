@@ -3,6 +3,8 @@ package com.centanet.news.controller;
 
 import com.centanet.common.Result;
 import com.centanet.news.entity.vo.ViewHistoryVO;
+import com.centanet.news.helpper.FillVoHelper;
+import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeViewHistoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.Map;
 
 /**
  * <p>
@@ -36,9 +39,16 @@ public class DedeViewHistoryController {
     @GetMapping("NewsAddToVisit")
     @ResponseBody
     public Result addNewsVisit(HttpServletRequest request, ViewHistoryVO viewHistoryVO) {
-        String cityEn = request.getHeader("cityEn");
-        String platform = request.getHeader("platform");
-        System.out.println("cityEn:"+cityEn+"platform:"+platform+ viewHistoryVO.toString());
+
+        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
+        // 验证平台和城市参数是否上传
+        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (result != null) {
+            return result;
+        }
+        FillVoHelper.FillViewHistoryVO(allParameterMap,viewHistoryVO);
+
         return dedeViewHistoryService.addNewsVisit(viewHistoryVO);
 
     }

@@ -93,7 +93,7 @@ public class DedeArchivesController {
      */
     @GetMapping("wechatdelete")
     @ResponseBody
-    public Result weChatDelete(HttpServletRequest request) {
+    public Result weChatDelete(HttpServletRequest request,@RequestParam(value = "newsid",required = false) Integer id) {
         return dedeArchivesService.weChatDelete(request);
     }
 }

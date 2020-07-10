@@ -2,6 +2,7 @@ package com.centanet.news.helpper;
 
 import com.centanet.news.entity.vo.ArcTypeVO;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.ViewHistoryVO;
 
 import java.util.Map;
 
@@ -101,6 +102,20 @@ public class FillVoHelper {
         }
         if (paramMap.get("location") != null) {
             arcTypeVO.setLocation(paramMap.get("location"));
+        }
+    }
+
+    public static void FillViewHistoryVO(Map<String, String> allParameterMap, ViewHistoryVO viewHistoryVO) {
+        viewHistoryVO.setCityEn(allParameterMap.get("cityen"));
+        viewHistoryVO.setPlatform(allParameterMap.get("platform"));
+        if (allParameterMap.get("newsid") != null) {
+            viewHistoryVO.setNewsId(Integer.valueOf(allParameterMap.get("newsid")));
+        }
+        if (allParameterMap.get("url") != null) {
+            viewHistoryVO.setUrl(allParameterMap.get("url"));
+        }
+        if (allParameterMap.get("referer") != null) {
+            viewHistoryVO.setReferer(allParameterMap.get("referer"));
         }
     }
 }
