@@ -7,7 +7,7 @@
         a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent,b.city
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
-        inner join dede_addonarticle c on c.aid = a.id
+        left join dede_addonarticle c on c.aid = a.id
         where
         <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
             (b.city = #{cityEn} or b.city = 'dss')

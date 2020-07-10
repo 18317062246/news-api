@@ -7,7 +7,7 @@ package com.centanet.news.helpper;
 public class PlatformSupportHelper {
     public static boolean isPlatformSupport(String platform){
         platform = platform.toLowerCase();
-        if ("wep".equals(platform) || "wechat".equals(platform) || "ios".equals(platform) || "pc".equals(platform)){
+        if ("wap".equals(platform) || "wechat".equals(platform) || "ios".equals(platform) || "pc".equals(platform)){
             return true;
         }
         return false;

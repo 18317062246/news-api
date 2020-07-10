@@ -1,6 +1,7 @@
 package com.centanet.news.service.impl;
 
 import com.centanet.common.Result;
+import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArcType;
 import com.centanet.news.entity.dto.ArcTypeDTO;
 import com.centanet.news.entity.vo.ArcTypeVO;
@@ -23,7 +24,7 @@ import java.util.List;
 public class DedeArcTypeServiceImpl extends ServiceImpl<DedeArcTypeMapper, DedeArcType> implements IDedeArcTypeService {
 
     @Override
-    public Result listArcType(ArcTypeVO arcTypeVO) {
+    public ListResult listArcType(ArcTypeVO arcTypeVO) {
 
 
         /**
@@ -37,8 +38,8 @@ public class DedeArcTypeServiceImpl extends ServiceImpl<DedeArcTypeMapper, DedeA
         Long start = System.currentTimeMillis();
         List<ArcTypeDTO> list = this.baseMapper.listArcType(arcTypeVO);
         Long usedTime = System.currentTimeMillis() - start;
-        return Result.ok().data("items",list).msg("操作成功").machineName().total(list.size()).elapsed(usedTime);
-
+       // return Result.ok().data("items",list).msg("操作成功").machineName().total(list.size()).elapsed(usedTime);
+        return ListResult.ok().result(list).total(list.size()).elapsed(usedTime);
 
     }
 }

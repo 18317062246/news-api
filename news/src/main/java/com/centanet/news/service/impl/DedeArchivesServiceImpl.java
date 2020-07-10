@@ -122,7 +122,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
 
         timeMillis = System.currentTimeMillis() - timeMillis;
-        return Result.ok().machineName().data("Result:",toViewArchivesDTOList)
+        return Result.ok().machineName().data("NewsList:",toViewArchivesDTOList)
                 .total(total).data("pageTotal",pageTotal).elapsed(timeMillis);
     }
 

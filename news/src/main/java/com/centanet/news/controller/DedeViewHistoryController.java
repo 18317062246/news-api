@@ -7,11 +7,7 @@ import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeViewHistoryService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Map;
@@ -26,6 +22,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api")
+@CrossOrigin
 public class DedeViewHistoryController {
 
     @Autowired
