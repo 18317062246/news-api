@@ -55,7 +55,7 @@
         <result column="body" property="body"/>
         <result column="redirecturl" property="redirecturl"/>
         <result column="source" property="source"/>
-        <result column="winter" property="winter"/>
+        <result column="writer" property="writer"/>
         <result column="description" property="description"/>
         <result column="typename" property="typename"/>
         <result column="typeid" property="typeid"/>

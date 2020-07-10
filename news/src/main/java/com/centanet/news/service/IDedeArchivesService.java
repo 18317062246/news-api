@@ -1,6 +1,7 @@
 package com.centanet.news.service;
 
 import com.centanet.common.Result;
+import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArchives;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.centanet.news.entity.dto.ArchivesDTO;
@@ -31,7 +32,7 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      * @param id
      * @return
      */
-    Result getNewsContentById(Integer id);
+    ListResult getNewsContentById(Integer id);
 
     /**
      * 点击量+1

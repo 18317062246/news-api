@@ -2,6 +2,7 @@ package com.centanet.news.controller;
 
 
 import com.centanet.common.Result;
+import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 import com.centanet.news.helpper.PlatformSupportHelper;
@@ -58,7 +59,7 @@ public class DedeArchivesController {
      */
     @GetMapping("getnewscontent")
     @ResponseBody
-    public Result getNewsContent(HttpServletRequest request,@RequestParam(value = "cityen",required = false)String city,@RequestParam(value = "platform",required = false) String platform, @RequestParam(value = "newsid", required = false) Integer id) {
+    public ListResult getNewsContent(HttpServletRequest request, @RequestParam(value = "cityen",required = false)String city, @RequestParam(value = "platform",required = false) String platform, @RequestParam(value = "newsid", required = false) Integer id) {
         // 不区分大小写。获取参数
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
 
@@ -66,10 +67,10 @@ public class DedeArchivesController {
         Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
         // 如果不为空，说明已经出错了。直接返回掉
         if (result != null) {
-            return result;
+            return ListResult.error().msg(result.getMsg());
         }
         if (allParameterMap.get("newsid") == null) {
-            return Result.error().msg("必须上传newsid参数");
+            return ListResult.error().msg("必须上传newsid参数");
         }
         return dedeArchivesService.getNewsContentById(Integer.valueOf(allParameterMap.get("newsid")));
     }

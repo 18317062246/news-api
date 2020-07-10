@@ -3,6 +3,7 @@ package com.centanet.news.service.impl;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.centanet.common.Result;
+import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArcType;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.ArchivesDTO;
@@ -16,6 +17,7 @@ import com.centanet.news.mapper.DedeArchivesMapper;
 import com.centanet.news.service.IDedeArcTypeService;
 import com.centanet.news.service.IDedeArchivesService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -127,23 +129,28 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     }
 
     @Override
-    public Result getNewsContentById(Integer id) {
+    public ListResult getNewsContentById(Integer id) {
         Long time = System.currentTimeMillis();
         /**
          * id 精准查询其实应该是只有一个值
          */
         List<NewsContentDTO> newsContentDTO = this.baseMapper.getNewsContentById(id);
         if (newsContentDTO.isEmpty()) {
-            return Result.ok().msg("这个id没有对应的数据");
+            return ListResult.ok().msg("这个id没有对应的数据");
         }
         /**
          * 漫天过海，偷梁换柱
          */
 
+        /**
+         * 本来可以不需要的，但是因为弄错了文档。多写点冗余的东西
+         */
         ToViewNewsContentDTO toViewNewsContentDTO = new ToViewNewsContentDTO();
-        TranslateNewsContentDTOHelper.translate(newsContentDTO.get(0),toViewNewsContentDTO);
+        BeanUtils.copyProperties(newsContentDTO.get(0),toViewNewsContentDTO);
+
+
         time = System.currentTimeMillis() - time;
-        return Result.ok().data("items",toViewNewsContentDTO).machineName().msg("查询成功").elapsed(time).total(1);
+        return ListResult.ok().result(toViewNewsContentDTO).elapsed(time).total(1);
     }
 
     @Override

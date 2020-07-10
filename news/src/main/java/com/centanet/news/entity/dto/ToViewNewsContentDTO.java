@@ -13,40 +13,35 @@ import java.util.List;
 @Data
 public class ToViewNewsContentDTO {
 
-    @JsonProperty("Title")
-    private String title;
-    @JsonProperty("PublishDate")
-    private Integer pubdate;
     @JsonProperty("Content")
     private String body;
     @JsonProperty("Url")
     private String redirecturl;
+    @JsonProperty("Title")
+    private String title;
+    @JsonProperty("PublishDate")
+    private Integer pubdate;
     @JsonProperty("Sources")
     private String source;
-    @JsonProperty("Writer")
+    @JsonProperty("Write")
     private String writer;
     @JsonProperty("Description")
     private String description;
-    @JsonProperty("Id")
+    @JsonProperty("LitPic")
+    private String litpic;
+    @JsonProperty("HouseAgent")
+    private String houseAgent;
+    @JsonProperty("id")
     private Integer id;
     @JsonProperty("Typename")
     private String typename;
-    @JsonProperty("TypeId")
+    @JsonProperty("Typeid")
     private String typeid;
-    @JsonProperty("Litpic")
-    private String litpic;
-    @JsonProperty("houseAhent")
-    private String houseAgent;
+    @JsonProperty("flag")
     private String flag;
     @JsonProperty("NewsRelated")
     private List<DedeNewsRelated> newsRelated;
 
-    @JsonProperty("id")
-    private Integer id2;
-    @JsonProperty("typename")
-    private String typename2;
-    @JsonProperty("Typeid")
-    private String typeId2;
 
 
 
