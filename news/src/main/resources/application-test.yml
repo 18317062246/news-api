@@ -1,0 +1,22 @@
+# 端口号
+server:
+  port: 9001
+
+# 数据库配置
+spring:
+  # 项目名字
+  application:
+    name: centanet-news
+  # 环境设置dev test prod
+  profiles:
+    active: test
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://10.4.18.101:3306/test_centanewsinfo_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: TestWeb_CPost
+    password: P@ssW()2020T5T15
+
+# mybatis设置
+mybatis-plus:
+  mapper-locations: classpath:com/centanet/news/mapper/xml/*.xml
