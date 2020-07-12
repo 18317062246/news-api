@@ -39,10 +39,10 @@ public class DedeViewHistoryController {
 
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
         // 验证平台和城市参数是否上传
-        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
         // 如果不为空，说明已经出错了。直接返回掉
-        if (result != null) {
-            return result;
+        if (!"".equals(result)) {
+            return Result.error().msg(result);
         }
         FillVoHelper.FillViewHistoryVO(allParameterMap,viewHistoryVO);
 
