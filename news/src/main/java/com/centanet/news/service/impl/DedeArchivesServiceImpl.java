@@ -1,7 +1,6 @@
 package com.centanet.news.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArcType;
@@ -12,11 +11,12 @@ import com.centanet.news.entity.dto.ToViewArchivesDTO;
 import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
-import com.centanet.news.helpper.*;
+import com.centanet.news.helpper.FillVoHelper;
+import com.centanet.news.helpper.RequestHelper;
+import com.centanet.news.helpper.TranslateArchivesDTOHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
 import com.centanet.news.service.IDedeArcTypeService;
 import com.centanet.news.service.IDedeArchivesService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -49,10 +49,10 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // 不区分大小写。获取参数
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
         // 验证平台和城市参数是否上传.以及验证平台是否支持
-        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
         // 如果不为空，说明已经出错了。直接返回掉
-        if (result != null) {
-            return result;
+        if (!"".equals(result)) {
+            return Result.error().msg(result);
         }
 
         /**
@@ -117,9 +117,9 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
          * 漫天过海，进行转换
          */
         List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
-        for (int i= 0; i<list.size();i++) {
+        for (ArchivesDTO archivesDTO : list) {
             ToViewArchivesDTO toViewArchivesDTO = new ToViewArchivesDTO();
-            TranslateArchivesDTOHelper.translate(list.get(i),toViewArchivesDTO);
+            TranslateArchivesDTOHelper.translate(archivesDTO, toViewArchivesDTO);
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
         timeMillis = System.currentTimeMillis() - timeMillis;
@@ -166,19 +166,17 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
          * 逻辑思路：参数全部从request获取，通过将K转成小写的形式
          * 这里有很多冗余代码。优化空间很大
          */
-        Map<String,String> paramMap = RequestHelper.getParameterMap(request);
-        Map<String,String> headMap = RequestHelper.getHeaderMap(request);
+        Map<String,String> paramMap = RequestHelper.getAllParameterMap(request);
 
         /**
          * 验证平台和城市参数是否上传
          */
-        String city = RequestHelper.getCity(paramMap,headMap);
-        String platform = RequestHelper.getPlatform(paramMap,headMap);
 
-        Result result = RequestHelper.verifyCityOrPlatform(city,platform);
+
+        String result = RequestHelper.verifyCityOrPlatform(paramMap.get("cityen"),paramMap.get("platform"));
         // 如果不为空，说明已经出错了。直接返回掉
-        if (result != null) {
-            return result;
+        if (!"".equals(result)) {
+            return Result.error().msg(result);
         }
         /**
          * 终于验证完了可以写业务逻辑了
@@ -219,7 +217,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             dedeArcType.setHouseAgent(paramMap.get("houseagent"));
         }
         //城市
-        dedeArcType.setCity(city);
+        dedeArcType.setCity(paramMap.get("cityen"));
         boolean arcType = dedeArcTypeService.updateById(dedeArcType);
         if (!arcType) {
             return Result.ok().msg("该资讯资讯已经上架成功，但需要提醒该资讯与的栏目id（typeId） 无效");
@@ -243,10 +241,10 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
 
         // 验证平台和城市参数是否上传
-        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
         // 如果不为空，说明已经出错了。直接返回掉
-        if (result != null) {
-            return result;
+        if (!"".equals(result)) {
+            return Result.error().msg(result);
         }
 
         /**
