@@ -25,4 +25,11 @@ public class GlobalExceptionHandler {
         return Result.error().msg("参数转换错误，请输入正确的类型");
     }
 
+    @ExceptionHandler(NewsException.class)
+    @ResponseBody
+    public Result error(NewsException e) {
+        e.printStackTrace();
+        return Result.error().code(e.getCode()).msg(e.getMsg());
+    }
+
 }
