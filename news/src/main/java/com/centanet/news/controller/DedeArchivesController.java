@@ -5,10 +5,8 @@ import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
-import com.centanet.news.helpper.PlatformSupportHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -52,10 +50,10 @@ public class DedeArchivesController {
     /**
      * 接口三 详情接口
      * https://news.centanet.com/api/getnewscontent
-     * @param city
-     * @param platform
-     * @param id
-     * @return
+     * @param city cityen 参数，要么在请求头，要么在列表里
+     * @param platform 平台参数
+     * @param id 咨询id
+     * @return 返回咨询详情列表
      */
     @GetMapping("getnewscontent")
     @ResponseBody
@@ -64,10 +62,10 @@ public class DedeArchivesController {
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
 
         // 验证平台和城市参数是否上传.以及验证平台是否支持
-        Result result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
         // 如果不为空，说明已经出错了。直接返回掉
-        if (result != null) {
-            return ListResult.error().msg(result.getMsg());
+        if (!"".equals(result)) {
+            return ListResult.error().msg(result);
         }
         if (allParameterMap.get("newsid") == null) {
             return ListResult.error().msg("必须上传newsid参数");
@@ -79,7 +77,7 @@ public class DedeArchivesController {
      * 接口六
      * 保存文章
      * 对应接口 https://news.centanet.com/api/WechatUpdate
-     * @return
+     * @return 返回结果
      */
     @GetMapping("wechatupdate")
     @ResponseBody
