@@ -15,22 +15,23 @@ import java.util.Set;
  */
 public class RequestHelper {
     /**
-     * 获取链接的参数
+     * 工具类，避免有人用这个new对象
+     */
+    private RequestHelper(){}
+    /**
+     * 获取连接里面的的参数
      */
     public static Map<String,String> getParameterMap(HttpServletRequest request) {
-        Map<String,String[]> parameterMap = request.getParameterMap();
+        Enumeration<String> keys = request.getParameterNames();
         // 存放进过处理后的参数 ：将K小写
-        Map<String,String> targetMap = new HashMap<>(parameterMap.size());
-
-        if (parameterMap.size() == 0){
-            return targetMap;
+        Map<String,String> targetMap = new HashMap<>(16);
+        String key = null;
+        while (keys.hasMoreElements()) {
+            key = keys.nextElement();
+            targetMap.put(key.toLowerCase(),request.getParameter(key));
         }
-        Set<String> keySet = parameterMap.keySet();
-        for (String str  : keySet) {
-            targetMap.put(str.toLowerCase(),request.getParameter(str));
-        }
-
         return targetMap;
+
     }
     /**
      * 获取请求头的参数
@@ -38,20 +39,19 @@ public class RequestHelper {
     public static Map<String,String> getHeaderMap(HttpServletRequest request) {
         Enumeration<String> heads = request.getHeaderNames();
         String headName = null;
-
-        Map<String,String> headerMap = new HashMap<>();
-
+        Map<String,String> headerMap = new HashMap<>(16);
         while (heads.hasMoreElements()){
             headName = heads.nextElement();
             headerMap.put(headName.toLowerCase(),request.getHeader(headName));
         }
-
         return headerMap;
     }
 
     /**
      * 获取城市
+     * 方法已经过时。考虑进行剔除
      */
+    @Deprecated
     public static String getCity(Map<String, String> pMap,Map<String,String> hMap){
         String cityEn = "cityen";
         if (pMap.get(cityEn) != null){
@@ -65,7 +65,9 @@ public class RequestHelper {
 
     /**
      * 获取平台
+     * 这个方法现在其实已经过时了。可以考虑进行剔除
      */
+    @Deprecated
     public static String getPlatform(Map<String, String> pMap,Map<String,String> hMap){
         String platform = "platform";
         if (pMap.get(platform)!=null){
@@ -79,39 +81,42 @@ public class RequestHelper {
 
     /**
      * 验证平台或者城市
+     * 这只是个工具类。不应该做太多的业务操作
+     * 将返回值定义为String就好了
      */
-    public static Result verifyCityOrPlatform(String city, String platform){
+    public static String verifyCityOrPlatform(String city, String platform){
+        StringBuilder sb = new StringBuilder();
         if (city == null) {
-            return Result.error().msg("参数错误：请在请求头或者参数中填充城市“cityEn”参数");
+            sb.append("参数错误1：请在请求头或者参数中填充城市“cityEn”参数");
         }
         if (platform ==null ) {
-            return Result.error().msg("参数错误：请检查是否在请求头或者参数列表中填充平台“platform”参数");
+            sb.append("参数错误2：请检查是否在请求头或者参数列表中填充平台“platform”参数");
         }
-        if (!PlatformSupportHelper.isPlatformSupport(platform)) {
-            return Result.error().msg("该平台不支持：目前仅支持wap,ios,wechat,pc 平台");
+        if (platform != null) {
+            if (!PlatformSupportHelper.isPlatformSupport(platform)) {
+                sb.append("该平台不支持：目前仅支持wap,ios,wechat,pc 平台");
+            }
         }
 
-        return null;
+        return sb.toString();
     }
+
+    /**
+     * 获取请求头和参数列表的所有参数。将K小写，返回到一个map里面
+     * @param request
+     * @return
+     */
 
     public static Map<String,String> getAllParameterMap(HttpServletRequest request) {
         /**
-         * 先获取对象头和参数列表里面的参数
+         * 分别先获取对象头和参数列表里面的参数
          */
-        String cityEn = "cityen";
-        String platform = "platform";
         Map<String,String> paramMap = RequestHelper.getParameterMap(request);
         Map<String,String> headMap = RequestHelper.getHeaderMap(request);
-
-        // 将参数汇总到 一个Map
-        if (headMap.get(cityEn) != null) {
-            // 城市
-            paramMap.put(cityEn,headMap.get(cityEn).toLowerCase());
-        }
-        if (headMap.get(platform) != null) {
-            // 平台
-            paramMap.put(platform,headMap.get(platform).toLowerCase());
-        }
+        // 进行合并
+        paramMap.putAll(headMap);
         return paramMap;
     }
+
+
 }
