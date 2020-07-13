@@ -1,6 +1,7 @@
 package com.centanet.news.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
 
@@ -31,12 +32,15 @@ public class DedeAddonArticle implements Serializable {
     private Integer aid;
 
     @ApiModelProperty(value = "文章栏目id")
+    @TableField("typeid")
     private Integer typeId;
 
     @ApiModelProperty(value = "文章内容")
+    @TableField("body")
     private String body;
 
     @ApiModelProperty(value = "跳转URL")
+    @TableField("redirecturl")
     private String redirectUrl;
 
 

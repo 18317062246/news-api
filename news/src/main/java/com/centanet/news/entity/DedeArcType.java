@@ -32,15 +32,18 @@ public class DedeArcType implements Serializable {
     private Integer id;
 
     @ApiModelProperty(value = "父栏目id")
+    @TableField("topid")
     private Integer topId;
 
     @ApiModelProperty(value = "排序")
+    @TableField("sortrank")
     private Integer sortRank;
 
     @ApiModelProperty(value = "栏目名称")
     private String typename;
 
     @ApiModelProperty(value = "栏目地址")
+    @TableField("typedir")
     private String typeDir;
 
     @ApiModelProperty(value = "城市")

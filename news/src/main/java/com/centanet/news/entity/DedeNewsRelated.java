@@ -1,6 +1,7 @@
 package com.centanet.news.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
 
@@ -21,7 +22,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value="DedeNewsRelated对象", description="")
+@ApiModel(value="DedeNewsRelated对象", description="DedeNewsRelated对象")
 @TableName("dede_newsrelated")
 public class DedeNewsRelated implements Serializable {
 
@@ -34,18 +35,22 @@ public class DedeNewsRelated implements Serializable {
 
     @JsonProperty("newsid")
     @ApiModelProperty(value = "文章id")
+    @TableField("newsid")
     private Integer newsId;
 
     @JsonProperty("oid")
     @ApiModelProperty(value = "楼盘id")
+    @TableField("oid")
     private String oId;
 
     @JsonProperty("otype")
     @ApiModelProperty(value = "楼盘类型")
+    @TableField("otype")
     private String oType;
 
     @JsonProperty("pubdate")
     @ApiModelProperty(value = "发布时间戳")
+    @TableField("pubdate")
     private Integer pubDate;
 
 
