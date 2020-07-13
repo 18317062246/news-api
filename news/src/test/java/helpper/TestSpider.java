@@ -1,5 +1,9 @@
 package helpper;
 
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
@@ -12,50 +16,41 @@ import java.net.URLConnection;
  * @Date: 2020/7/10 10:40
  */
 public class TestSpider {
-    @Test
+
     public void run() throws IOException {
-        try
-        {
-            // http://www.weather.com.cn/weather/101020100.shtml
-            //url地址
-            URL url = new URL(
-                "https://mp.weixin.qq.com/s/TklYL6FlLUkmFq2s_LwyEA"
-            );
-            //建立一个连接
-            URLConnection urlConnection = url.openConnection();
-            HttpURLConnection connection = null;
-            if(urlConnection instanceof HttpURLConnection)
-            {
-                //对象向下转型
-                connection = (HttpURLConnection) urlConnection;
-            }
-            else
-            {
-                System.out.println("请输入 URL 地址");
-                return;
-            }
-            //建立一个读取流从连接中读取
-            BufferedReader in = new BufferedReader(
-                    new InputStreamReader(connection.getInputStream()));
+        // File input = new File("D:\\workproject\\demo\\education\\src\\test\\java\\helpper\\input.html");
+        String url = "https://mp.weixin.qq.com/s/TklYL6FlLUkmFq2s_LwyEA";
+        Document doc = Jsoup.connect(url).get();
+        doc.getElementsByTag("script").remove();
+        doc.getElementsByTag("meta").remove();
+        //
+        //doc.getElementsByAttributeValueContaining("style","visibility: hidden;");
+       // Elements e = doc.getElementsByAttributeValue("style","visibility: hidden;");
+        //Element e2 = doc.attr("style","visibility: hidden;");
 
-            BufferedWriter wr=new BufferedWriter( new OutputStreamWriter(new FileOutputStream("D:\\a.txt")));
-            String urlString = "";
-            String current;
-            //如果有数据就一致读
-            while((current = in.readLine()) != null)
-            {
-                urlString += current;
-                //每读一行写一行到文本中
-                wr.write(current);
-                wr.newLine();
-                wr.flush();
-            }
-            System.out.println(urlString);
+        Elements elements = doc.select("[style=\"visibility: hidden;\"]");
+        elements.attr("style","visibility: visible;");
 
-        }catch(IOException e)
-        {
-            e.printStackTrace();
-        }
+        //System.out.println(elements);
+        //System.out.println();
+        //System.out.println(e2);
+        //e.remove();
+        System.out.println(doc);
+        /*Elements ul  = doc.getElementsByClass("weaul");
+        String text = ul.text();
+        String[] temp = text.split(" ");*/
 
+        //System.out.println(ul.text());
+
+        //System.out.println(ul);
+       /*Element head = doc.getElementById("head");
+        head.removeAttr("meta");
+        head.removeAttr("script");
+        System.out.println(doc);*/
+        /*doc.title();
+        doc.body();
+        doc.
+        System.out.println(doc.head());*/
     }
+
 }

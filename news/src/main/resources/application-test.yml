@@ -1,6 +1,6 @@
 # 端口号
 server:
-  port: 9001
+  port: 10001
 
 # 数据库配置
 spring:
@@ -20,3 +20,5 @@ spring:
 # mybatis设置
 mybatis-plus:
   mapper-locations: classpath:com/centanet/news/mapper/xml/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

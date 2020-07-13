@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
  *  @Date: 2020/7/6 9:25
  */
 public class CodeGenerator {
-    @Test
+
     public void run() {
 
         // 1、创建代码生成器

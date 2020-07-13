@@ -10,7 +10,6 @@ import java.util.Map;
  * @Date: 2020/7/9 9:28
  */
 public class testLocase {
-    @Test
     public void run() {
         String str = "HHHHHh";
         System.out.println(str.toLowerCase());
