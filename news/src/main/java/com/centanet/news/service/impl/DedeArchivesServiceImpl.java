@@ -89,7 +89,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
 
         //对Vo进行填充
-        FillVoHelper.FillArchivesVo(allParameterMap,archivesVO);
+        FillVoHelper.fillArchivesVo(allParameterMap,archivesVO);
 
         //先查询数量在分页
         // 总条数

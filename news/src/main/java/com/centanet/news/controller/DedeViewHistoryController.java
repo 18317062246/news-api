@@ -44,7 +44,7 @@ public class DedeViewHistoryController {
         if (!"".equals(result)) {
             return Result.error().msg(result);
         }
-        FillVoHelper.FillViewHistoryVO(allParameterMap,viewHistoryVO);
+        FillVoHelper.fillViewHistoryVO(allParameterMap,viewHistoryVO);
 
         return dedeViewHistoryService.addNewsVisit(viewHistoryVO);
 

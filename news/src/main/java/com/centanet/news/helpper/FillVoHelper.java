@@ -14,12 +14,12 @@ import java.util.Map;
  *
  */
 public class FillVoHelper {
-
+    private FillVoHelper() {}
 
     /**
      * 目前只能处理String和Integer
      */
-    public static void  FillVo(Map<String,String> map, Object vo) throws IllegalAccessException {
+    public static void fillVo(Map<String,String> map, Object vo) throws IllegalAccessException {
         Class clazz = vo.getClass();
         Field[] fields = clazz.getDeclaredFields();
         for (Field field : fields) {
@@ -40,7 +40,7 @@ public class FillVoHelper {
     }
 
 
-    public static void FillArchivesVo(Map<String,String> paramMap, ArchivesVO archivesVO){
+    public static void fillArchivesVo(Map<String,String> paramMap, ArchivesVO archivesVO){
         /**
          * 平台
          */
@@ -52,7 +52,7 @@ public class FillVoHelper {
         /**
          * 栏目id （typeid还是typeid2（2这个参数没用））
          */
-        if (paramMap.get("typeid") != null && paramMap.get("typeid") != "") {
+        if (paramMap.get("typeid") != null && !"".equals(paramMap.get("typeid"))) {
             archivesVO.setTypeId(Integer.valueOf(paramMap.get("typeid")));
         }
         /** 标题  （模糊查询）
@@ -119,7 +119,7 @@ public class FillVoHelper {
         }
     }
 
-    public static void FillArcTypeVO(Map<String,String> paramMap, ArcTypeVO arcTypeVO){
+    public static void fillArcTypeVO(Map<String,String> paramMap, ArcTypeVO arcTypeVO){
         arcTypeVO.setCityEn(paramMap.get("cityen"));
         arcTypeVO.setPlatform(paramMap.get("platform"));
         if (paramMap.get("id") != null) {
@@ -133,7 +133,7 @@ public class FillVoHelper {
         }
     }
 
-    public static void FillViewHistoryVO(Map<String, String> allParameterMap, ViewHistoryVO viewHistoryVO) {
+    public static void fillViewHistoryVO(Map<String, String> allParameterMap, ViewHistoryVO viewHistoryVO) {
         viewHistoryVO.setCityEn(allParameterMap.get("cityen"));
         viewHistoryVO.setPlatform(allParameterMap.get("platform"));
         if (allParameterMap.get("newsid") != null) {

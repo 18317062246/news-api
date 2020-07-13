@@ -47,7 +47,7 @@ public class DedeArcTypeController {
            // return result; 不能反悔result，需要转一下
             return ListResult.error().msg(result);
         }
-        FillVoHelper.FillArcTypeVO(allParameterMap,arcTypeVO);
+        FillVoHelper.fillArcTypeVO(allParameterMap,arcTypeVO);
         return dedeArcTypeService.listArcType(arcTypeVO);
 
     }

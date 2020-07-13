@@ -114,7 +114,7 @@ public class DedeArchivesController {
 
         try {
             // Vo转化
-            FillVoHelper.FillVo(paramMap,sendRequestVO);
+            FillVoHelper.fillVo(paramMap,sendRequestVO);
         } catch (IllegalAccessException e) {
             e.printStackTrace();
         }
