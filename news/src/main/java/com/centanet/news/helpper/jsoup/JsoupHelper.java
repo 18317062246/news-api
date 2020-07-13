@@ -17,8 +17,8 @@ public class JsoupHelper {
 
     /**
      * 通过URL获取原始网页的DOC
-     * @param url
-     * @return
+     * @param url 需要抓取的网页
+     * @return 返回一个document对象
      */
     public static Document getDocumentByUrl(String url) {
         try {
@@ -28,6 +28,13 @@ public class JsoupHelper {
             throw new NewsException(410,"JsoupHelper类出现了异常，可能是url指定的地址无法爬取。请检查URL");
         }
     }
+    public static String getFirstImage(Document document) {
+        Elements imgs = document.select("meta[property=\"og:image\"]");
+        if (!imgs.isEmpty()) {
+            return imgs.get(0).attr("content");
+        }
+        return null;
+    }
 
     /**
      * 将DOC初步处理
@@ -35,8 +42,8 @@ public class JsoupHelper {
      * 同时将 visibility 的hiden属性换成visible
      * @return 返回一个粗糙的doc文件
      */
-    public static Document getDocumentWithoutScriptAndMeta(String url) {
-        Document doc = JsoupHelper.getDocumentByUrl(url);
+    public static Document getDocumentWithoutScriptAndMeta(Document doc) {
+
         // 移除script元素
         doc.getElementsByTag("script").remove();
         // 移除meta元素
@@ -45,7 +52,7 @@ public class JsoupHelper {
         // 将visibility 为隐藏的找出来，并且将其设置成visible
         Elements elements = doc.select("[style=\"visibility: hidden;\"]");
         elements.attr("style","visibility: visible;");
-        
+
         return doc;
 
     }

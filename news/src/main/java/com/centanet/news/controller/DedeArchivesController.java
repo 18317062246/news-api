@@ -4,7 +4,9 @@ package com.centanet.news.controller;
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
+import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -95,6 +97,28 @@ public class DedeArchivesController {
     @ResponseBody
     public Result weChatDelete(HttpServletRequest request,@RequestParam(value = "newsid",required = false) Integer id) {
         return dedeArchivesService.weChatDelete(request);
+    }
+
+    /**
+     * 接口四 https://news.centanet.com/api/SendRequest
+     * C管家链接解析接口
+     */
+    @GetMapping("SendRequest")
+    @ResponseBody
+    public Result sendRequest(HttpServletRequest request, SendRequestVO sendRequestVO) {
+        Map<String,String> paramMap = RequestHelper.getAllParameterMap(request);
+        String result = RequestHelper.verifyCityOrPlatform(paramMap.get("cityen"),paramMap.get("platform"));
+        if (!"".equals(result)) {
+            return Result.error().msg(result);
+        }
+
+        try {
+            // Vo转化
+            FillVoHelper.FillVo(paramMap,sendRequestVO);
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        return dedeArchivesService.sendRequest(sendRequestVO);
     }
 }
 

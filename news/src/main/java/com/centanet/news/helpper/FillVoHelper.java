@@ -24,7 +24,8 @@ public class FillVoHelper {
         Field[] fields = clazz.getDeclaredFields();
         for (Field field : fields) {
             // 首先观察map里面是否有这个域所要的值，如果有，进行获取
-            if (map.get(field.getName()) != null){
+            String value = map.get(field.getName());
+            if (value != null && (!"".equals(value.trim()))){
                 field.setAccessible(true);
                 // 判断域的类型，然后进行填充
                 if (field.getType() == Integer.class) {

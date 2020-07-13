@@ -1,15 +1,14 @@
 package com.centanet.news.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArchives;
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.centanet.news.entity.dto.ArchivesDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 
 import javax.servlet.http.HttpServletRequest;
-import java.util.List;
 
 /**
  * <p>
@@ -58,4 +57,11 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      * @return
      */
     Result weChatDelete(HttpServletRequest request);
+
+    /**
+     * 对应接口https://news.centanet.com/api/SendRequest
+     * @param sendRequestVO 参数列表
+     * @return 直接返回结果。不用二次处理
+     */
+    Result sendRequest(SendRequestVO sendRequestVO);
 }

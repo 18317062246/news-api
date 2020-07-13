@@ -1,8 +1,11 @@
 package com.centanet.news.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
+import com.centanet.news.entity.DedeAddonArticle;
 import com.centanet.news.entity.DedeArcType;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.ArchivesDTO;
@@ -10,16 +13,21 @@ import com.centanet.news.entity.dto.NewsContentDTO;
 import com.centanet.news.entity.dto.ToViewArchivesDTO;
 import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
+import com.centanet.news.helpper.jsoup.JsoupHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
+import com.centanet.news.service.IDedeAddonArticleService;
 import com.centanet.news.service.IDedeArcTypeService;
 import com.centanet.news.service.IDedeArchivesService;
+import org.jsoup.nodes.Document;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
@@ -35,10 +43,14 @@ import java.util.Map;
  * @since 2020-07-06
  */
 @Service
+@Transactional(rollbackFor=Exception.class)
 public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, DedeArchives> implements IDedeArchivesService {
 
     @Autowired
     IDedeArcTypeService dedeArcTypeService;
+
+    @Autowired
+    IDedeAddonArticleService dedeAddonArticleService;
 
     @Override
     public Result listArchivesByCondition(HttpServletRequest request,ArchivesVO archivesVO) {
@@ -264,5 +276,92 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             return Result.ok().msg("文章下架成功").machineName().elapsed(time).total(1);
         }
         return Result.error().msg("该文章id不存在，请检查参数").machineName().elapsed(time);
+    }
+
+    /**
+     * 对应接口https://news.centanet.com/api/SendRequest
+     *
+     * @param sendRequestVO 参数列表
+     * @return 直接返回结果。不用二次处理
+     *
+     * 这里要更新或插入三张表（有先后顺序）：arctype表，archives表，addonarticle表
+     */
+    @Override
+    public Result sendRequest(SendRequestVO sendRequestVO) {
+        Long time = System.currentTimeMillis();
+        Document document = JsoupHelper.getDocumentByUrl(sendRequestVO.getUrl());
+
+        if (sendRequestVO.getUrl() ==null){
+            return Result.error().msg("请输入url参数");
+        }
+        // 默认的封面图片
+        String myLitPic = "https://pic.centanet.com/other/news/uploads/170217/211f21f95201442.jpg";
+        // 如果文章有封面图片，就设置一个封面图片
+        if (JsoupHelper.getFirstImage(document) != null){
+            myLitPic = JsoupHelper.getFirstImage(document);
+        }
+        // 获取有效的DOC
+        Document documentWithoutScriptAndMeta = JsoupHelper.getDocumentWithoutScriptAndMeta(document);
+
+
+        // 手写先更新或插入type表,获取type的id
+
+        // 查询数量，如果存在，则更新。否则插入
+        Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city",sendRequestVO.getCityen())
+                .eq("houseagent","cgj").eq("typename","C管家");
+
+        DedeArcType dedeArcTypeTemp = dedeArcTypeService.getBaseMapper().selectOne(queryArcTypeWrapper);
+        // 如果为空说明没有数据。我需要手动插入
+        if (dedeArcTypeTemp == null) {
+            DedeArcType dedeArcType = new DedeArcType();
+            dedeArcType.setSortRank(50);
+            dedeArcType.setTypename("C管家");
+            dedeArcType.setCity(sendRequestVO.getCityen());
+            dedeArcType.setHouseAgent("cgj");
+            dedeArcType.setTopId(0);
+            dedeArcTypeService.save(dedeArcType);
+            dedeArcTypeTemp = dedeArcType;
+        }
+        // type表搞定。最后获取typeid
+        Integer typeId = dedeArcTypeTemp.getId();
+
+        // 下面处理archives表：这个表是新增操作，没有那么多花里胡哨了
+        DedeArchives dedeArchives = new DedeArchives();
+        dedeArchives.setTypeId(typeId);
+        dedeArchives.setFlag("content");
+        String text = document.text();
+        dedeArchives.setTitle(text.substring(0,Math.min(29, text.indexOf(' '))));
+        // 这个HouseAgent才是作者。接口设计的不是很合理 下次这种东西如果开开始就规定好。也不用现在去校验了
+        if (sendRequestVO.getHouseagent()!=null && (!"".equals(sendRequestVO.getHouseagent()))){
+            dedeArchives.setWriter(sendRequestVO.getHouseagent());
+        }
+        // 进行非空判断
+        if (sendRequestVO.getSource()!=null && (!"".equals(sendRequestVO.getSource()))) {
+            dedeArchives.setSource(sendRequestVO.getSource());
+        }
+
+        // 这个我还没想好怎么爬取。先将就用一张默认的图片
+        dedeArchives.setLitPic(myLitPic);
+        dedeArchives.setUpper(0);
+
+        boolean b = this.save(dedeArchives);
+        if (!b){
+            Result.error().msg("插入DedeArchives表失败");
+        }
+        // 这个就是那个要返回的文章id
+        Integer archiveId = dedeArchives.getId();
+
+        // 现在轮到文章主体了的更新了 表dede_addonarticle
+        DedeAddonArticle dedeAddonArticle = new DedeAddonArticle();
+        dedeAddonArticle.setAid(archiveId);
+        dedeAddonArticle.setTypeId(typeId);
+        dedeAddonArticle.setBody(document.toString());
+        boolean b2 = dedeAddonArticleService.save(dedeAddonArticle);
+        if (!b2) {
+            return Result.error().msg("插入表dede_addonarticle失败");
+        }
+        time = System.currentTimeMillis() - time;
+        // 接口定义有点奇怪，明明返回的是文章id，但是返回参数叫Typeid
+        return Result.ok().data("Typeid",archiveId).machineName().elapsed(time);
     }
 }
