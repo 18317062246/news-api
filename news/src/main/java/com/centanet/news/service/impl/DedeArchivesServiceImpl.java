@@ -182,26 +182,14 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     @Override
     public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
         Long time = System.currentTimeMillis();
-        /**
-         * 逻辑思路：参数全部从request获取，通过将K转成小写的形式
-         * 这里有很多冗余代码。优化空间很大
-         */
         Map<String,String> paramMap = RequestHelper.getAllParameterMap(request);
 
-        /**
-         * 验证平台和城市参数是否上传
-         */
-
-
+        // 验证平台和城市参数是否上传
         String result = RequestHelper.verifyCityOrPlatform(paramMap.get("cityen"),paramMap.get("platform"));
         // 如果不为空，说明已经出错了。直接返回掉
         if (!"".equals(result)) {
             return Result.error().msg(result);
         }
-        /**
-         * 终于验证完了可以写业务逻辑了
-         * 更新资讯
-         */
         DedeArchives dedeArchives = new DedeArchives();
         // 资讯id
         if (paramMap.get("newsid") ==null) {
@@ -298,7 +286,6 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     public Result sendRequest(SendRequestVO sendRequestVO) {
         Long time = System.currentTimeMillis();
         Document document = JsoupHelper.getDocumentByUrl(sendRequestVO.getUrl());
-
         if (sendRequestVO.getUrl() ==null){
             return Result.error().msg("请输入url参数");
         }
@@ -337,7 +324,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         DedeArchives dedeArchives = new DedeArchives();
         dedeArchives.setTypeId(typeId);
         dedeArchives.setFlag("content");
-        String text = document.text();
+        String text = documentWithoutScriptAndMeta.text();
         dedeArchives.setTitle(text.substring(0,Math.min(29, text.indexOf(' '))));
         // 这个HouseAgent才是作者。接口设计的不是很合理 下次这种东西如果开开始就规定好。也不用现在去校验了
         if (sendRequestVO.getHouseagent()!=null && (!"".equals(sendRequestVO.getHouseagent()))){
@@ -348,7 +335,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             dedeArchives.setSource(sendRequestVO.getSource());
         }
 
-        // 这个我还没想好怎么爬取。先将就用一张默认的图片
+        // 设置图片
         dedeArchives.setLitPic(myLitPic);
         dedeArchives.setUpper(0);
 
@@ -363,7 +350,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         DedeAddonArticle dedeAddonArticle = new DedeAddonArticle();
         dedeAddonArticle.setAid(archiveId);
         dedeAddonArticle.setTypeId(typeId);
-        dedeAddonArticle.setBody(document.toString());
+        dedeAddonArticle.setBody(documentWithoutScriptAndMeta.toString());
         boolean b2 = dedeAddonArticleService.save(dedeAddonArticle);
         if (!b2) {
             return Result.error().msg("插入表dede_addonarticle失败");
