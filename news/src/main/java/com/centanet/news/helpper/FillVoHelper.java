@@ -48,12 +48,12 @@ public class FillVoHelper {
         /**
          * 城市
          */
-        archivesVO.setCityEn(paramMap.get("cityen"));
+        archivesVO.setCityen(paramMap.get("cityen"));
         /**
          * 栏目id （typeid还是typeid2（2这个参数没用））
          */
         if (paramMap.get("typeid") != null && !"".equals(paramMap.get("typeid"))) {
-            archivesVO.setTypeId(Integer.valueOf(paramMap.get("typeid")));
+            archivesVO.setTypeid(Integer.valueOf(paramMap.get("typeid")));
         }
         /** 标题  （模糊查询）
          *
@@ -94,7 +94,7 @@ public class FillVoHelper {
          *
          */
         if (paramMap.get("pagesize") != null) {
-            archivesVO.setPageSize(Integer.valueOf(paramMap.get("pagesize")));
+            archivesVO.setPagesize(Integer.valueOf(paramMap.get("pagesize")));
         }
 
         /**
@@ -115,7 +115,7 @@ public class FillVoHelper {
          *
          */
         if (paramMap.get("isdesc") != null) {
-            archivesVO.setIsDesc(Integer.valueOf(paramMap.get("isdesc")));
+            archivesVO.setIsdesc(Integer.valueOf(paramMap.get("isdesc")));
         }
     }
 

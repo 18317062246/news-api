@@ -16,11 +16,11 @@ public class ArchivesVO {
     /**
      * 城市
      */
-    private String cityEn;
+    private String cityen;
     /**
      * 栏目id （typeid还是typeid2（2这个参数没用））
      */
-    private Integer typeId;
+    private Integer typeid;
     /** 标题  （模糊查询）
      *
      */
@@ -50,7 +50,7 @@ public class ArchivesVO {
     /** 页面大小 **（分页功能参数之一）** 默认值15
      *
      */
-    private Integer pageSize;
+    private Integer pagesize;
 
     /**
     *  上下架状态参数。（默认值等于1）（1是上架） 默认值1
@@ -65,7 +65,7 @@ public class ArchivesVO {
     /** 0:正序、1：倒序 ，不传默认1 （排序功能之一）
      *
      */
-    private Integer isDesc;
+    private Integer isdesc;
 
     /**
      * location 参数

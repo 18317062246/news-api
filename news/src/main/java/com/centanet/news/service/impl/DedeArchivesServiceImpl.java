@@ -75,27 +75,33 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (archivesVO.getPage() == null) {
             archivesVO.setPage(1);
         }
-        if (archivesVO.getPageSize() == null) {
-            archivesVO.setPageSize(15);
+        if (archivesVO.getPagesize() == null) {
+            archivesVO.setPagesize(15);
         }
         if (archivesVO.getOrder() == null) {
             archivesVO.setOrder(0);
         }
-        if (archivesVO.getIsDesc() == null) {
-            archivesVO.setIsDesc(1);
+        if (archivesVO.getIsdesc() == null) {
+            archivesVO.setIsdesc(1);
         }
         if (archivesVO.getUpper() == null) {
             archivesVO.setUpper(1);
         }
 
         //对Vo进行填充
-        FillVoHelper.fillArchivesVo(allParameterMap,archivesVO);
+        try {
+            FillVoHelper.fillVo(allParameterMap,archivesVO);
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        }
 
         //先查询数量在分页
         // 总条数
         int total = this.baseMapper.countArchivesByCondition(archivesVO);
-
-        int pageSize = archivesVO.getPageSize();
+        if (total ==0) {
+            return Result.ok().msg("该条件下没有数据");
+        }
+        int pageSize = archivesVO.getPagesize();
         // 总页数
         int pageTotal = 0;
         if (total%pageSize !=0) {
@@ -132,6 +138,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         for (ArchivesDTO archivesDTO : list) {
             ToViewArchivesDTO toViewArchivesDTO = new ToViewArchivesDTO();
             TranslateArchivesDTOHelper.translate(archivesDTO, toViewArchivesDTO);
+            // 这个typedir不取数据库的字段，也是拼接的
+            toViewArchivesDTO.setTypeDir(toViewArchivesDTO.getFilename());
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
         timeMillis = System.currentTimeMillis() - timeMillis;

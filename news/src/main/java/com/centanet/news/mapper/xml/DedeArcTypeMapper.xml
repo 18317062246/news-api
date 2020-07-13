@@ -47,6 +47,7 @@
             and location = #{location}
         </if>
 
+
     </select>
 
     <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultMap="ArcTypeDTOMap">
@@ -77,6 +78,7 @@
         <if test="location !=null and location !=''">
             and a.location = #{location}
         </if>
+        order by a.sortrank
     </select>
 
 </mapper>

@@ -9,20 +9,20 @@
         INNER JOIN dede_arctype b on b.id = a.typeid
         left join dede_addonarticle c on c.aid = a.id
         where a.upper = #{upper}
-        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
-            and (b.city = #{cityEn} or b.city = 'dss')
+        <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
+            and (b.city = #{cityen} or b.city = 'dss')
         </if>
-        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
-            and b.city = #{cityEn}
+        <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
+            and b.city = #{cityen}
         </if>
         <if test="platform == 'wechat'">
             and c.body is not null
         </if>
-        <if test="typeId !=null">
-            and b.id = #{typeId}
+        <if test="typeid !=null">
+            and b.id = #{typeid}
         </if>
         <if test="location ==null || location =='right'">
-            and (b.location is null or b.location = 'right')
+            and (b.location is null or b.location = 'right' or b.location = '')
         </if>
         <if test="location == 'baike'">
             and b.location = 'baike'
@@ -46,13 +46,13 @@
             when 3 then a.sortrank
             else a.pubdate
         end
-        <if test="isDesc == 1">
+        <if test="isdesc == 1">
             desc
         </if>
-        <if test="isDesc != 1">
+        <if test="isdesc != 1">
             asc
         </if>
-        limit #{page} , #{pageSize}
+        limit #{page} , #{pagesize}
 
     </select>
     <!-- 对应接口https://news.centanet.com /api /getnewslist 查询总条数-->
@@ -63,21 +63,21 @@
     INNER JOIN dede_arctype b on b.id = a.typeid
     left join dede_addonarticle c on c.aid = a.id
     where a.upper = #{upper}
-    <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
-       and (b.city = #{cityEn} or b.city = 'dss')
+    <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
+       and (b.city = #{cityen} or b.city = 'dss')
     </if>
-    <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
-        and b.city = #{cityEn}
+    <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
+        and b.city = #{cityen}
     </if>
     <if test="platform == 'wechat'">
         and c.body is not null
     </if>
-    <if test="typeId !=null">
-        and a.typeid = #{typeId}
+    <if test="typeid !=null">
+        and a.typeid = #{typeid}
     </if>
 
         <if test="location ==null || location =='right'">
-            and (b.location is null or b.location = 'right')
+            and (b.location is null or b.location = 'right' or location = '')
         </if>
         <if test="location == 'baike'">
             and b.location = 'baike'
