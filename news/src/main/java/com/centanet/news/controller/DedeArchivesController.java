@@ -104,7 +104,7 @@ public class DedeArchivesController {
         try {
             FillVoHelper.fillVo(paramMap,wechatUpdateVO);
         } catch (IllegalAccessException e) {
-            throw new NewsException(412, "参数转化出错,出错的位置：getNewsList方法转化archivesVo时出错");
+            throw new NewsException(412, "参数转化出错,出错的位置：getNewsList方法转化archivesVo时出错", e);
         }
         return dedeArchivesService.weChatUpdate(wechatUpdateVO);
     }
@@ -149,6 +149,10 @@ public class DedeArchivesController {
         String isError = NewsVerifyHelper.myPretreatment(request,sendRequestVO);
         if (isError != null) {
             return Result.error().msg(isError);
+        }
+        // URL是必填的参数。先校验
+        if (sendRequestVO.getUrl() ==null){
+            return Result.error().msg("请输入url参数");
         }
         return dedeArchivesService.sendRequest(sendRequestVO);
     }

@@ -30,7 +30,7 @@ public class NewsVerifyHelper {
             // Vo转化
             FillVoHelper.fillVo(allParameterMap,object);
         } catch (IllegalAccessException e) {
-            throw  new NewsException(412,"参数转化出错,请检查是否有异常参数。出错的类为FillVoHelper");
+            throw  new NewsException(412,"参数转化出错,请检查是否有异常参数。出错的类为FillVoHelper",e);
         }
         // 若一切正常 返回空
         return null;

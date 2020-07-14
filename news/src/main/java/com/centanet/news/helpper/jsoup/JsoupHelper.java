@@ -24,7 +24,7 @@ public class JsoupHelper {
         try {
             return Jsoup.connect(url).get();
         } catch (IllegalArgumentException | IOException e) {
-            throw new NewsException(410,"JsoupHelper类出现了异常，该URL: "+url+" 无法爬取。请检查URL");
+            throw new NewsException(410,"该URL: "+url+" 无法爬取。请检查URL", e);
         }
     }
     public static String getFirstImage(Document document) {

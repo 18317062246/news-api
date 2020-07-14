@@ -189,7 +189,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             return Result.error().msg("该资讯id不存在");
         }
         time = System.currentTimeMillis() - time;
-        return Result.ok().msg("资讯更新成功").machineName().elapsed(time).total(1);
+        return Result.ok().msg("更新成功").data("Status",1).machineName().elapsed(time).total(1);
     }
 
     /**
@@ -209,7 +209,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         time = System.currentTimeMillis() - time;
         if (deleted) {
-            return Result.ok().msg("文章下架成功").machineName().elapsed(time).total(1);
+            return Result.ok().msg("下架成功").data("Status",0).machineName().elapsed(time).total(1);
         }
         return Result.error().msg("该文章id不存在，请检查参数").machineName().elapsed(time);
     }
@@ -226,9 +226,6 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     public Result sendRequest(SendRequestVO sendRequestVO) {
         long time = System.currentTimeMillis();
         Document document = JsoupHelper.getDocumentByUrl(sendRequestVO.getUrl());
-        if (sendRequestVO.getUrl() ==null){
-            return Result.error().msg("请输入url参数");
-        }
         // 默认的封面图片
         String myLitPic = "https://pic.centanet.com/other/news/uploads/170217/211f21f95201442.jpg";
         // 如果文章有封面图片，就设置一个封面图片
