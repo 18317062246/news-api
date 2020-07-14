@@ -8,6 +8,7 @@ import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 import com.centanet.news.handler.NewsException;
 import com.centanet.news.helpper.FillVoHelper;
+import com.centanet.news.helpper.NewsVerifyHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
 import io.swagger.annotations.ApiImplicitParam;
@@ -34,19 +35,20 @@ public class DedeArchivesController {
 
     public static final String NEWSID = "newsid";
 
-    private IDedeArchivesService dedeArchivesService;
     @Autowired
-    public DedeArchivesController(IDedeArchivesService dedeArchivesService) {
-        this.dedeArchivesService = dedeArchivesService;
-    }
+    private IDedeArchivesService dedeArchivesService;
+
 
 
     @GetMapping("getnewslist")
     @ResponseBody
     public Result getNewsList(HttpServletRequest request,ArchivesVO archivesVO) {
+        String isError = NewsVerifyHelper.myPretreatment(request,archivesVO);
+        if (isError != null) {
+            return Result.error().msg(isError);
+        }
 
-
-        return dedeArchivesService.listArchivesByCondition(request,archivesVO);
+        return dedeArchivesService.listArchivesByCondition(archivesVO);
     }
 
     /**
@@ -88,8 +90,23 @@ public class DedeArchivesController {
     @GetMapping("wechatupdate")
     @ResponseBody
     public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
-
-        return dedeArchivesService.weChatUpdate(request,wechatUpdateVO);
+        Map<String,String> paramMap = RequestHelper.getAllParameterMap(request);
+        // 验证平台和城市参数是否上传
+        String result = RequestHelper.basicVerify(paramMap);
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (!"".equals(result)) {
+            return Result.error().msg(result);
+        }
+        // 资讯id
+        if (paramMap.get(NEWSID) ==null) {
+            return Result.error().msg("资讯id为空无法进行操作");
+        }
+        try {
+            FillVoHelper.fillVo(paramMap,wechatUpdateVO);
+        } catch (IllegalAccessException e) {
+            throw new NewsException(412, "参数转化出错,出错的位置：getNewsList方法转化archivesVo时出错");
+        }
+        return dedeArchivesService.weChatUpdate(wechatUpdateVO);
     }
 
     /**
@@ -129,17 +146,9 @@ public class DedeArchivesController {
     @GetMapping("SendRequest")
     @ResponseBody
     public Result sendRequest(HttpServletRequest request, SendRequestVO sendRequestVO) {
-        Map<String,String> paramMap = RequestHelper.getAllParameterMap(request);
-        String result = RequestHelper.verifyCityOrPlatform(paramMap.get("cityen"),paramMap.get("platform"));
-        if (!"".equals(result)) {
-            return Result.error().msg(result);
-        }
-
-        try {
-            // Vo转化
-            FillVoHelper.fillVo(paramMap,sendRequestVO);
-        } catch (IllegalAccessException e) {
-            throw  new NewsException(412,"参数转化出错,请检查是否有异常参数。出错的类为FillVoHelper");
+        String isError = NewsVerifyHelper.myPretreatment(request,sendRequestVO);
+        if (isError != null) {
+            return Result.error().msg(isError);
         }
         return dedeArchivesService.sendRequest(sendRequestVO);
     }
