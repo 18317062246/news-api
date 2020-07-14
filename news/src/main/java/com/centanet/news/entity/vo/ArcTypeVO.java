@@ -1,8 +1,6 @@
 package com.centanet.news.entity.vo;
 
 import lombok.Data;
-import lombok.Getter;
-import lombok.NonNull;
 
 /**
  * @Author: wbdengtt
@@ -10,7 +8,7 @@ import lombok.NonNull;
  */
 @Data
 public class ArcTypeVO {
-    private String cityEn;
+    private String cityen;
     private String platform;
     private Integer id;
     private String agent;

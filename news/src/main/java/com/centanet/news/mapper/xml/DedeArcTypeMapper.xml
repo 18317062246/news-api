@@ -24,32 +24,6 @@
         </collection>
     </resultMap>
 
-    <select id="listArcType0" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultType="com.centanet.news.entity.dto.ArcTypeDTO">
-        select id,typename as 'columnsName',typedir as 'url',location,topid
-        from dede_arctype
-        where
-        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
-            (city = #{cityEn} or city = 'dss')
-        </if>
-        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
-            city = #{cityEn}
-        </if>
-        <if test="id !=null">
-            and topid = #{id}
-        </if>
-        <if test="agent !=null and agent !=''">
-            and houseAgent = #{agent}
-        </if>
-        <if test="location ==null or location ==''">
-            and (location = 'right' or location is null)
-        </if>
-        <if test="location !=null and location !=''">
-            and location = #{location}
-        </if>
-
-
-    </select>
-
     <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultMap="ArcTypeDTOMap">
         select a.id,a.typename as 'columnsName',a.typedir as 'url',a.location,a.topid ,
         b.id as 'bid',b.typename as 'bcolumnsName',b.typedir as 'burl',b.location as 'blocation',
@@ -61,10 +35,10 @@
         LEFT JOIN dede_arctype c on c.topid = b.id
         where
         <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
-            (a.city = #{cityEn} or a.city = 'dss')
+            (a.city = #{cityen} or a.city = 'dss')
         </if>
         <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
-            a.city = #{cityEn}
+            a.city = #{cityen}
         </if>
         <if test="id !=null">
             and a.topid = #{id}
