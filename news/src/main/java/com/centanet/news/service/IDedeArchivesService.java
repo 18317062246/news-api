@@ -8,7 +8,7 @@ import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 
-import javax.servlet.http.HttpServletRequest;
+
 
 /**
  * <p>
@@ -21,15 +21,15 @@ import javax.servlet.http.HttpServletRequest;
 public interface IDedeArchivesService extends IService<DedeArchives> {
     /**
      * 业务逻辑都应该写在service里面。不要写在controller里面
-     * @param archivesVO
-     * @return
+     * @param archivesVO 封装页面传递的参数
+     * @return 返回统一格式的结果
      */
-    Result listArchivesByCondition(HttpServletRequest request, ArchivesVO archivesVO);
+    Result listArchivesByCondition(ArchivesVO archivesVO);
 
     /**
      * 根据id查询文章内容 对应接口https://news.centanet.com/api/getnewscontent
      * @param id 文章id
-     * @return
+     * @return 返回list统一格式的结果
      */
     ListResult getNewsContentById(Integer id);
 
@@ -44,11 +44,10 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
     /**
      * 保存文章
      * 对应接口 https://news.centanet.com/api/WechatUpdate
-     * @param request
-     * @param wechatUpdateVO
-     * @return
+     * @param wechatUpdateVO 封装页面参数
+     * @return 返回统一格式的结果
      */
-    Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO);
+    Result weChatUpdate(WechatUpdateVO wechatUpdateVO);
 
     /**
      * 删除文章（文章下架）
