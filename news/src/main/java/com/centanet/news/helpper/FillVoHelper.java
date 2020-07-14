@@ -26,10 +26,10 @@ public class FillVoHelper {
                 // 判断域的类型，然后进行填充
                 if (field.getType() == Integer.class) {
                     // 将数据填充到 vo对象的域里面
-                    field.set(vo,Integer.valueOf(map.get(field.getName())));
+                    field.set(vo,Integer.valueOf(value.trim()));
                 }
                 if (field.getType() == String.class) {
-                    field.set(vo, map.get(field.getName()));
+                    field.set(vo, value);
                 }
             }
         }
