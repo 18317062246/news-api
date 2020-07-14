@@ -90,7 +90,21 @@ public class DedeArchivesController {
     @GetMapping("wechatdelete")
     @ResponseBody
     public Result weChatDelete(HttpServletRequest request,@RequestParam(value = "newsid",required = false) Integer id) {
-        return dedeArchivesService.weChatDelete(request);
+
+        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
+        // 验证平台和城市参数是否上传
+        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        // 如果不为空，说明已经出错了。直接返回掉
+        if (!"".equals(result)) {
+            return Result.error().msg(result);
+        }
+        String newsid = allParameterMap.get("newsid");
+        if (newsid != null && !"".equals(newsid)){
+            id = Integer.valueOf(newsid);
+            return dedeArchivesService.weChatDelete(id);
+        }
+        return Result.error().msg("newsid 参数输入不正确");
+
     }
 
     /**
