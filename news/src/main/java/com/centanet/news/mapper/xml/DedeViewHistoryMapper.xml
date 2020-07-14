@@ -5,7 +5,7 @@
         INSERT into
         dede_viewhistory(HistoryValue,CityEn,AppName,HistorytUrl,Referer)
         VALUES(
-        #{newsId},#{cityEn},#{platform},#{url},#{referer}
+        #{newsid},#{cityen},#{platform},#{url},#{referer}
         )
     </insert>
 </mapper>

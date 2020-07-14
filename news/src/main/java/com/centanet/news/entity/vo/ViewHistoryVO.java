@@ -10,8 +10,8 @@ import lombok.Data;
 @Data
 public class ViewHistoryVO {
     private String platform;
-    private String cityEn;
-    private Integer newsId;
+    private String cityen;
+    private Integer newsid;
     private String url;
     private String referer;
 }
