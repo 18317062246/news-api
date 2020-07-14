@@ -10,6 +10,9 @@ import com.centanet.news.handler.NewsException;
 import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,6 +31,9 @@ import java.util.Map;
 @RequestMapping("/api")
 @CrossOrigin
 public class DedeArchivesController {
+
+    public static final String NEWSID = "newsid";
+
     private IDedeArchivesService dedeArchivesService;
     @Autowired
     public DedeArchivesController(IDedeArchivesService dedeArchivesService) {
@@ -46,32 +52,36 @@ public class DedeArchivesController {
     /**
      * 接口三 详情接口
      * https://news.centanet.com/api/getnewscontent
-     * @param city cityen 参数，要么在请求头，要么在列表里
-     * @param platform 平台参数
-     * @param id 咨询id
+     *
      * @return 返回咨询详情列表
      */
     @GetMapping("getnewscontent")
     @ResponseBody
-    public ListResult getNewsContent(HttpServletRequest request, @RequestParam(value = "cityen",required = false)String city, @RequestParam(value = "platform",required = false) String platform, @RequestParam(value = "newsid", required = false) Integer id) {
+    @ApiOperation(value = "获取文章详情",notes = "获取文章详情")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(name = "cityen",value = "城市", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "platform",value = "平台", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "newsid",value = "文章id", paramType = "query", dataType = "int")
+    })
+    public ListResult getNewsContent(HttpServletRequest request) {
         // 不区分大小写。获取参数
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
 
         // 验证平台和城市参数是否上传.以及验证平台是否支持
-        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        String result = RequestHelper.basicVerify(allParameterMap);
         // 如果不为空，说明已经出错了。直接返回掉
         if (!"".equals(result)) {
             return ListResult.error().msg(result);
         }
-        if (allParameterMap.get("newsid") == null) {
+        String id = allParameterMap.get(NEWSID);
+        if (id == null) {
             return ListResult.error().msg("必须上传newsid参数");
         }
-        return dedeArchivesService.getNewsContentById(Integer.valueOf(allParameterMap.get("newsid")));
+        return dedeArchivesService.getNewsContentById(Integer.valueOf(id));
     }
 
     /**
      * 接口六
-     * 保存文章
      * 对应接口 https://news.centanet.com/api/WechatUpdate
      * @return 返回结果
      */
@@ -89,19 +99,24 @@ public class DedeArchivesController {
      */
     @GetMapping("wechatdelete")
     @ResponseBody
-    public Result weChatDelete(HttpServletRequest request,@RequestParam(value = "newsid",required = false) Integer id) {
+    @ApiOperation(value = "删除文章接口",notes = "文章下架")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(name = "cityen",value = "城市", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "platform",value = "平台", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "newsid",value = "文章id", paramType = "query", dataType = "int")
+    })
+    public Result weChatDelete(HttpServletRequest request) {
 
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
         // 验证平台和城市参数是否上传
-        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
+        String result = RequestHelper.basicVerify(allParameterMap);
         // 如果不为空，说明已经出错了。直接返回掉
         if (!"".equals(result)) {
             return Result.error().msg(result);
         }
-        String newsid = allParameterMap.get("newsid");
-        if (newsid != null && !"".equals(newsid)){
-            id = Integer.valueOf(newsid);
-            return dedeArchivesService.weChatDelete(id);
+        String id = allParameterMap.get(NEWSID);
+        if (id != null && !"".equals(id)){
+            return dedeArchivesService.weChatDelete(Integer.valueOf(id));
         }
         return Result.error().msg("newsid 参数输入不正确");
 
