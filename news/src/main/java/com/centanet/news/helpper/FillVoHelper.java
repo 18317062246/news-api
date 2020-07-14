@@ -16,7 +16,7 @@ public class FillVoHelper {
      * 目前只能处理String和Integer
      */
     public static void fillVo(Map<String,String> map, Object vo) throws IllegalAccessException {
-        Class clazz = vo.getClass();
+        Class<?> clazz = vo.getClass();
         Field[] fields = clazz.getDeclaredFields();
         for (Field field : fields) {
             // 首先观察map里面是否有这个域所要的值，如果有，进行获取
