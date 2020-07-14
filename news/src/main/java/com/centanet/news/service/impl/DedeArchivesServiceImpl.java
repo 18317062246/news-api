@@ -15,9 +15,6 @@ import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
-import com.centanet.news.handler.NewsException;
-import com.centanet.news.helpper.FillVoHelper;
-import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
 import com.centanet.news.helpper.jsoup.JsoupHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
@@ -30,10 +27,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
  * <p>
@@ -54,21 +49,13 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     IDedeAddonArticleService dedeAddonArticleService;
 
     @Override
-    public Result listArchivesByCondition(HttpServletRequest request,ArchivesVO archivesVO) {
+    public Result listArchivesByCondition(ArchivesVO archivesVO) {
         // 计算耗时
-        Long timeMillis = System.currentTimeMillis();
+        long timeMillis = System.currentTimeMillis();
 
-        // 老规矩 平台和参数这两个参数必须有
-        // 不区分大小写。获取参数
-        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
-        // 验证平台和城市参数是否上传.以及验证平台是否支持
-        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
-        // 如果不为空，说明已经出错了。直接返回掉
-        if (!"".equals(result)) {
-            return Result.error().msg(result);
-        }
 
-        /**
+
+        /*
          * 获取文章列表 接口二
          * 设置分页参数
          * 默认page=1，pagesize=15，order=0,isdesc=1 upper默认值是1
@@ -89,14 +76,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             archivesVO.setUpper(1);
         }
 
-        //对Vo进行填充
-        try {
-            FillVoHelper.fillVo(allParameterMap,archivesVO);
-        } catch (IllegalAccessException e) {
-            throw new NewsException(410,"参数转化时出错，出错方法：FillVoHelper.fillVo(allParameterMap,archivesVO)，转化archivesVo出错");
-        }
-
-        //先查询数量在分页
+        // 先查询数量再分页
         // 总条数
         int total = this.baseMapper.countArchivesByCondition(archivesVO);
         if (total ==0) {
@@ -111,7 +91,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (total%pageSize ==0) {
             pageTotal = (total/pageSize);
         }
-        /**
+        /*
          * 查询的page从0开始  limit a,b
          * a= (page-1)*size
          * b= size
@@ -123,7 +103,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             archivesVO.setPage(pageTotal);
         }
 
-        /**
+        /*
          * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
          */
         archivesVO.setPage((archivesVO.getPage()-1)*pageSize);
@@ -132,7 +112,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
 
 
-        /**
+        /*
          * 漫天过海，进行转换
          */
         List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
@@ -150,19 +130,17 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
     @Override
     public ListResult getNewsContentById(Integer id) {
-        Long time = System.currentTimeMillis();
-        /**
+        long time = System.currentTimeMillis();
+        /*
          * id 精准查询其实应该是只有一个值
          */
         List<NewsContentDTO> newsContentDTO = this.baseMapper.getNewsContentById(id);
         if (newsContentDTO.isEmpty()) {
             return ListResult.ok().msg("这个id没有对应的数据");
         }
-        /**
-         * 漫天过海，偷梁换柱
-         */
 
-        /**
+        /*
+         * 漫天过海，偷梁换柱
          * 本来可以不需要的，但是因为弄错了文档。多写点冗余的东西
          */
         ToViewNewsContentDTO toViewNewsContentDTO = new ToViewNewsContentDTO();
@@ -181,29 +159,23 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     }
 
     @Override
-    public Result weChatUpdate(HttpServletRequest request, WechatUpdateVO wechatUpdateVO) {
-        Long time = System.currentTimeMillis();
-        Map<String,String> paramMap = RequestHelper.getAllParameterMap(request);
+    public Result weChatUpdate(WechatUpdateVO wechatUpdateVO) {
+        long time = System.currentTimeMillis();
 
-        // 验证平台和城市参数是否上传
-        String result = RequestHelper.verifyCityOrPlatform(paramMap.get("cityen"),paramMap.get("platform"));
-        // 如果不为空，说明已经出错了。直接返回掉
-        if (!"".equals(result)) {
-            return Result.error().msg(result);
-        }
         DedeArchives dedeArchives = new DedeArchives();
-        // 资讯id
-        if (paramMap.get("newsid") ==null) {
-            return Result.error().msg("资讯id为空无法进行操作");
-        }
-        dedeArchives.setId(Integer.valueOf(paramMap.get("newsid")));
+
+        dedeArchives.setId(wechatUpdateVO.getNewsid());
         // 标题
-        if (paramMap.get("title") !=null) {
-            dedeArchives.setTitle(paramMap.get("title"));
+        if (wechatUpdateVO.getTitle() !=null) {
+            dedeArchives.setTitle(wechatUpdateVO.getTitle());
         }
         // 资讯摘要
-        if (paramMap.get("description") != null){
-            dedeArchives.setDescription(paramMap.get("description"));
+        if (wechatUpdateVO.getDescription() != null){
+            dedeArchives.setDescription(wechatUpdateVO.getDescription());
+        }
+        // 经纪人对应writer字段
+        if (wechatUpdateVO.getHouseagent() != null) {
+            dedeArchives.setWriter(wechatUpdateVO.getHouseagent());
         }
 
         // 上架状态
@@ -211,25 +183,6 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         boolean arch = this.updateById(dedeArchives);
         if (!arch) {
             return Result.error().msg("该资讯id可能不存在");
-        }
-
-        /**
-         * 更新资讯类型表
-         */
-        // 先获取资讯类型的id
-        dedeArchives = this.baseMapper.selectById(paramMap.get("newsid"));
-        Integer typeId = dedeArchives.getTypeId();
-        DedeArcType dedeArcType = new DedeArcType();
-        dedeArcType.setId(typeId);
-        // 经纪人编号
-        if (paramMap.get("houseagent") !=null) {
-            dedeArcType.setHouseAgent(paramMap.get("houseagent"));
-        }
-        //城市
-        dedeArcType.setCity(paramMap.get("cityen"));
-        boolean arcType = dedeArcTypeService.updateById(dedeArcType);
-        if (!arcType) {
-            return Result.ok().msg("该资讯资讯已经上架成功，但需要提醒该资讯与的栏目id（typeId） 无效");
         }
 
         time = System.currentTimeMillis() - time;
@@ -241,14 +194,12 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
      * 删除文章（文章下架）
      * 对应接口：https://news.centanet.com/api/WechatDelete
      * @param id 文章id
-     * @return
+     * @return 返回统一返回格式的结果
      */
     @Override
     public Result weChatDelete(Integer id) {
-        Long time = System.currentTimeMillis();
-        /**
-         * 真正的业务逻辑
-         */
+        long time = System.currentTimeMillis();
+
         DedeArchives dedeArchives = new DedeArchives();
         dedeArchives.setId(id);
         dedeArchives.setUpper(0);
@@ -271,7 +222,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
      */
     @Override
     public Result sendRequest(SendRequestVO sendRequestVO) {
-        Long time = System.currentTimeMillis();
+        long time = System.currentTimeMillis();
         Document document = JsoupHelper.getDocumentByUrl(sendRequestVO.getUrl());
         if (sendRequestVO.getUrl() ==null){
             return Result.error().msg("请输入url参数");
@@ -286,9 +237,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         Document documentWithoutScriptAndMeta = JsoupHelper.getDocumentWithoutScriptAndMeta(document);
 
 
-        // 手写先更新或插入type表,获取type的id
-
-        // 查询数量，如果存在，则更新。否则插入
+        // 手写 先更新或插入type表,获取type的id
+        // 查询是否存在，如果存在，则更新。否则插入
         Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city",sendRequestVO.getCityen())
                 .eq("houseagent","cgj").eq("typename","C管家");
 
