@@ -34,10 +34,10 @@
         left join dede_arctype b on b.topid = a.id
         LEFT JOIN dede_arctype c on c.topid = b.id
         where
-        <if test="cityEn == 'dl' or cityEn =='cc' or cityEn =='hrb' or cityEn=='sy'">
+        <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
             (a.city = #{cityen} or a.city = 'dss')
         </if>
-        <if test="cityEn != 'dl' and cityEn !='cc' and cityEn !='hrb' and cityEn!='sy'">
+        <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
             a.city = #{cityen}
         </if>
         <if test="id !=null">

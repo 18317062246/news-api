@@ -22,7 +22,7 @@ public class ArcTypeDTO {
     private String url;
     @JsonProperty("Location")
     private String location;
-    @JsonProperty("TopID")
+    @JsonProperty("TopId")
     private Integer topId;
     @JsonProperty("ChildList")
     private List<ArcTypeDTO> childList;

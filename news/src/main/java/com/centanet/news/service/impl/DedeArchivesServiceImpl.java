@@ -135,15 +135,16 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
          * id 精准查询其实应该是只有一个值
          */
         List<NewsContentDTO> newsContentDTO = this.baseMapper.getNewsContentById(id);
+        ToViewNewsContentDTO toViewNewsContentDTO = new ToViewNewsContentDTO();
         if (newsContentDTO.isEmpty()) {
-            return ListResult.ok().msg("这个id没有对应的数据");
+            return ListResult.ok().msg("无数据").result(toViewNewsContentDTO).total(0).elapsed(0L);
         }
 
         /*
          * 漫天过海，偷梁换柱
          * 本来可以不需要的，但是因为弄错了文档。多写点冗余的东西
          */
-        ToViewNewsContentDTO toViewNewsContentDTO = new ToViewNewsContentDTO();
+
         BeanUtils.copyProperties(newsContentDTO.get(0),toViewNewsContentDTO);
         toViewNewsContentDTO.setTypeid2(Integer.valueOf(newsContentDTO.get(0).getTypeid()));
         toViewNewsContentDTO.setPubDate(newsContentDTO.get(0).getPubdate().toString());
