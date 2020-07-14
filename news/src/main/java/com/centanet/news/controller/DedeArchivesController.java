@@ -6,6 +6,7 @@ import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
+import com.centanet.news.handler.NewsException;
 import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
@@ -32,14 +33,7 @@ public class DedeArchivesController {
     public DedeArchivesController(IDedeArchivesService dedeArchivesService) {
         this.dedeArchivesService = dedeArchivesService;
     }
-    /**
-     * 这个是为了测试项目搭建是否合理设置的。主要不要用list返回。因为数据太多了
-     */
-    @GetMapping("list")
-    @ResponseBody
-    public Result listArchives(){
-        return Result.ok().data("item",dedeArchivesService.getById(280));
-    }
+
 
     @GetMapping("getnewslist")
     @ResponseBody
@@ -116,7 +110,7 @@ public class DedeArchivesController {
             // Vo转化
             FillVoHelper.fillVo(paramMap,sendRequestVO);
         } catch (IllegalAccessException e) {
-            e.printStackTrace();
+            throw  new NewsException(412,"参数转化出错,请检查是否有异常参数。出错的类为FillVoHelper");
         }
         return dedeArchivesService.sendRequest(sendRequestVO);
     }
