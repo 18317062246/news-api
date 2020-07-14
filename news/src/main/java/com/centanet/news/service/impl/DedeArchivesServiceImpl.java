@@ -15,6 +15,7 @@ import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
+import com.centanet.news.handler.NewsException;
 import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
@@ -92,7 +93,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         try {
             FillVoHelper.fillVo(allParameterMap,archivesVO);
         } catch (IllegalAccessException e) {
-            e.printStackTrace();
+            throw new NewsException(410,"参数转化时出错，出错方法：FillVoHelper.fillVo(allParameterMap,archivesVO)，转化archivesVo出错");
         }
 
         //先查询数量在分页
@@ -239,31 +240,17 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     /**
      * 删除文章（文章下架）
      * 对应接口：https://news.centanet.com/api/WechatDelete
-     * @param request
+     * @param id 文章id
      * @return
      */
     @Override
-    public Result weChatDelete(HttpServletRequest request) {
+    public Result weChatDelete(Integer id) {
         Long time = System.currentTimeMillis();
-
-        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
-
-        // 验证平台和城市参数是否上传
-        String result = RequestHelper.verifyCityOrPlatform(allParameterMap.get("cityen"),allParameterMap.get("platform"));
-        // 如果不为空，说明已经出错了。直接返回掉
-        if (!"".equals(result)) {
-            return Result.error().msg(result);
-        }
-
         /**
          * 真正的业务逻辑
          */
-        String id = "newsid";
-        if (allParameterMap.get(id) == null) {
-            return Result.error().msg("参数错误：newsid为空");
-        }
         DedeArchives dedeArchives = new DedeArchives();
-        dedeArchives.setId(Integer.valueOf(allParameterMap.get(id)));
+        dedeArchives.setId(id);
         dedeArchives.setUpper(0);
         boolean deleted = this.updateById(dedeArchives);
 
