@@ -158,12 +158,16 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         return this.baseMapper.addClick(id);
     }
 
+    /**
+     * 将文章状态改为上架状态 对接接口https://news.centanet.com/api/WechatUpdate
+     * @param wechatUpdateVO 封装页面参数
+     * @return 返回统一返回格式
+     */
     @Override
     public Result weChatUpdate(WechatUpdateVO wechatUpdateVO) {
         long time = System.currentTimeMillis();
 
         DedeArchives dedeArchives = new DedeArchives();
-
         dedeArchives.setId(wechatUpdateVO.getNewsid());
         // 标题
         if (wechatUpdateVO.getTitle() !=null) {
@@ -182,12 +186,10 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         dedeArchives.setUpper(1);
         boolean arch = this.updateById(dedeArchives);
         if (!arch) {
-            return Result.error().msg("该资讯id可能不存在");
+            return Result.error().msg("该资讯id不存在");
         }
-
         time = System.currentTimeMillis() - time;
         return Result.ok().msg("资讯更新成功").machineName().elapsed(time).total(1);
-
     }
 
     /**

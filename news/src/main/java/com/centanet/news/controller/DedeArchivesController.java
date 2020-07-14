@@ -63,7 +63,7 @@ public class DedeArchivesController {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(name = "cityen",value = "城市", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "platform",value = "平台", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "newsid",value = "文章id", paramType = "query", dataType = "int")
+            @ApiImplicitParam(name = "newsid",value = "文章id", paramType = "query", dataType = "Integer")
     })
     public ListResult getNewsContent(HttpServletRequest request) {
         // 不区分大小写。获取参数
@@ -120,7 +120,7 @@ public class DedeArchivesController {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(name = "cityen",value = "城市", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "platform",value = "平台", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "newsid",value = "文章id", paramType = "query", dataType = "int")
+            @ApiImplicitParam(name = "newsid",value = "文章id", paramType = "query", dataType = "java.lang.Integer")
     })
     public Result weChatDelete(HttpServletRequest request) {
 
@@ -132,8 +132,8 @@ public class DedeArchivesController {
             return Result.error().msg(result);
         }
         String id = allParameterMap.get(NEWSID);
-        if (id != null && !"".equals(id)){
-            return dedeArchivesService.weChatDelete(Integer.valueOf(id));
+        if (id != null && !"".equals(id.trim())){
+            return dedeArchivesService.weChatDelete(Integer.valueOf(id.trim()));
         }
         return Result.error().msg("newsid 参数输入不正确");
 
