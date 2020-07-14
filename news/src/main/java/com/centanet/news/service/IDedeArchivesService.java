@@ -28,7 +28,7 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
 
     /**
      * 根据id查询文章内容 对应接口https://news.centanet.com/api/getnewscontent
-     * @param id
+     * @param id 文章id
      * @return
      */
     ListResult getNewsContentById(Integer id);
@@ -53,10 +53,10 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
     /**
      * 删除文章（文章下架）
      * 对应接口：https://news.centanet.com/api/WechatDelete
-     * @param request
-     * @return
+     * @param id 资讯id，就是文章表的主键
+     * @return 返回统一结果
      */
-    Result weChatDelete(HttpServletRequest request);
+    Result weChatDelete(Integer id);
 
     /**
      * 对应接口https://news.centanet.com/api/SendRequest
