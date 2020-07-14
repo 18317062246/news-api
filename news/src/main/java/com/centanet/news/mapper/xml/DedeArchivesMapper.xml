@@ -27,7 +27,7 @@
         <if test="location == 'baike'">
             and b.location = 'baike'
         </if>
-        <if test="title != null">
+        <if test="title != null &amp;&amp; description == null">
             and a.title like concat('%',#{title},'%')
         </if>
         <if test="source != null">
@@ -36,8 +36,11 @@
         <if test="writer != null">
             and a.writer like concat('%',#{writer},'%')
         </if>
-        <if test="description != null">
+        <if test="description != null &amp;&amp; title == null">
             and a.description like concat('%',#{description},'%')
+        </if>
+        <if test="description != null &amp;&amp; title != null">
+            and (a.title like concat('%',#{title},'%') or a.description like concat('%',#{description},'%'))
         </if>
         order by
         case #{order}
@@ -47,10 +50,10 @@
             else a.pubdate
         end
         <if test="isdesc == 1">
-            desc
+            asc
         </if>
         <if test="isdesc != 1">
-            asc
+            desc
         </if>
         limit #{page} , #{pagesize}
 
@@ -82,18 +85,21 @@
         <if test="location == 'baike'">
             and b.location = 'baike'
         </if>
+        <if test="title != null &amp;&amp; description == null">
+            and a.title like concat('%',#{title},'%')
+        </if>
+        <if test="description != null &amp;&amp; title == null">
+            and a.description like concat('%',#{description},'%')
+        </if>
+        <if test="description != null &amp;&amp; title != null">
+            and (a.title like concat('%',#{title},'%') or a.description like concat('%',#{description},'%'))
+        </if>
 
-    <if test="title != null">
-        and a.title like concat('%',#{title},'%')
-    </if>
     <if test="source != null">
         and a.source like concat('%',#{source},'%')
     </if>
     <if test="writer != null">
         and a.writer like concat('%',#{writer},'%')
-    </if>
-    <if test="description != null">
-        and a.description like concat('%',#{description},'%')
     </if>
     </select>
 

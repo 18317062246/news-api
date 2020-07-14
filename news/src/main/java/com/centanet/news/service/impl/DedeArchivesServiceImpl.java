@@ -76,11 +76,12 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             archivesVO.setUpper(1);
         }
 
+        List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
         // 先查询数量再分页
         // 总条数
         int total = this.baseMapper.countArchivesByCondition(archivesVO);
         if (total ==0) {
-            return Result.ok().msg("该条件下没有数据");
+            return Result.ok().msg("该条件下没有数据").data("NewsList",null).data("PageTotal",0);
         }
         int pageSize = archivesVO.getPagesize();
         // 总页数
@@ -99,9 +100,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (archivesVO.getPage()<1) {
             archivesVO.setPage(1);
         }
-        if (archivesVO.getPage() > pageTotal) {
-            archivesVO.setPage(pageTotal);
-        }
+        
 
         /*
          * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
@@ -115,7 +114,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         /*
          * 漫天过海，进行转换
          */
-        List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
+
         for (ArchivesDTO archivesDTO : list) {
             ToViewArchivesDTO toViewArchivesDTO = new ToViewArchivesDTO();
             TranslateArchivesDTOHelper.translate(archivesDTO, toViewArchivesDTO);
@@ -124,8 +123,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
         timeMillis = System.currentTimeMillis() - timeMillis;
-        return Result.ok().machineName().data("NewsList:",toViewArchivesDTOList)
-                .total(total).data("pageTotal",pageTotal).elapsed(timeMillis);
+        return Result.ok().machineName().data("NewsList",toViewArchivesDTOList)
+                .total(total).data("PageTotal",pageTotal).elapsed(timeMillis);
     }
 
     @Override
