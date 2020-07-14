@@ -23,9 +23,8 @@ public class JsoupHelper {
     public static Document getDocumentByUrl(String url) {
         try {
             return Jsoup.connect(url).get();
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw new NewsException(410,"JsoupHelper类出现了异常，可能是url指定的地址无法爬取。请检查URL");
+        } catch (IllegalArgumentException | IOException e) {
+            throw new NewsException(410,"JsoupHelper类出现了异常，该URL: "+url+" 无法爬取。请检查URL");
         }
     }
     public static String getFirstImage(Document document) {
