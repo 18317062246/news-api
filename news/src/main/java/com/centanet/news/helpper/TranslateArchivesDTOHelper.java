@@ -1,10 +1,11 @@
 package com.centanet.news.helpper;
 
 import com.centanet.news.entity.dto.ArchivesDTO;
+import com.centanet.news.entity.dto.LabelListDTO;
 import com.centanet.news.entity.dto.ToViewArchivesDTO;
 import org.springframework.beans.BeanUtils;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -13,13 +14,21 @@ import java.util.List;
  * 作用是为了转化 ArchivesDTO为ToViewArchivesDTO
  */
 public class TranslateArchivesDTOHelper {
+    private TranslateArchivesDTOHelper() {}
 
     /**
      * label转换成labelList
      */
-    public static List<String> translateLabel(String label) {
-        List<String> labelList = Arrays.asList(label.split(",;"));
-        return labelList;
+    public static List<LabelListDTO> translateLabel(String label) {
+        String[] labels = label.split(",;");
+        List<LabelListDTO> labelListDTOList = new ArrayList<>();
+        for (String title: labels) {
+            LabelListDTO labelListDTO = new LabelListDTO();
+            labelListDTO.setTitle(title);
+            labelListDTO.setUrl("");
+            labelListDTOList.add(labelListDTO);
+        }
+        return labelListDTOList;
     }
     /**
      * filename 地址拼接
@@ -40,6 +49,7 @@ public class TranslateArchivesDTOHelper {
          * labelList也需要手动转换
          */
         if (archivesDTO.getLabel() != null && !archivesDTO.getLabel().equals("")) {
+
             toViewArchivesDTO.setLabelList(TranslateArchivesDTOHelper.translateLabel(archivesDTO.getLabel()));
         }
 

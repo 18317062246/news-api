@@ -39,7 +39,6 @@ public class ToViewArchivesDTO {
      * 时间
      */
     @JsonProperty("PublishDate")
-    // private Integer pubDate;
     private String pubDate1;
 
     /**
@@ -65,7 +64,7 @@ public class ToViewArchivesDTO {
      * 实际要的是个标签列表。需要进行转换
      */
     @JsonProperty("LabelList")
-    private List<String> labelList;
+    private List<LabelListDTO> labelList;
     /**
      * 栏目名称
      */
@@ -105,7 +104,6 @@ public class ToViewArchivesDTO {
      * 发布时间 就是上面的pubDate
      */
     @JsonProperty(value = "pubdate")
-    //private Integer publishDate;
     private String publishDate2;
 
 }
