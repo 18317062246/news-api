@@ -1,12 +1,9 @@
 package com.centanet.news.helpper;
 
-import com.centanet.common.Result;
-
 import javax.servlet.http.HttpServletRequest;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * @Author: wbdengtt
@@ -47,37 +44,9 @@ public class RequestHelper {
         return headerMap;
     }
 
-    /**
-     * 获取城市
-     * 方法已经过时。考虑进行剔除
-     */
-    @Deprecated
-    public static String getCity(Map<String, String> pMap,Map<String,String> hMap){
-        String cityEn = "cityen";
-        if (pMap.get(cityEn) != null){
-            return pMap.get(cityEn);
-        }
-        if (hMap.get(cityEn) != null) {
-            return hMap.get(cityEn);
-        }
-        return null;
-    }
 
-    /**
-     * 获取平台
-     * 这个方法现在其实已经过时了。可以考虑进行剔除
-     */
-    @Deprecated
-    public static String getPlatform(Map<String, String> pMap,Map<String,String> hMap){
-        String platform = "platform";
-        if (pMap.get(platform)!=null){
-            return pMap.get(platform).toLowerCase();
-        }
-        if (hMap.get(platform)!=null){
-            return hMap.get(platform).toLowerCase();
-        }
-        return null;
-    }
+
+
 
     /**
      * 验证平台或者城市
@@ -92,13 +61,20 @@ public class RequestHelper {
         if (platform ==null ) {
             sb.append("参数错误2：请检查是否在请求头或者参数列表中填充平台“platform”参数");
         }
-        if (platform != null) {
-            if (!PlatformSupportHelper.isPlatformSupport(platform)) {
-                sb.append("该平台不支持：目前仅支持wap,ios,wechat,pc 平台");
-            }
+        if (platform != null && !PlatformSupportHelper.isPlatformSupport(platform)) {
+            sb.append("参数错误3：该平台不支持：目前仅支持wap,ios,wechat,pc 平台");
         }
 
         return sb.toString();
+    }
+
+    /**
+     * 最基础的验证。验证测试和平台是否符合
+     * @param map
+     * @return
+     */
+    public static String basicVerify(Map<String,String> map) {
+        return RequestHelper.verifyCityOrPlatform(map.get("cityen"),map.get("platform"));
     }
 
     /**
