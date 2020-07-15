@@ -43,8 +43,11 @@
         <if test="id !=null">
             and a.topid = #{id}
         </if>
-        <if test="agent !=null and agent !=''">
-            and a.houseAgent = #{agent}
+        <if test="platform == 'wechat'">
+            and a.houseAgent = 'cgj'
+        </if>
+        <if test="platform != 'wechat'">
+            and a.houseAgent is null
         </if>
         <if test="location ==null or location ==''">
             and (a.location = 'right' or a.location is null)
@@ -52,7 +55,7 @@
         <if test="location !=null and location !=''">
             and a.location = #{location}
         </if>
-        order by a.sortrank
+        order by a.sortrank desc
     </select>
 
 </mapper>
