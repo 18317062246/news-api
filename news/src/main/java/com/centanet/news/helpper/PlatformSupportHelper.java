@@ -5,11 +5,15 @@ package com.centanet.news.helpper;
  * @Date: 2020/7/6 16:16
  */
 public class PlatformSupportHelper {
+    private static final String WAP ="wap";
+    private static final String WECHAT = "wechat";
+    private static final String IOS = "ios";
+    private static final String PC = "pc";
+
+    private PlatformSupportHelper() {}
+
     public static boolean isPlatformSupport(String platform){
         platform = platform.toLowerCase();
-        if ("wap".equals(platform) || "wechat".equals(platform) || "ios".equals(platform) || "pc".equals(platform)){
-            return true;
-        }
-        return false;
+        return WAP.equals(platform) || WECHAT.equals(platform) || IOS.equals(platform) || PC.equals(platform);
     }
 }

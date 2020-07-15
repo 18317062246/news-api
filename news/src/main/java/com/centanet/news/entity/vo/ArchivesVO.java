@@ -1,6 +1,5 @@
 package com.centanet.news.entity.vo;
 
-import lombok.Builder;
 import lombok.Data;
 
 /**
@@ -71,5 +70,5 @@ public class ArchivesVO {
      * location 参数
      * null right baike
      */
-    public String location;
+    private String location;
 }

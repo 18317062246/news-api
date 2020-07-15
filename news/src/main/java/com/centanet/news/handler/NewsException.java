@@ -31,7 +31,6 @@ public class NewsException extends RuntimeException{
         return msg;
     }
 
-
     public Exception getException() {
         return exception;
     }
