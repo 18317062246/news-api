@@ -16,7 +16,6 @@ import java.net.InetAddress;
  */
 @Data
 public class Result {
-    Logger logger = LoggerFactory.getLogger(getClass());
     /**
      * 这个字段用来判断当前返回的状态的。成功是true，失败是false
      */
@@ -84,7 +83,7 @@ public class Result {
             this.machineName = InetAddress.getLocalHost().getHostName();
 
         } catch (UnknownHostException e) {
-            logger.error(e.getMessage());
+            e.printStackTrace();
         }
         return this;
     }
