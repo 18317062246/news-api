@@ -1,13 +1,9 @@
 package com.centanet.news.service;
 
-import com.centanet.common.Result;
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArcType;
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.centanet.news.entity.dto.ArcTypeDTO;
 import com.centanet.news.entity.vo.ArcTypeVO;
-
-import java.util.List;
 
 /**
  * <p>

@@ -30,6 +30,7 @@
     </properties>
 
     <dependencies>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -93,5 +94,22 @@
             </plugin>
         </plugins>
     </build>-->
+   <profiles>
+       <profile>
+           <id>sonar</id>
+           <activation>
+               <activeByDefault>true</activeByDefault>
+           </activation>
+           <properties>
+               <sonar.jdbc.url>
+                   jdbc:mysql://10.4.18.39:3306/sonar3
+               </sonar.jdbc.url>
+               <sonar.jdbc.driver>com.mysql.jdbc.Driver</sonar.jdbc.driver>
+               <sonar.jdbc.username>centanetadmin</sonar.jdbc.username>
+               <sonar.jdbc.password>admin@123</sonar.jdbc.password>
+               <sonar.host.url> http://sonar.centaline.com.cn</sonar.host.url>
+           </properties>
+       </profile>
+   </profiles>
 
 </project>
