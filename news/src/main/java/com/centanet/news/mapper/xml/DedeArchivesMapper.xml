@@ -21,6 +21,14 @@
         <if test="typeid !=null">
             and b.id = #{typeid}
         </if>
+
+        <if test="houseagent != null">
+            and b.houseagent = 'cgj'
+        </if>
+        <if test="houseagent == null">
+            and b.houseagent is null
+        </if>
+
         <if test="location ==null || location =='right'">
             and (b.location is null or b.location = 'right' or b.location = '')
         </if>
@@ -42,6 +50,7 @@
         <if test="description != null &amp;&amp; title != null">
             and (a.title like concat('%',#{title},'%') or a.description like concat('%',#{description},'%'))
         </if>
+
         order by
         case #{order}
             when 1 then a.senddate
@@ -78,6 +87,13 @@
     <if test="typeid !=null">
         and a.typeid = #{typeid}
     </if>
+
+        <if test="houseagent != null">
+            and b.houseagent = 'cgj'
+        </if>
+        <if test="houseagent == null">
+            and b.houseagent is null
+        </if>
 
         <if test="location ==null || location =='right'">
             and (b.location is null or b.location = 'right' or location = '')

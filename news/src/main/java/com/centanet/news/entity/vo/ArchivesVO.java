@@ -71,4 +71,12 @@ public class ArchivesVO {
      * null right baike
      */
     private String location;
+
+    /**
+     * 经济人参数
+     * 两个功能：1. 如果不为空，查询C管家的数据。且文章表的writer参数就是这个houseagent
+     * 2. 如果为空，查询非C管家的数据，writer表的参数是writer，且是模糊查询
+     *
+     */
+    private String houseagent;
 }
