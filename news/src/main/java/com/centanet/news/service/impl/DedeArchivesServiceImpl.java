@@ -190,6 +190,10 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         // 上架状态
         dedeArchives.setUpper(1);
+        //取当前时间的前10位
+        Integer tempTime = Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0,10));
+        dedeArchives.setPubDate(tempTime);
+        dedeArchives.setSendDate(tempTime);
         boolean arch = this.updateById(dedeArchives);
         if (!arch) {
             return Result.error().msg("该资讯id不存在");

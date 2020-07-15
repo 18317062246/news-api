@@ -11,12 +11,7 @@ import java.util.Map;
  */
 public class testLocase {
     public void run() {
-        String str = "HHHHHh";
-        System.out.println(str.toLowerCase());
-        System.out.println(str);
-
-        Map<String,String> map = new HashMap<>();
-        System.out.println(map.size());
-        System.out.println(map.get("bcz"));
+        System.out.println(System.currentTimeMillis());
+        System.out.println(Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0,10)));
     }
 }
