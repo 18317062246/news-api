@@ -70,7 +70,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             archivesVO.setOrder(0);
         }
         if (archivesVO.getIsdesc() == null) {
-            archivesVO.setIsdesc(1);
+            archivesVO.setIsdesc(0);
         }
         if (archivesVO.getUpper() == null) {
             archivesVO.setUpper(1);
@@ -100,7 +100,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (archivesVO.getPage()<1) {
             archivesVO.setPage(1);
         }
-        
+
 
         /*
          * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
