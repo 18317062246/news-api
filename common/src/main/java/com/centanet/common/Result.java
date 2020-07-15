@@ -2,6 +2,8 @@ package com.centanet.common;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.UnknownHostException;
 import java.util.LinkedHashMap;
@@ -14,6 +16,7 @@ import java.net.InetAddress;
  */
 @Data
 public class Result {
+    Logger logger = LoggerFactory.getLogger(getClass());
     /**
      * 这个字段用来判断当前返回的状态的。成功是true，失败是false
      */
@@ -45,7 +48,7 @@ public class Result {
         Result result = new Result();
         result.success(false);
         result.setCode(ResultCode.ERROR);
-        result.setMsg("操作失败");
+        result.setMsg("失败");
         return result;
     }
 
@@ -81,7 +84,7 @@ public class Result {
             this.machineName = InetAddress.getLocalHost().getHostName();
 
         } catch (UnknownHostException e) {
-            e.printStackTrace();
+            logger.error(e.getMessage());
         }
         return this;
     }
