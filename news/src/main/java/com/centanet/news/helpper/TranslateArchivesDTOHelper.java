@@ -34,47 +34,50 @@ public class TranslateArchivesDTOHelper {
      * filename 地址拼接
      */
     public static String translateFilename(String city,Integer aid) {
-        StringBuilder sb = new StringBuilder(city);
-        sb.append("/detail/").append(aid).append(".html");
-        return sb.toString();
+        return city + "/detail/" + aid + ".html";
     }
 
     public static void translate(ArchivesDTO archivesDTO, ToViewArchivesDTO toViewArchivesDTO) {
         BeanUtils.copyProperties(archivesDTO,toViewArchivesDTO);
-        /**
+        /*
          * filename这个属性需要手动转换
          */
         toViewArchivesDTO.setFilename(TranslateArchivesDTOHelper.translateFilename(archivesDTO.getCity(),archivesDTO.getId()));
-        /**
+        /*
          * labelList也需要手动转换
          */
-        if (archivesDTO.getLabel() != null && !archivesDTO.getLabel().equals("")) {
+        if (archivesDTO.getLabel() != null && !"".equals(archivesDTO.getLabel())) {
 
             toViewArchivesDTO.setLabelList(TranslateArchivesDTOHelper.translateLabel(archivesDTO.getLabel()));
         }
+        // 如果为空也要给个对象
+        if (archivesDTO.getLabel() == null || "".equals(archivesDTO.getLabel())) {
+            List<LabelListDTO> labelListDTOList = new ArrayList<>();
+            toViewArchivesDTO.setLabelList(labelListDTOList);
+        }
 
-        /**
+        /*
          * 数据库是非空属性，不需要空值校验
          */
         toViewArchivesDTO.setFullTitle(archivesDTO.getTitle());
 
-        /**
+        /*
          * litPic也要手动转
          */
         if (archivesDTO.getLitpic()!=null) {
             toViewArchivesDTO.setLitPic(archivesDTO.getLitpic());
         }
-        /**
+        /*
          * typeId手动转
          */
         toViewArchivesDTO.setTypeId(archivesDTO.getTypeid());
 
-        /**
+        /*
          * typeDir手动转
          */
         toViewArchivesDTO.setTypeDir(archivesDTO.getTypedir());
 
-        /**
+        /*
          * PublishDate手动转
          */
         toViewArchivesDTO.setPubDate1(archivesDTO.getPubDate().toString());
