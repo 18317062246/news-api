@@ -129,8 +129,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
         timeMillis = System.currentTimeMillis() - timeMillis;
-        return Result.ok().machineName().data(NEWS_LIST,toViewArchivesDTOList)
-                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis);
+        return Result.ok().data(NEWS_LIST,toViewArchivesDTOList)
+                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis).machineName();
     }
 
     @Override
@@ -156,7 +156,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
 
         time = System.currentTimeMillis() - time;
-        return ListResult.ok().result(toViewNewsContentDTO).elapsed(time).total(1);
+        return ListResult.ok().result(toViewNewsContentDTO).msg("成功").elapsed(time).total(1);
     }
 
     @Override
@@ -298,7 +298,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             return Result.error().msg("插入表dede_addonarticle失败");
         }
         time = System.currentTimeMillis() - time;
-        // 接口定义有点奇怪，明明返回的是文章id，但是返回参数叫Typeid
-        return Result.ok().data("Typeid",archiveId).machineName().elapsed(time);
+        // 接口定义有点奇怪，明明返回的是文章id，但是返回参数叫typeid
+        return Result.ok().data("typeid",archiveId).machineName().elapsed(time);
     }
 }
