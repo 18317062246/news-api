@@ -41,7 +41,8 @@ import java.util.List;
 @Service
 @Transactional(rollbackFor=Exception.class)
 public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, DedeArchives> implements IDedeArchivesService {
-
+    private static final String PAGE_TOTAL = "PageTotal";
+    private static final String NEWS_LIST = "NewsList";
     @Autowired
     IDedeArcTypeService dedeArcTypeService;
 
@@ -81,7 +82,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // 总条数
         int total = this.baseMapper.countArchivesByCondition(archivesVO);
         if (total ==0) {
-            return Result.ok().msg("该条件下没有数据").data("NewsList",null).data("PageTotal",0);
+            return Result.ok().msg("无数据").data(NEWS_LIST,null)
+                    .data(PAGE_TOTAL,0).machineName().elapsed(System.currentTimeMillis()-timeMillis);
         }
         int pageSize = archivesVO.getPagesize();
         // 总页数
@@ -100,7 +102,11 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (archivesVO.getPage()<1) {
             archivesVO.setPage(1);
         }
-
+        // 当要查询的页数大于总页数的时候。返回无数据 (其实唔觉得我之前的做法可能更好。因为确实是有数据的，只是页数操过了)
+        if (archivesVO.getPage()>pageTotal) {
+            return Result.ok().msg("无数据").machineName().data(NEWS_LIST,null)
+                    .total(0).data(PAGE_TOTAL,0).elapsed(System.currentTimeMillis()-timeMillis);
+        }
 
         /*
          * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
@@ -123,8 +129,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
         timeMillis = System.currentTimeMillis() - timeMillis;
-        return Result.ok().machineName().data("NewsList",toViewArchivesDTOList)
-                .total(total).data("PageTotal",pageTotal).elapsed(timeMillis);
+        return Result.ok().machineName().data(NEWS_LIST,toViewArchivesDTOList)
+                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis);
     }
 
     @Override
