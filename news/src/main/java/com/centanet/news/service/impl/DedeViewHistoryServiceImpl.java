@@ -3,6 +3,7 @@ package com.centanet.news.service.impl;
 import com.centanet.common.Result;
 import com.centanet.news.entity.DedeViewHistory;
 import com.centanet.news.entity.vo.ViewHistoryVO;
+import com.centanet.news.helpper.MachineHelper;
 import com.centanet.news.mapper.DedeViewHistoryMapper;
 import com.centanet.news.service.IDedeArchivesService;
 import com.centanet.news.service.IDedeViewHistoryService;
@@ -42,8 +43,8 @@ public class DedeViewHistoryServiceImpl extends ServiceImpl<DedeViewHistoryMappe
         int click = dedeArchivesService.addClick(viewHistoryVO.getNewsid());
         time = System.currentTimeMillis() - time;
         if (visit == 1 && click==1) {
-            return Result.ok().msg("插入成功").machineName().elapsed(time).total(1);
+            return Result.ok().msg("成功").machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
         }
-        return Result.error().msg("数据更新有问题，请联系相关人员").machineName().elapsed(time);
+        return Result.error().msg("数据更新有问题，请联系相关人员").machineName(MachineHelper.getMachineName()).elapsed(time);
     }
 }

@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.Arrays;
+
 /**
  * @Author: wbdengtt
  * @Date: 2020/7/7 9:57
@@ -32,6 +34,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NewsException.class)
     @ResponseBody
     public Result error(NewsException e) {
+        logger.error(Arrays.toString(e.getException().getStackTrace()));
         return Result.error().code(e.getCode()).msg(e.getMsg());
     }
 

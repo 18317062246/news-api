@@ -15,6 +15,7 @@ import com.centanet.news.entity.dto.ToViewNewsContentDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
+import com.centanet.news.helpper.MachineHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
 import com.centanet.news.helpper.jsoup.JsoupHelper;
 import com.centanet.news.mapper.DedeArchivesMapper;
@@ -83,7 +84,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         int total = this.baseMapper.countArchivesByCondition(archivesVO);
         if (total ==0) {
             return Result.ok().msg("无数据").data(NEWS_LIST,null)
-                    .data(PAGE_TOTAL,0).machineName().elapsed(System.currentTimeMillis()-timeMillis);
+                    .data(PAGE_TOTAL,0).machineName(MachineHelper.getMachineName()).elapsed(System.currentTimeMillis()-timeMillis);
         }
         int pageSize = archivesVO.getPagesize();
         // 总页数
@@ -104,7 +105,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
         // 当要查询的页数大于总页数的时候。返回无数据 (其实唔觉得我之前的做法可能更好。因为确实是有数据的，只是页数操过了)
         if (archivesVO.getPage()>pageTotal) {
-            return Result.ok().msg("无数据").machineName().data(NEWS_LIST,null)
+            return Result.ok().msg("无数据").machineName(MachineHelper.getMachineName()).data(NEWS_LIST,null)
                     .total(0).data(PAGE_TOTAL,0).elapsed(System.currentTimeMillis()-timeMillis);
         }
 
@@ -130,7 +131,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
         timeMillis = System.currentTimeMillis() - timeMillis;
         return Result.ok().data(NEWS_LIST,toViewArchivesDTOList)
-                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis).machineName();
+                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis).machineName(MachineHelper.getMachineName());
     }
 
     @Override
@@ -199,7 +200,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             return Result.error().msg("该资讯id不存在");
         }
         time = System.currentTimeMillis() - time;
-        return Result.ok().msg("更新成功").data("Status",1).machineName().elapsed(time).total(1);
+        return Result.ok().msg("更新成功").data("Status",1).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
     }
 
     /**
@@ -219,9 +220,9 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         time = System.currentTimeMillis() - time;
         if (deleted) {
-            return Result.ok().msg("下架成功").data("Status",0).machineName().elapsed(time).total(1);
+            return Result.ok().msg("成功").data("Status",0).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
         }
-        return Result.error().msg("该文章id不存在，请检查参数").machineName().elapsed(time);
+        return Result.error().msg("该文章id不存在，请检查参数").machineName(MachineHelper.getMachineName()).elapsed(time);
     }
 
     /**
@@ -303,6 +304,6 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
         time = System.currentTimeMillis() - time;
         // 接口定义有点奇怪，明明返回的是文章id，但是返回参数叫typeid
-        return Result.ok().data("typeid",archiveId).machineName().elapsed(time);
+        return Result.ok().data("typeid",archiveId).machineName(MachineHelper.getMachineName()).elapsed(time);
     }
 }

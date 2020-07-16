@@ -1,5 +1,6 @@
 package com.centanet.news.commom;
 
+import com.centanet.news.handler.NewsException;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
@@ -35,7 +36,7 @@ public class ListResult {
         try {
             machineName = InetAddress.getLocalHost().getHostName();
         } catch (UnknownHostException e) {
-            e.printStackTrace();
+            throw new NewsException(413,"获取机器名字出现异常",e);
         }
         return machineName;
     }
@@ -43,7 +44,7 @@ public class ListResult {
         ListResult listResult = new ListResult();
         listResult.setSuccess(true);
         listResult.setCode(ResultCode.SUCCESS);
-        listResult.setMsg("操作成功");
+        listResult.setMsg("成功");
         listResult.setMachine(ListResult.getMachineName());
         return listResult;
     }
@@ -51,7 +52,7 @@ public class ListResult {
         ListResult listResult = new ListResult();
         listResult.setSuccess(false);
         listResult.setCode(ResultCode.ERROR);
-        listResult.setMsg("操作失败");
+        listResult.setMsg("失败");
         listResult.setMachine(ListResult.getMachineName());
         return listResult;
     }

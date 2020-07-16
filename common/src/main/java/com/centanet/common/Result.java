@@ -2,8 +2,6 @@ package com.centanet.common;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -75,13 +73,8 @@ public class Result {
         return this;
     }
 
-    public Result machineName(){
-        try {
-            this.machineName = InetAddress.getLocalHost().getHostName();
-
-        } catch (UnknownHostException e) {
-            e.printStackTrace();
-        }
+    public Result machineName(String machineName){
+        this.machineName = machineName;
         return this;
     }
 
