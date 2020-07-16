@@ -11,6 +11,8 @@ import java.net.UnknownHostException;
  */
 public class MachineHelper {
 
+    private MachineHelper() {}
+
     public static String getMachineName() {
         try {
             return InetAddress.getLocalHost().getHostName();

@@ -34,7 +34,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NewsException.class)
     @ResponseBody
     public Result error(NewsException e) {
-        logger.error(Arrays.toString(e.getException().getStackTrace()));
+        logger.error("Log this: {}", e.getException().getMessage());
         return Result.error().code(e.getCode()).msg(e.getMsg());
     }
 
