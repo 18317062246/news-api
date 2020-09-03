@@ -8,13 +8,12 @@ import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeAddonArticle;
 import com.centanet.news.entity.DedeArcType;
 import com.centanet.news.entity.DedeArchives;
-import com.centanet.news.entity.dto.ArchivesDTO;
-import com.centanet.news.entity.dto.NewsContentDTO;
-import com.centanet.news.entity.dto.ToViewArchivesDTO;
-import com.centanet.news.entity.dto.ToViewNewsContentDTO;
+import com.centanet.news.entity.dto.*;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.NewsRelatedVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
+import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.MachineHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
 import com.centanet.news.helpper.jsoup.JsoupHelper;
@@ -55,7 +54,11 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // 计算耗时
         long timeMillis = System.currentTimeMillis();
 
-
+        try {
+            FillVoHelper.changeVoSpaceToNull(archivesVO);
+        } catch (IllegalAccessException e) {
+            log.error("DedeArchivesServiceImpl里listArchivesByCondition()方法将archivesVO空格转化为null出错",e);
+        }
 
         /*
          * 获取文章列表 接口二
@@ -220,7 +223,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         time = System.currentTimeMillis() - time;
         if (deleted) {
-            return Result.ok().msg("成功").data("Status",0).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
+            return Result.ok().msg("删除成功").data("Status",0).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
         }
         return Result.error().msg("该文章id不存在，请检查参数").machineName(MachineHelper.getMachineName()).elapsed(time);
     }
@@ -243,6 +246,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (JsoupHelper.getFirstImage(document) != null){
             myLitPic = JsoupHelper.getFirstImage(document);
         }
+        String text = document.text();
+
         // 获取有效的DOC
         Document documentWithoutScriptAndMeta = JsoupHelper.getDocumentWithoutScriptAndMeta(document);
 
@@ -264,14 +269,14 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             dedeArcTypeService.save(dedeArcType);
             dedeArcTypeTemp = dedeArcType;
         }
-        // type表搞定。最后获取typeid
+        // type表搞定.最后获取typeid
         Integer typeId = dedeArcTypeTemp.getId();
 
         // 下面处理archives表：这个表是新增操作，没有那么多花里胡哨了
         DedeArchives dedeArchives = new DedeArchives();
         dedeArchives.setTypeId(typeId);
         dedeArchives.setFlag("content");
-        String text = documentWithoutScriptAndMeta.text();
+        //dedeArchives.setTitle(text);   //完整标题
         dedeArchives.setTitle(text.substring(0,Math.min(29, text.indexOf(' '))));
         // 这个HouseAgent才是作者。接口设计的不是很合理 下次这种东西如果开开始就规定好。也不用现在去校验了
         if (sendRequestVO.getHouseagent()!=null && (!"".equals(sendRequestVO.getHouseagent()))){
@@ -297,6 +302,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         DedeAddonArticle dedeAddonArticle = new DedeAddonArticle();
         dedeAddonArticle.setAid(archiveId);
         dedeAddonArticle.setTypeId(typeId);
+
         dedeAddonArticle.setBody(documentWithoutScriptAndMeta.toString());
         boolean b2 = dedeAddonArticleService.save(dedeAddonArticle);
         if (!b2) {
@@ -305,5 +311,16 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         time = System.currentTimeMillis() - time;
         // 接口定义有点奇怪，明明返回的是文章id，但是返回参数叫typeid
         return Result.ok().data("typeid",archiveId).machineName(MachineHelper.getMachineName()).elapsed(time);
+    }
+
+    @Override
+    public Result getnewsrelaterID(NewsRelatedVO newsRelatedVO){
+        long timeMill=System.currentTimeMillis();
+        Integer ListNewsID=this.baseMapper.NewsContentID(newsRelatedVO);
+        if(ListNewsID ==null){
+            return Result.ok().msg("无数据").data("newsid",ListNewsID).total(0).elapsed(0L);
+        }
+        timeMill=System.currentTimeMillis()-timeMill;
+        return Result.ok().data("newsid",ListNewsID).msg("成功").machineName(MachineHelper.getMachineName()).elapsed(timeMill);
     }
 }

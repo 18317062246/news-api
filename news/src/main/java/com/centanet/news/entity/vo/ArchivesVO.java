@@ -1,6 +1,7 @@
 package com.centanet.news.entity.vo;
 
 import lombok.Data;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * @Author: wbdengtt
@@ -79,4 +80,15 @@ public class ArchivesVO {
      *
      */
     private String houseagent;
+
+
+    /**
+     * 房源id
+     */
+    private String oid;
+
+    /**
+     * 房源类型
+     */
+    private String otype;
 }

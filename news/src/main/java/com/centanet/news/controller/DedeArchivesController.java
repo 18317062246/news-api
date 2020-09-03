@@ -4,6 +4,7 @@ package com.centanet.news.controller;
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.NewsRelatedVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 import com.centanet.news.handler.NewsException;
@@ -39,7 +40,12 @@ public class DedeArchivesController {
     private IDedeArchivesService dedeArchivesService;
 
 
-
+    /**
+     * 接口二 文章列表
+     * https://news.centanet.com/api/getnewslist
+     *
+     * @return 返回文章列表
+     */
     @GetMapping("getnewslist")
     @ResponseBody
     public Result getNewsList(HttpServletRequest request,ArchivesVO archivesVO) {
@@ -155,6 +161,19 @@ public class DedeArchivesController {
             return Result.error().msg("请输入url参数");
         }
         return dedeArchivesService.sendRequest(sendRequestVO);
+    }
+
+    /**
+    * 根据关联房源查询对应的文章
+    */
+    @GetMapping("getnewsrelater")
+    @ResponseBody
+    public Result getnewsrelater(HttpServletRequest request, NewsRelatedVO newsRelatedVO){
+        String isError=NewsVerifyHelper.myPretreatment(request,newsRelatedVO);
+        if(isError != null){
+            return Result.error().msg(isError);
+        }
+        return dedeArchivesService.getnewsrelaterID(newsRelatedVO);
     }
 }
 

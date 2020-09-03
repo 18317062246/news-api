@@ -4,7 +4,9 @@ import com.centanet.news.entity.DedeArchives;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.centanet.news.entity.dto.ArchivesDTO;
 import com.centanet.news.entity.dto.NewsContentDTO;
+import com.centanet.news.entity.dto.NewsRelatedDTO;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.NewsRelatedVO;
 
 import java.util.List;
 
@@ -25,7 +27,6 @@ public interface DedeArchivesMapper extends BaseMapper<DedeArchives> {
      * @return
      */
     List<ArchivesDTO> listArchivesByCondition(ArchivesVO archivesVO);
-
     /**
      * 对应接口https://news.centanet.com/api/getnewscontent
      * 根据id获取 资讯详情
@@ -48,4 +49,10 @@ public interface DedeArchivesMapper extends BaseMapper<DedeArchives> {
      */
     Integer countArchivesByCondition(ArchivesVO archivesVO);
 
+    /**
+     * 楼盘对应文章资讯 https://news.centanet.com /api /getnewsrelater
+     * @param newsRelatedVO
+     * @return
+     */
+    Integer NewsContentID(NewsRelatedVO newsRelatedVO);
 }

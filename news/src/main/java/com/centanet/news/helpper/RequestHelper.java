@@ -23,9 +23,17 @@ public class RequestHelper {
         // 存放进过处理后的参数 ：将K小写
         Map<String,String> targetMap = new HashMap<>(16);
         String key = null;
+        String value = null;
         while (keys.hasMoreElements()) {
             key = keys.nextElement();
-            targetMap.put(key.toLowerCase(),request.getParameter(key));
+            value = request.getParameter(key);
+            if (!"".equals(value.trim())){
+                targetMap.put(key.toLowerCase(),value.trim());
+            }
+            if ("".equals(value.trim())){
+                targetMap.put(key.toLowerCase(),null);
+            }
+
         }
         return targetMap;
 
@@ -55,7 +63,7 @@ public class RequestHelper {
      */
     public static String verifyCityOrPlatform(String city, String platform){
         StringBuilder sb = new StringBuilder();
-        if (city == null) {
+        if (city == null||city=="") {
             sb.append("参数错误1：请在请求头或者参数中填充城市“cityEn”参数");
         }
         if (platform ==null ) {

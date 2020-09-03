@@ -35,4 +35,21 @@ public class FillVoHelper {
         }
     }
 
+    /**
+     * 将vo里面空格转化为null
+     * @param vo 输入的参数
+     */
+    public static void changeVoSpaceToNull(Object vo) throws IllegalAccessException {
+        Class<?> classZ = vo.getClass();
+        Field[] fields = classZ.getDeclaredFields();
+        for (Field field: fields) {
+            field.setAccessible(true);
+            String value = field.get(vo)+"";
+            if ("".equals(value.trim())){
+                field.set(vo,null);
+            }
+
+        }
+    }
+
 }
