@@ -2,13 +2,16 @@ package com.centanet.news.entity.dto;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * @Author: wbdengtt
  * @Date: 2020/7/7 14:10
  * 为接口 https://news.centanet.com /api /getnewslist 服务
  */
 @Data
-public class ArchivesDTO {
+public class ArchivesDTO implements Serializable {
+    private static final long serialVersionUID=5L;
     /**
      * 文章id
      */
@@ -78,5 +81,4 @@ public class ArchivesDTO {
      * 城市
      */
     private String city;
-
 }

@@ -1,0 +1,277 @@
+2020-09-02 09:23:04.030  INFO 26296 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R051 with PID 26296 (F:\中原\git\新建文件夹\java-1.2\com.news.api.java\centanet\news\target\classes started by wbxueyp in F:\中原\git\新建文件夹\java-1.2\com.news.api.java\centanet)
+2020-09-02 09:23:04.056  INFO 26296 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 09:23:08.202  INFO 26296 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 09:23:08.232  INFO 26296 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 09:23:08.233  INFO 26296 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 09:23:08.691  INFO 26296 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 09:23:08.692  INFO 26296 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4519 ms
+2020-09-02 09:23:12.215  INFO 26296 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 09:23:12.682  INFO 26296 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 09:23:13.717  INFO 26296 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 09:23:13.720  INFO 26296 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 09:23:13.833  INFO 26296 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 09:23:14.158  INFO 26296 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 09:23:15.264  INFO 26296 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 12.229 seconds (JVM running for 17.499)
+2020-09-02 09:24:32.854  INFO 26296 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 09:24:32.855  INFO 26296 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 09:24:32.866  INFO 26296 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 11 ms
+2020-09-02 09:24:38.106  INFO 26296 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 09:24:39.130  INFO 26296 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 09:45:43.399 ERROR 26296 --- [http-nio-9002-exec-8] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.exceptions.TooManyResultsException: Expected one result (or null) to be returned by selectOne(), but found: 3
+2020-09-02 09:47:11.535  INFO 26296 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 09:47:11.540  INFO 26296 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 09:47:11.574  INFO 26296 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 15:26:01.521  INFO 13864 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 13864 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 15:26:01.524  INFO 13864 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 15:26:02.962  INFO 13864 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 15:26:02.971  INFO 13864 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 15:26:02.971  INFO 13864 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 15:26:03.075  INFO 13864 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 15:26:03.075  INFO 13864 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1492 ms
+2020-09-02 15:26:03.848  INFO 13864 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 15:26:03.921  INFO 13864 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 15:26:04.091  INFO 13864 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 15:26:04.092  INFO 13864 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 15:26:04.109  INFO 13864 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 15:26:04.134  INFO 13864 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 15:26:04.289  INFO 13864 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 3.219 seconds (JVM running for 4.126)
+2020-09-02 15:28:26.176  INFO 13864 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 15:28:43.625  INFO 12488 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 12488 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 15:28:43.628  INFO 12488 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 15:28:45.018  INFO 12488 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 15:28:45.036  INFO 12488 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 15:28:45.037  INFO 12488 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 15:28:45.130  INFO 12488 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 15:28:45.130  INFO 12488 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1447 ms
+2020-09-02 15:28:45.934  INFO 12488 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 15:28:46.006  INFO 12488 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 15:28:46.161  INFO 12488 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 15:28:46.163  INFO 12488 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 15:28:46.177  INFO 12488 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 15:28:46.206  INFO 12488 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 15:28:46.371  INFO 12488 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 3.154 seconds (JVM running for 3.962)
+2020-09-02 15:30:58.009  INFO 12488 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 15:30:58.010  INFO 12488 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 15:30:58.018  INFO 12488 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+2020-09-02 15:30:58.059  INFO 12488 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 15:30:58.189  INFO 12488 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 15:45:02.925 ERROR 12488 --- [http-nio-9002-exec-2] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.exceptions.TooManyResultsException: Expected one result (or null) to be returned by selectOne(), but found: 2
+2020-09-02 15:45:19.049  INFO 12488 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 15:45:19.052  INFO 12488 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 15:45:19.058  INFO 12488 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 15:46:21.312  INFO 20788 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 20788 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 15:46:21.315  INFO 20788 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 15:46:22.714  INFO 20788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 15:46:22.722  INFO 20788 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 15:46:22.722  INFO 20788 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 15:46:22.812  INFO 20788 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 15:46:22.812  INFO 20788 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1448 ms
+2020-09-02 15:46:23.550  INFO 20788 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 15:46:23.631  INFO 20788 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 15:46:23.785  INFO 20788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 15:46:23.786  INFO 20788 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 15:46:23.801  INFO 20788 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 15:46:23.831  INFO 20788 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 15:46:23.998  INFO 20788 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 3.077 seconds (JVM running for 3.884)
+2020-09-02 15:46:26.553  INFO 20788 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 15:46:26.554  INFO 20788 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 15:46:26.562  INFO 20788 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+2020-09-02 15:46:26.602  INFO 20788 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 15:46:26.722  INFO 20788 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 15:46:26.803 ERROR 20788 --- [http-nio-9002-exec-1] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.exceptions.TooManyResultsException: Expected one result (or null) to be returned by selectOne(), but found: 2
+2020-09-02 16:36:33.017  INFO 20788 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 16:36:33.019  INFO 20788 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 16:36:33.022  INFO 20788 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 16:36:52.622  INFO 16960 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 16960 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 16:36:52.625  INFO 16960 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 16:36:53.859  INFO 16960 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 16:36:53.867  INFO 16960 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 16:36:53.867  INFO 16960 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 16:36:53.959  INFO 16960 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 16:36:53.959  INFO 16960 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1285 ms
+2020-09-02 16:36:54.703  INFO 16960 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 16:36:54.775  INFO 16960 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 16:36:54.918  INFO 16960 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 16:36:54.919  INFO 16960 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 16:36:54.933  INFO 16960 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 16:36:54.956  INFO 16960 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 16:36:55.095  INFO 16960 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 2.849 seconds (JVM running for 3.595)
+2020-09-02 16:37:06.603  INFO 16960 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 16:37:06.604  INFO 16960 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 16:37:06.609  INFO 16960 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2020-09-02 16:37:06.646  INFO 16960 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 16:37:06.765  INFO 16960 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 16:46:07.624  WARN 16960 --- [http-nio-9002-exec-6] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@36c30fad (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:46:12.627  WARN 16960 --- [http-nio-9002-exec-6] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@54dd11dd (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:46:17.630  WARN 16960 --- [http-nio-9002-exec-6] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6b4a226b (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:46:22.636  WARN 16960 --- [http-nio-9002-exec-6] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6eef7f49 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:46:27.640  WARN 16960 --- [http-nio-9002-exec-6] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@59f36590 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:46:32.641  WARN 16960 --- [http-nio-9002-exec-6] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@ddea0b4 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:46:32.643 ERROR 16960 --- [http-nio-9002-exec-6] c.c.news.handler.GlobalExceptionHandler  : Could not open JDBC Connection for transaction; nested exception is java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30049ms.
+2020-09-02 16:47:05.747  WARN 16960 --- [http-nio-9002-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@4c8b4932 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:47:10.752  WARN 16960 --- [http-nio-9002-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@46732242 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:47:15.755  WARN 16960 --- [http-nio-9002-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@15a5bf6d (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:47:20.758  WARN 16960 --- [http-nio-9002-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6d86640b (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2020-09-02 16:47:30.748 ERROR 16960 --- [http-nio-9002-exec-7] c.c.news.handler.GlobalExceptionHandler  : Could not open JDBC Connection for transaction; nested exception is java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30002ms.
+2020-09-02 17:56:51.562  INFO 16960 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 17:56:51.564  INFO 16960 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 17:56:51.567  INFO 16960 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 17:57:05.671  INFO 16512 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 16512 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 17:57:05.674  INFO 16512 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 17:57:06.911  INFO 16512 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 17:57:06.918  INFO 16512 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 17:57:06.919  INFO 16512 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 17:57:07.002  INFO 16512 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 17:57:07.002  INFO 16512 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1280 ms
+2020-09-02 17:57:07.723  INFO 16512 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 17:57:07.792  INFO 16512 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 17:57:07.945  INFO 16512 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 17:57:07.947  INFO 16512 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 17:57:07.960  INFO 16512 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 17:57:07.983  INFO 16512 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 17:57:08.129  INFO 16512 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 2.823 seconds (JVM running for 3.516)
+2020-09-02 17:57:45.297  INFO 16512 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 17:57:45.298  INFO 16512 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 17:57:45.305  INFO 16512 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+2020-09-02 17:57:45.342  INFO 16512 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 17:57:45.464  INFO 16512 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 17:57:45.566 ERROR 16512 --- [http-nio-9002-exec-1] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.reflection.ReflectionException: There is no getter for property named 'd' in 'class com.centanet.news.entity.vo.ArchivesVO'
+2020-09-02 17:57:52.597 ERROR 16512 --- [http-nio-9002-exec-2] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.reflection.ReflectionException: There is no getter for property named 'd' in 'class com.centanet.news.entity.vo.ArchivesVO'
+2020-09-02 17:58:18.203 ERROR 16512 --- [http-nio-9002-exec-3] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.reflection.ReflectionException: There is no getter for property named 'd' in 'class com.centanet.news.entity.vo.ArchivesVO'
+2020-09-02 17:58:23.204 ERROR 16512 --- [http-nio-9002-exec-4] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.reflection.ReflectionException: There is no getter for property named 'd' in 'class com.centanet.news.entity.vo.ArchivesVO'
+2020-09-02 17:58:25.583 ERROR 16512 --- [http-nio-9002-exec-5] c.c.news.handler.GlobalExceptionHandler  : nested exception is org.apache.ibatis.reflection.ReflectionException: There is no getter for property named 'd' in 'class com.centanet.news.entity.vo.ArchivesVO'
+2020-09-02 17:58:29.807  INFO 16512 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 17:58:29.811  INFO 16512 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 17:58:29.821  INFO 16512 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 17:58:36.263  INFO 11976 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 11976 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 17:58:36.267  INFO 11976 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 17:58:37.541  INFO 11976 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 17:58:37.549  INFO 11976 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 17:58:37.550  INFO 11976 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 17:58:37.642  INFO 11976 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 17:58:37.642  INFO 11976 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1318 ms
+2020-09-02 17:58:38.396  INFO 11976 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 17:58:38.468  INFO 11976 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 17:58:38.617  INFO 11976 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 17:58:38.618  INFO 11976 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 17:58:38.631  INFO 11976 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 17:58:38.654  INFO 11976 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 17:58:38.808  INFO 11976 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 2.911 seconds (JVM running for 3.628)
+2020-09-02 17:58:46.175  INFO 11976 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 17:58:46.175  INFO 11976 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 17:58:46.181  INFO 11976 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+2020-09-02 17:58:46.219  INFO 11976 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 17:58:46.340  INFO 11976 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 17:59:27.637  INFO 11976 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 17:59:27.639  INFO 11976 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 17:59:27.646  INFO 11976 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 17:59:31.886  INFO 16212 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 16212 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 17:59:31.889  INFO 16212 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 17:59:33.170  INFO 16212 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 17:59:33.178  INFO 16212 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 17:59:33.179  INFO 16212 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 17:59:33.264  INFO 16212 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 17:59:33.265  INFO 16212 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1332 ms
+2020-09-02 17:59:34.024  INFO 16212 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 17:59:34.092  INFO 16212 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 17:59:34.241  INFO 16212 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 17:59:34.242  INFO 16212 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 17:59:34.256  INFO 16212 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 17:59:34.280  INFO 16212 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 17:59:34.430  INFO 16212 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 2.918 seconds (JVM running for 3.67)
+2020-09-02 17:59:37.152  INFO 16212 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 17:59:37.152  INFO 16212 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 17:59:37.157  INFO 16212 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2020-09-02 17:59:37.195  INFO 16212 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 17:59:37.313  INFO 16212 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 18:00:36.684  INFO 16212 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:00:36.687  INFO 16212 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 18:00:36.693  INFO 16212 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 18:00:40.972  INFO 21776 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 21776 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 18:00:40.975  INFO 21776 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 18:00:42.390  INFO 21776 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 18:00:42.398  INFO 21776 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 18:00:42.398  INFO 21776 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 18:00:42.493  INFO 21776 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 18:00:42.493  INFO 21776 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1473 ms
+2020-09-02 18:00:43.285  INFO 21776 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 18:00:43.364  INFO 21776 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:00:43.524  INFO 21776 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 18:00:43.525  INFO 21776 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 18:00:43.545  INFO 21776 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 18:00:43.571  INFO 21776 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 18:00:43.572  INFO 21776 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 18:00:43.573  INFO 21776 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 18:00:43.581  INFO 21776 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 9 ms
+2020-09-02 18:00:43.635  INFO 21776 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 18:00:43.737  INFO 21776 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 3.14 seconds (JVM running for 3.881)
+2020-09-02 18:00:43.825  INFO 21776 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 18:02:39.934  INFO 21776 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:02:39.936  INFO 21776 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 18:02:39.942  INFO 21776 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 18:02:44.158  INFO 16892 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 16892 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 18:02:44.162  INFO 16892 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 18:02:45.433  INFO 16892 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 18:02:45.442  INFO 16892 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 18:02:45.442  INFO 16892 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 18:02:45.544  INFO 16892 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 18:02:45.544  INFO 16892 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1332 ms
+2020-09-02 18:02:46.287  INFO 16892 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 18:02:46.360  INFO 16892 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:02:46.513  INFO 16892 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 18:02:46.514  INFO 16892 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 18:02:46.527  INFO 16892 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 18:02:46.552  INFO 16892 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 18:02:46.713  INFO 16892 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 2.921 seconds (JVM running for 3.681)
+2020-09-02 18:02:49.668  INFO 16892 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 18:02:49.669  INFO 16892 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 18:02:49.674  INFO 16892 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2020-09-02 18:02:49.712  INFO 16892 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 18:02:49.831  INFO 16892 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 18:08:32.442  INFO 16892 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:08:32.444  INFO 16892 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 18:08:32.451  INFO 16892 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 18:08:36.531  INFO 14036 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 14036 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 18:08:36.535  INFO 14036 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 18:08:37.760  INFO 14036 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 18:08:37.770  INFO 14036 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 18:08:37.771  INFO 14036 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 18:08:37.871  INFO 14036 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 18:08:37.871  INFO 14036 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1290 ms
+2020-09-02 18:08:38.548  INFO 14036 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 18:08:38.613  INFO 14036 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:08:38.756  INFO 14036 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 18:08:38.757  INFO 14036 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 18:08:38.769  INFO 14036 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 18:08:38.793  INFO 14036 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 18:08:38.942  INFO 14036 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 2.772 seconds (JVM running for 3.536)
+2020-09-02 18:09:38.581  INFO 14036 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 18:09:38.582  INFO 14036 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 18:09:38.587  INFO 14036 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2020-09-02 18:09:38.623  INFO 14036 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 18:09:38.741  INFO 14036 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 18:11:11.332  INFO 14036 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:11:11.335  INFO 14036 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 18:11:11.341  INFO 14036 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2020-09-02 18:11:16.052  INFO 21248 --- [main] com.centanet.news.NewsApplication        : Starting NewsApplication on AACN-R102 with PID 21248 (G:\java-1.2\com.news.api.java\centanet\news\target\classes started by wbliuxq in G:\java-1.2\com.news.api.java\centanet)
+2020-09-02 18:11:16.055  INFO 21248 --- [main] com.centanet.news.NewsApplication        : The following profiles are active: dev
+2020-09-02 18:11:17.275  INFO 21248 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2020-09-02 18:11:17.283  INFO 21248 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2020-09-02 18:11:17.284  INFO 21248 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-02 18:11:17.366  INFO 21248 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2020-09-02 18:11:17.366  INFO 21248 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1260 ms
+2020-09-02 18:11:18.106  INFO 21248 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-02 18:11:18.172  INFO 21248 --- [main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2020-09-02 18:11:18.326  INFO 21248 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2020-09-02 18:11:18.328  INFO 21248 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2020-09-02 18:11:18.341  INFO 21248 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2020-09-02 18:11:18.367  INFO 21248 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2020-09-02 18:11:18.520  INFO 21248 --- [main] com.centanet.news.NewsApplication        : Started NewsApplication in 2.839 seconds (JVM running for 3.593)
+2020-09-02 18:11:26.423  INFO 21248 --- [http-nio-9002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2020-09-02 18:11:26.424  INFO 21248 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2020-09-02 18:11:26.430  INFO 21248 --- [http-nio-9002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+2020-09-02 18:11:26.464  INFO 21248 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2020-09-02 18:11:26.588  INFO 21248 --- [http-nio-9002-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2020-09-02 19:07:20.233  INFO 21248 --- [SpringContextShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2020-09-02 19:07:20.235  INFO 21248 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2020-09-02 19:07:20.238  INFO 21248 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

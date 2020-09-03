@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.centanet.news.mapper.DedeArchivesMapper">
-
+    <!--缓存 采用先进先出的方式，每120S刷新一次，最多存储256个引用，缓存只读 -->
+    <cache eviction="FIFO" flushInterval="120000" size="256" readOnly="true"/>
     <select id="listArchivesByCondition" parameterType="com.centanet.news.entity.vo.ArchivesVO" resultType="com.centanet.news.entity.dto.ArchivesDTO">
         select a.id,a.title,a.source,a.writer,a.pubdate ,a.description,a.litpic,
         a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent,b.city
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
+        left JOIN dede_newsrelated d on d.newsid = a.id
         left join dede_addonarticle c on c.aid = a.id
         where a.upper = #{upper}
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
@@ -15,11 +17,21 @@
         <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
             and b.city = #{cityen}
         </if>
+
+
+
         <if test="platform == 'wechat'">
             and c.body is not null
         </if>
         <if test="typeid !=null">
             and b.id = #{typeid}
+        </if>
+
+        <if test = "oid != null">
+            and d.oid = #{oid}
+        </if>
+        <if test = "otype != null">
+            and d.otype = #{otype}
         </if>
 
         <if test="houseagent != null">
@@ -159,4 +171,9 @@
         update dede_archives set click = click+1 where id = #{id}
     </update>
 
+    <select id="NewsContentID" parameterType="com.centanet.news.entity.vo.NewsRelatedVO" resultType="Integer">
+        SELECT newsid FROM dede_newsrelated
+        WHERE oid=#{oid}
+        AND otype=#{otype}
+    </select>
 </mapper>

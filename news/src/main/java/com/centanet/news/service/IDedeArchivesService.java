@@ -5,6 +5,7 @@ import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.vo.ArchivesVO;
+import com.centanet.news.entity.vo.NewsRelatedVO;
 import com.centanet.news.entity.vo.SendRequestVO;
 import com.centanet.news.entity.vo.WechatUpdateVO;
 
@@ -63,4 +64,6 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      * @return 直接返回结果。不用二次处理
      */
     Result sendRequest(SendRequestVO sendRequestVO);
+
+    Result getnewsrelaterID (NewsRelatedVO newsRelatedVO);
 }
