@@ -84,11 +84,13 @@ public class ArchivesVO {
 
     /**
      * 房源id
+     * 用于根据房源查询文章
      */
     private String oid;
 
     /**
      * 房源类型
+     * 用于根据房源查询文章
      */
     private String otype;
 }
