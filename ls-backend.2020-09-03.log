@@ -1,0 +1,7 @@
+2020-09-03 16:57:34.645 [main] INFO  com.centanet.news.NewsApplication - Starting NewsApplication on AACN-R102 with PID 17164 (G:\git\com.news.api.java\news\target\classes started by wbliuxq in G:\git\com.news.api.java)
+2020-09-03 16:57:34.649 [main] INFO  com.centanet.news.NewsApplication - The following profiles are active: dev
+2020-09-03 16:57:36.137 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2020-09-03 16:57:36.137 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.36]
+2020-09-03 16:57:36.249 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2020-09-03 16:57:37.053 [main] INFO  s.d.s.w.PropertySourcedRequestMappingHandlerMapping - Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2020-09-03 16:57:37.353 [main] INFO  org.apache.catalina.core.StandardService - Stopping service [Tomcat]

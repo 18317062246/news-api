@@ -10,7 +10,7 @@ import java.io.Serializable;
  * 为接口 https://news.centanet.com /api /getnewslist 服务
  */
 @Data
-public class ArchivesDTO implements Serializable {
+public class    ArchivesDTO implements Serializable {
     private static final long serialVersionUID=5L;
     /**
      * 文章id
