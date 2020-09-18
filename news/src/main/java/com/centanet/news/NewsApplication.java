@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @Date: 2020/7/6 10:00
  */
 @SpringBootApplication
-public class NewsApplication {
+public class    NewsApplication {
     public static void main(String[] args) {
         SpringApplication.run(NewsApplication.class,args);
     }

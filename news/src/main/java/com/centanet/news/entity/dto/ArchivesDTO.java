@@ -81,4 +81,9 @@ public class    ArchivesDTO implements Serializable {
      * 城市
      */
     private String city;
+
+    /**
+     * 更新时间
+     */
+    private Integer senddate;
 }
