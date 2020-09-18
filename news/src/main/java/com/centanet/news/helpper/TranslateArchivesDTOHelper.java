@@ -20,14 +20,21 @@ public class TranslateArchivesDTOHelper {
      * label转换成labelList
      */
     public static List<LabelListDTO> translateLabel(String label) {
-        String[] labels = label.split(",;");
+        String[] labels = label.split(";");
         List<LabelListDTO> labelListDTOList = new ArrayList<>();
-        for (String title: labels) {
+        for (String la: labels) {
             LabelListDTO labelListDTO = new LabelListDTO();
+            String title = la.split(",")[0];
             labelListDTO.setTitle(title);
-            labelListDTO.setUrl("");
+            if (la.split(",").length>1) {
+                String u = la.split(",")[1];
+                labelListDTO.setUrl(u);
+            }else {
+                labelListDTO.setUrl("");
+            }
             labelListDTOList.add(labelListDTO);
         }
+
         return labelListDTOList;
     }
     /**
@@ -88,6 +95,8 @@ public class TranslateArchivesDTOHelper {
         toViewArchivesDTO.setPubDate1(archivesDTO.getPubDate().toString());
 
         toViewArchivesDTO.setPublishDate2(archivesDTO.getPubDate().toString());
+
+        toViewArchivesDTO.setSenddate(archivesDTO.getSenddate().toString());
 
     }
 }

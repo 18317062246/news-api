@@ -110,6 +110,11 @@ public class ToViewArchivesDTO {
      */
     @JsonProperty("fieldname")
     private String fieldname;
+    /**
+     * 更新时间
+     */
+    @JsonProperty(value = "senddate")
+    private String senddate;
 
 
 }

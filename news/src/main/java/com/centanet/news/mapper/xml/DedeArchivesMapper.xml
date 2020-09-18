@@ -4,7 +4,7 @@
     <!--缓存 采用先进先出的方式，每120S刷新一次，最多存储256个引用，缓存只读 -->
     <cache eviction="FIFO" flushInterval="120000" size="256" readOnly="true"/>
     <select id="listArchivesByCondition" parameterType="com.centanet.news.entity.vo.ArchivesVO" resultType="com.centanet.news.entity.dto.ArchivesDTO">
-        select a.id,a.title,a.source,a.writer,a.pubdate ,a.description,a.litpic,
+        select a.id,a.title,a.source,a.writer,a.pubdate ,a.senddate ,a.description,a.litpic,
         a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent,b.city
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
