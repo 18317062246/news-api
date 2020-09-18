@@ -8,8 +8,8 @@
         a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent,b.city
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
-        left JOIN dede_newsrelated d on d.newsid = a.id
         left join dede_addonarticle c on c.aid = a.id
+        LEFT JOIN (SELECT * FROM dede_newsrelated GROUP BY newsid) d ON d.newsid = a.id
         where a.upper = #{upper}
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
             and (b.city = #{cityen} or b.city = 'dss')
@@ -18,20 +18,21 @@
             and b.city = #{cityen}
         </if>
 
-
-
         <if test="platform == 'wechat'">
             and c.body is not null
         </if>
-        <if test="typeid !=null">
-            and b.id = #{typeid}
-        </if>
+
 
         <if test = "oid != null">
             and d.oid = #{oid}
         </if>
         <if test = "otype != null">
             and d.otype = #{otype}
+        </if>
+
+
+        <if test="typeid !=null">
+            and b.id = #{typeid}
         </if>
 
         <if test="houseagent != null">
@@ -82,23 +83,23 @@
     <!-- 对应接口https://news.centanet.com /api /getnewslist 查询总条数-->
 
     <select id="countArchivesByCondition" parameterType="com.centanet.news.entity.vo.ArchivesVO" resultType="Integer">
-    select count(1)
-    from dede_archives a
-    INNER JOIN dede_arctype b on b.id = a.typeid
-    left join dede_addonarticle c on c.aid = a.id
-    where a.upper = #{upper}
-    <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
-       and (b.city = #{cityen} or b.city = 'dss')
-    </if>
-    <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
-        and b.city = #{cityen}
-    </if>
-    <if test="platform == 'wechat'">
-        and c.body is not null
-    </if>
-    <if test="typeid !=null">
-        and a.typeid = #{typeid}
-    </if>
+        select count(1)
+        from dede_archives a
+        INNER JOIN dede_arctype b on b.id = a.typeid
+        left join dede_addonarticle c on c.aid = a.id
+        where a.upper = #{upper}
+        <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
+           and (b.city = #{cityen} or b.city = 'dss')
+        </if>
+        <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
+            and b.city = #{cityen}
+        </if>
+        <if test="platform == 'wechat'">
+            and c.body is not null
+        </if>
+        <if test="typeid !=null">
+            and a.typeid = #{typeid}
+        </if>
 
         <if test="houseagent != null">
             and b.houseagent = 'cgj'

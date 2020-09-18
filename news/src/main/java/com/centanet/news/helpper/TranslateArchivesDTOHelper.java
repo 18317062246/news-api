@@ -78,12 +78,16 @@ public class TranslateArchivesDTOHelper {
         toViewArchivesDTO.setTypeDir(archivesDTO.getTypedir());
 
         /*
+         *fieldname手动转
+         */
+        toViewArchivesDTO.setFieldname("https://news.centanet.com/"+TranslateArchivesDTOHelper.translateFilename(archivesDTO.getCity(),archivesDTO.getId()));
+
+        /*
          * PublishDate手动转
          */
         toViewArchivesDTO.setPubDate1(archivesDTO.getPubDate().toString());
 
         toViewArchivesDTO.setPublishDate2(archivesDTO.getPubDate().toString());
-
 
     }
 }

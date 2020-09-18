@@ -105,5 +105,11 @@ public class ToViewArchivesDTO {
      */
     @JsonProperty(value = "pubdate")
     private String publishDate2;
+    /**
+     *加域名的完整地址
+     */
+    @JsonProperty("fieldname")
+    private String fieldname;
+
 
 }
