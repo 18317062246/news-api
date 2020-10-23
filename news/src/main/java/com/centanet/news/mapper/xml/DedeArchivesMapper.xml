@@ -9,7 +9,7 @@
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
         left join dede_addonarticle c on c.aid = a.id
-        LEFT JOIN (SELECT * FROM dede_newsrelated GROUP BY newsid) d ON d.newsid = a.id
+        LEFT JOIN dede_newsrelated d ON d.newsid = a.id
         where a.upper = #{upper}
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
             and (b.city = #{cityen} or b.city = 'dss')
@@ -63,13 +63,13 @@
         <if test="description != null &amp;&amp; title != null">
             and (a.title like concat('%',#{title},'%') or a.description like concat('%',#{description},'%'))
         </if>
-
+        GROUP BY a.id
         order by
         case #{order}
-            when 1 then a.senddate
-            when 2 then a.click
-            when 3 then a.sortrank
-            else a.pubdate
+        when 1 then a.senddate
+        when 2 then a.click
+        when 3 then a.sortrank
+        else a.pubdate
         end
         <if test="isdesc == 1">
             asc
@@ -89,7 +89,7 @@
         left join dede_addonarticle c on c.aid = a.id
         where a.upper = #{upper}
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
-           and (b.city = #{cityen} or b.city = 'dss')
+            and (b.city = #{cityen} or b.city = 'dss')
         </if>
         <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
             and b.city = #{cityen}
@@ -124,12 +124,12 @@
             and (a.title like concat('%',#{title},'%') or a.description like concat('%',#{description},'%'))
         </if>
 
-    <if test="source != null">
-        and a.source like concat('%',#{source},'%')
-    </if>
-    <if test="writer != null">
-        and a.writer like concat('%',#{writer},'%')
-    </if>
+        <if test="source != null">
+            and a.source like concat('%',#{source},'%')
+        </if>
+        <if test="writer != null">
+            and a.writer like concat('%',#{writer},'%')
+        </if>
     </select>
 
 
