@@ -29,4 +29,7 @@ public class NewsContentDTO {
     private String houseAgent;
     private String flag;
     private List<DedeNewsRelated> newsRelated;
+    private String ShareTitle;
+    private Integer Upper;
+    private Integer senddate;
 }

@@ -21,6 +21,8 @@ public class ToViewNewsContentDTO {
     private String title;
     @JsonProperty("PublishDate")
     private String pubDate;
+    @JsonProperty("SenddateTime")
+    private String senddate;
     @JsonProperty("Sources")
     private String source;
     @JsonProperty("Write")
@@ -41,7 +43,10 @@ public class ToViewNewsContentDTO {
     private String flag;
     @JsonProperty("NewsRelated")
     private List<DedeNewsRelated> newsRelated;
-
+    @JsonProperty("ShareTitle")
+    private String ShareTitle;
+    @JsonProperty("Upper")
+    private Integer Upper;
 
 
 

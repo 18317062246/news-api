@@ -4,7 +4,7 @@
     <!--缓存 采用先进先出的方式，每120S刷新一次，最多存储256个引用，缓存只读 -->
     <cache eviction="FIFO" flushInterval="120000" size="256" readOnly="true"/>
     <select id="listArchivesByCondition" parameterType="com.centanet.news.entity.vo.ArchivesVO" resultType="com.centanet.news.entity.dto.ArchivesDTO">
-        select a.id,a.title,a.source,a.writer,a.pubdate ,a.senddate ,a.description,a.litpic,
+        select a.id,a.title,a.source,a.writer,a.pubdate ,a.senddate,a.ShareTitle ,a.description,a.litpic,
         a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent,b.city
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
@@ -20,8 +20,8 @@
 
         <if test="platform == 'wechat'">
             and c.body is not null
+            and c.body != ''
         </if>
-
 
         <if test = "oid != null">
             and d.oid = #{oid}
@@ -96,6 +96,7 @@
         </if>
         <if test="platform == 'wechat'">
             and c.body is not null
+            and c.body != ''
         </if>
         <if test="typeid !=null">
             and a.typeid = #{typeid}
@@ -139,6 +140,7 @@
         <id column="id" property="id"/>
         <result column="title" property="title"/>
         <result column="pubdate" property="pubdate"/>
+        <result column="senddate" property="senddate"/>
         <result column="body" property="body"/>
         <result column="redirecturl" property="redirecturl"/>
         <result column="source" property="source"/>
@@ -149,6 +151,8 @@
         <result column="litpic" property="litpic"/>
         <result column="houseAgent" property="houseAgent"/>
         <result column="flag" property="flag"/>
+        <result column="ShareTitle" property="ShareTitle"/>
+        <result column="Upper" property="Upper"/>
         <collection property="newsRelated" ofType="com.centanet.news.entity.DedeNewsRelated">
             <id column="did" property="id"/>
             <result column="newsid" property="newsId"/>
@@ -156,10 +160,11 @@
             <result column="otype" property="oType"/>
             <result column="dpubDate" property="pubDate"/>
         </collection>
+
     </resultMap>
     <select id="getNewsContentById" parameterType="Integer" resultMap="NewsContentDTOMap">
         select
-        a.id,a.title,a.pubdate,c.body,c.redirecturl,a.source,a.writer,a.description,b.typename,a.typeid,a.litpic,b.houseAgent,a.flag,
+        a.id,a.title,a.pubdate,a.senddate,c.body,c.redirecturl,a.ShareTitle,a.upper,a.source,a.writer,a.description,b.typename,a.typeid,a.litpic,b.houseAgent,a.flag,
         d.id as 'did',d.newsid,d.oid,d.otype,d.pubdate as 'dpubDate'
         from dede_archives a
         INNER JOIN dede_addonarticle c on a.id = c.aid

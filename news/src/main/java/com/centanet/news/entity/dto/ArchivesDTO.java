@@ -86,4 +86,12 @@ public class    ArchivesDTO implements Serializable {
      * 更新时间
      */
     private Integer senddate;
+
+    /**
+     * 分享小标题
+     * 2021.2.2新增字段
+     */
+    private String ShareTitle;
+
+    private Integer Upper;
 }

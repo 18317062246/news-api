@@ -83,5 +83,9 @@ public class DedeArchives implements Serializable {
     @TableField("Upper")
     private Integer upper;
 
+    @ApiModelProperty(value = "分享小标题")
+    @TableField("ShareTitle")
+    private String ShareTitle;
+
 
 }

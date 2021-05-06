@@ -95,7 +95,9 @@ public class TranslateArchivesDTOHelper {
         toViewArchivesDTO.setPubDate1(archivesDTO.getPubDate().toString());
 
         toViewArchivesDTO.setPublishDate2(archivesDTO.getPubDate().toString());
-
+        /*
+         * senddate手动转
+         */
         toViewArchivesDTO.setSenddate(archivesDTO.getSenddate().toString());
 
     }

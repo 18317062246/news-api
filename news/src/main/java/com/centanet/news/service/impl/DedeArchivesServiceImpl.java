@@ -120,7 +120,6 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // limit参与查询
         List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
 
-
         /*
          * 漫天过海，进行转换
          */
@@ -157,6 +156,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         BeanUtils.copyProperties(newsContentDTO.get(0),toViewNewsContentDTO);
         toViewNewsContentDTO.setTypeid2(Integer.valueOf(newsContentDTO.get(0).getTypeid()));
         toViewNewsContentDTO.setPubDate(newsContentDTO.get(0).getPubdate().toString());
+        toViewNewsContentDTO.setSenddate(newsContentDTO.get(0).getSenddate().toString());
 
 
         time = System.currentTimeMillis() - time;
