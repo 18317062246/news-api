@@ -108,6 +108,16 @@
                <sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
            </properties>
        </profile>
+
+       <profile>
+           <id>dev</id>
+           <activation>
+               <activeByDefault>true</activeByDefault>
+           </activation>
+           <properties>
+               <profileActive>dev</profileActive>
+           </properties>
+       </profile>
    </profiles>
 
 </project>

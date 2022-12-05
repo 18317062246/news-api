@@ -24,8 +24,13 @@ public class ArcTypeDTO {
     private String location;
     @JsonProperty("TopId")
     private Integer topId;
+    @JsonProperty("Iconurl")
+    private String iconurl;
+    @JsonProperty("Color")
+    private String color;
     @JsonProperty("ChildList")
     private List<ArcTypeDTO> childList;
+
 
 
 }

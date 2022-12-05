@@ -3,10 +3,10 @@ package com.centanet.news.helpper;
 import com.centanet.news.entity.dto.ArchivesDTO;
 import com.centanet.news.entity.dto.LabelListDTO;
 import com.centanet.news.entity.dto.ToViewArchivesDTO;
-import org.springframework.beans.BeanUtils;
-
+import com.centanet.news.entity.vo.ArchivesVO;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.beans.BeanUtils;
 
 /**
  * @Author: wbdengtt
@@ -14,24 +14,30 @@ import java.util.List;
  * 作用是为了转化 ArchivesDTO为ToViewArchivesDTO
  */
 public class TranslateArchivesDTOHelper {
-    private TranslateArchivesDTOHelper() {}
+    private TranslateArchivesDTOHelper() {
+    }
 
     /**
      * label转换成labelList
      */
     public static List<LabelListDTO> translateLabel(String label) {
         String[] labels = label.split(";");
-        List<LabelListDTO> labelListDTOList = new ArrayList<>();
-        for (String la: labels) {
+        List<LabelListDTO> labelListDTOList = new ArrayList();
+        String[] var3 = labels;
+        int var4 = labels.length;
+
+        for(int var5 = 0; var5 < var4; ++var5) {
+            String la = var3[var5];
             LabelListDTO labelListDTO = new LabelListDTO();
             String title = la.split(",")[0];
             labelListDTO.setTitle(title);
-            if (la.split(",").length>1) {
+            if (la.split(",").length > 1) {
                 String u = la.split(",")[1];
                 labelListDTO.setUrl(u);
-            }else {
+            } else {
                 labelListDTO.setUrl("");
             }
+
             labelListDTOList.add(labelListDTO);
         }
 
@@ -40,26 +46,48 @@ public class TranslateArchivesDTOHelper {
     /**
      * filename 地址拼接
      */
-    public static String translateFilename(String city,Integer aid) {
+    public static String translateFilename(String city, Integer aid) {
         return city + "/detail/" + aid + ".html";
     }
+    public static String urlname;
+    public static void translate(ArchivesDTO archivesDTO, ArchivesVO archivesVO, ToViewArchivesDTO toViewArchivesDTO) {
+        BeanUtils.copyProperties(archivesDTO, toViewArchivesDTO);
 
-    public static void translate(ArchivesDTO archivesDTO, ToViewArchivesDTO toViewArchivesDTO) {
-        BeanUtils.copyProperties(archivesDTO,toViewArchivesDTO);
         /*
-         * filename这个属性需要手动转换
+         * filedname&filename这个属性需要手动转换
+         * 2021-07-20  添加判断，当东三省+哈尔滨 时  把filename的dss转为当前城市
          */
-        toViewArchivesDTO.setFilename(TranslateArchivesDTOHelper.translateFilename(archivesDTO.getCity(),archivesDTO.getId()));
+        if (archivesVO.getPlatform() != null && "wechat".equals(archivesVO.getPlatform())){
+            urlname = "https://news.centanet.com/m/";
+        }
+
+        if (archivesVO.getPlatform() != null && !"wechat".equals(archivesVO.getPlatform())){
+            urlname = "https://news.centanet.com/";
+        }
+
+        toViewArchivesDTO.setFilename(translateFilename(archivesVO.getCityen(), archivesDTO.getId()));
+        toViewArchivesDTO.setFieldname(urlname + translateFilename(archivesVO.getCityen(), archivesDTO.getId()));
+//        if("dss".equals(archivesDTO.getCity())){
+//            toViewArchivesDTO.setFilename(translateFilename(archivesVO.getCityen(), archivesDTO.getId()));
+//            toViewArchivesDTO.setFieldname(urlname + translateFilename(archivesVO.getCityen(), archivesDTO.getId()));
+//        }
+//
+//        if (!"dss".equals(archivesDTO.getCity())){
+//            toViewArchivesDTO.setFilename(translateFilename(archivesDTO.getCity(),archivesDTO.getId()));
+//            toViewArchivesDTO.setFieldname(urlname + translateFilename(archivesDTO.getCity(), archivesDTO.getId()));
+//        }
+
+
+
         /*
          * labelList也需要手动转换
          */
         if (archivesDTO.getLabel() != null && !"".equals(archivesDTO.getLabel())) {
-
-            toViewArchivesDTO.setLabelList(TranslateArchivesDTOHelper.translateLabel(archivesDTO.getLabel()));
+            toViewArchivesDTO.setLabelList(translateLabel(archivesDTO.getLabel()));
         }
         // 如果为空也要给个对象
         if (archivesDTO.getLabel() == null || "".equals(archivesDTO.getLabel())) {
-            List<LabelListDTO> labelListDTOList = new ArrayList<>();
+            List<LabelListDTO> labelListDTOList = new ArrayList();
             toViewArchivesDTO.setLabelList(labelListDTOList);
         }
 
@@ -71,7 +99,7 @@ public class TranslateArchivesDTOHelper {
         /*
          * litPic也要手动转
          */
-        if (archivesDTO.getLitpic()!=null) {
+        if (archivesDTO.getLitpic() != null) {
             toViewArchivesDTO.setLitPic(archivesDTO.getLitpic());
         }
         /*
@@ -85,17 +113,14 @@ public class TranslateArchivesDTOHelper {
         toViewArchivesDTO.setTypeDir(archivesDTO.getTypedir());
 
         /*
-         *fieldname手动转
-         */
-        toViewArchivesDTO.setFieldname("https://news.centanet.com/"+TranslateArchivesDTOHelper.translateFilename(archivesDTO.getCity(),archivesDTO.getId()));
-
-        /*
          * PublishDate手动转
          */
         toViewArchivesDTO.setPubDate1(archivesDTO.getPubDate().toString());
 
         toViewArchivesDTO.setPublishDate2(archivesDTO.getPubDate().toString());
-
+        /*
+         * senddate手动转
+         */
         toViewArchivesDTO.setSenddate(archivesDTO.getSenddate().toString());
 
     }

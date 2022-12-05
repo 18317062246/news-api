@@ -5,6 +5,9 @@ import com.centanet.common.Result;
 import com.centanet.news.entity.vo.ViewHistoryVO;
 import com.centanet.news.helpper.NewsVerifyHelper;
 import com.centanet.news.service.IDedeViewHistoryService;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +24,7 @@ import javax.servlet.http.HttpServletRequest;
 @RestController
 @RequestMapping("/api")
 @CrossOrigin
-public class DedeViewHistoryController {
+public class DedeViewhistoryController {
 
     @Autowired
     IDedeViewHistoryService dedeViewHistoryService;
@@ -33,6 +36,7 @@ public class DedeViewHistoryController {
      */
     @GetMapping("NewsAddToVisit")
     @ResponseBody
+    @ApiOperation(value = "记录文章点击量",notes = "记录文章点击量")
     public Result addNewsVisit(HttpServletRequest request, ViewHistoryVO viewHistoryVO) {
 
         String isError = NewsVerifyHelper.myPretreatment(request,viewHistoryVO);

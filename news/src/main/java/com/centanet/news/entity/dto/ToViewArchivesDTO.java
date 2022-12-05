@@ -8,6 +8,8 @@ import java.util.List;
 /**
  * @Author: wbdengtt
  * @Date: 2020/7/8 8:42
+ * https://news.centanet.com/api/getnewslist
+ * 文章列表接口返回字段
  */
 @Data
 public class ToViewArchivesDTO {
@@ -115,6 +117,11 @@ public class ToViewArchivesDTO {
      */
     @JsonProperty(value = "senddate")
     private String senddate;
+    /**
+     * 分享小标题
+     */
+    @JsonProperty("ShareTitle")
+    private String ShareTitle;
 
 
 }

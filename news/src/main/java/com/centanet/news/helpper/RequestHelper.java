@@ -63,7 +63,7 @@ public class RequestHelper {
      */
     public static String verifyCityOrPlatform(String city, String platform){
         StringBuilder sb = new StringBuilder();
-        if (city == null||city=="") {
+        if (city == null||city.equals("")) {
             sb.append("参数错误1：请在请求头或者参数中填充城市“cityEn”参数");
         }
         if (platform ==null ) {

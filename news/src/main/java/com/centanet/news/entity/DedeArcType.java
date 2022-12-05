@@ -56,5 +56,11 @@ public class DedeArcType implements Serializable {
     @ApiModelProperty(value = "栏目位置，默认为空，取出左边和右侧栏 右侧设为right，百科设为baike")
     private String location;
 
+    @ApiModelProperty(value = "icon地址")
+    private String iconurl;
+
+    @ApiModelProperty(value = "图标色值")
+    private String color;
+
 
 }

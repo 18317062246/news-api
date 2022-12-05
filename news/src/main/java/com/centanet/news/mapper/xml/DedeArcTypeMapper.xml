@@ -8,54 +8,85 @@
         <result property="url" column="url"/>
         <result property="location" column="location"/>
         <result property="topId" column="topid"/>
+        <result property="iconurl" column="iconurl"/>
+        <result property="color" column="color"/>
         <collection property="childList" ofType="com.centanet.news.entity.dto.ArcTypeDTO">
             <id property="id" column="bid"/>
             <result property="columnsName" column="bcolumnsName"/>
             <result property="url" column="burl"/>
             <result property="location" column="blocation"/>
             <result property="topId" column="btopid"/>
+            <result property="iconurl" column="biconurl"/>
+            <result property="color" column="bcolor"/>
             <collection property="childList" ofType="com.centanet.news.entity.dto.ArcTypeDTO">
                 <id property="id" column="cid"/>
                 <result property="columnsName" column="ccolumnsName"/>
                 <result property="url" column="curl"/>
                 <result property="location" column="clocation"/>
                 <result property="topId" column="ctopid"/>
+                <result property="iconurl" column="ciconurl"/>
+                <result property="color" column="ccolor"/>
             </collection>
         </collection>
     </resultMap>
 
     <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultMap="ArcTypeDTOMap">
-        select a.id,a.typename as 'columnsName',a.typedir as 'url',a.location,a.topid ,
-        b.id as 'bid',b.typename as 'bcolumnsName',b.typedir as 'burl',b.location as 'blocation',
-        b.topid as 'btopid',
-        c.id as 'cid',c.typename as 'ccolumnsName',c.typedir as 'curl',c.location as 'clocation',c.topid as 'ctopid'
-        from
+        SELECT
+             a.id
+            ,a.typename AS 'columnsName'
+            ,a.typedir  AS 'url'
+            ,a.location
+            ,a.topid
+            ,a.iconurl
+            ,a.color
+            ,b.id       AS 'bid'
+            ,b.typename AS 'bcolumnsName'
+            ,b.typedir  AS 'burl'
+            ,b.location AS 'blocation'
+            ,b.topid    AS 'btopid'
+            ,b.iconurl  AS 'biconurl'
+            ,b.color    AS 'bcolor'
+            ,c.id       AS 'cid'
+            ,c.typename AS 'ccolumnsName'
+            ,c.typedir  AS 'curl'
+            ,c.location AS 'clocation'
+            ,c.topid    AS 'ctopid'
+            ,c.iconurl  AS 'ciconurl'
+            ,c.color    AS 'ccolor'
+        FROM
         dede_arctype a
-        left join dede_arctype b on b.topid = a.id
-        LEFT JOIN dede_arctype c on c.topid = b.id
-        where
+        LEFT JOIN dede_arctype b ON b.topid = a.id
+        LEFT JOIN dede_arctype c ON c.topid = b.id
+        WHERE
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
-            (a.city = #{cityen} or a.city = 'dss')
+            (a.city = #{cityen} OR a.city = 'dss')
         </if>
         <if test="cityen != 'dl' and cityen !='cc' and cityen !='hrb' and cityen!='sy'">
             a.city = #{cityen}
         </if>
         <if test="id !=null">
-            and a.topid = #{id}
+            AND a.topid = #{id}
         </if>
         <if test="agent != null">
-            and a.houseAgent = 'cgj'
+            AND a.houseAgent = 'cgj'
         </if>
         <if test="agent != null">
-            and a.houseAgent is null
+            AND a.houseAgent IS NULL
         </if>
         <if test="location ==null or location ==''">
-            and (a.location = 'right' or a.location is null)
+            AND (a.location = 'right' OR a.location IS NULL)
         </if>
         <if test="location !=null and location !=''">
-            and a.location = #{location}
+            AND a.location = #{location}
         </if>
-        order by a.location asc, a.sortrank desc
+        <choose>
+            <when test="(cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy') and location == 'baike'">
+                ORDER BY a.location ASC, c.sortrank DESC
+            </when>
+            <otherwise>
+                ORDER BY a.location ASC, a.sortrank DESC
+            </otherwise>
+        </choose>
     </select>
 
 </mapper>

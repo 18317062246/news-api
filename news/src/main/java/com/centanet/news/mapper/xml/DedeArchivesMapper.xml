@@ -4,12 +4,14 @@
     <!--缓存 采用先进先出的方式，每120S刷新一次，最多存储256个引用，缓存只读 -->
     <cache eviction="FIFO" flushInterval="120000" size="256" readOnly="true"/>
     <select id="listArchivesByCondition" parameterType="com.centanet.news.entity.vo.ArchivesVO" resultType="com.centanet.news.entity.dto.ArchivesDTO">
-        select a.id,a.title,a.source,a.writer,a.pubdate ,a.senddate ,a.description,a.litpic,
+        select a.id,a.title,a.source,a.writer,a.pubdate ,a.senddate,a.ShareTitle ,a.description,a.litpic,
         a.click,a.label,a.typeid,b.typename,b.typedir,b.houseAgent,b.city
         from dede_archives a
         INNER JOIN dede_arctype b on b.id = a.typeid
         left join dede_addonarticle c on c.aid = a.id
+        <if test="oid != null or otype != null">
         LEFT JOIN dede_newsrelated d ON d.newsid = a.id
+        </if>
         where a.upper = #{upper}
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
             and (b.city = #{cityen} or b.city = 'dss')
@@ -18,10 +20,10 @@
             and b.city = #{cityen}
         </if>
 
-        <if test="platform == 'wechat'">
+        <if test="platform == 'wechat' and banner == null">
             and c.body is not null
+            and c.body != ''
         </if>
-
 
         <if test = "oid != null">
             and d.oid = #{oid}
@@ -57,12 +59,26 @@
         <if test="writer != null">
             and a.writer like concat('%',#{writer},'%')
         </if>
+        <if test="pubdate != null">
+            and (a.pubdate <![CDATA[ <= ]]> #{pubdate}
+                OR a.pubdate IS NULL
+                OR a.pubdate = ''
+            )
+        </if>
         <if test="description != null &amp;&amp; title == null">
             and a.description like concat('%',#{description},'%')
         </if>
         <if test="description != null &amp;&amp; title != null">
             and (a.title like concat('%',#{title},'%') or a.description like concat('%',#{description},'%'))
         </if>
+        <if test="banner == 'sz'">
+            and b.id IN('1007','1021')
+        </if>
+        <!-- 深圳新需求：取三个栏目前4条数据
+        <if test="cityen =='sz' and pagesize == 4">
+            and b.id IN('1007','1021')
+        </if>
+        -->
         GROUP BY a.id
         order by
         case #{order}
@@ -96,9 +112,10 @@
         </if>
         <if test="platform == 'wechat'">
             and c.body is not null
+            and c.body != ''
         </if>
         <if test="typeid !=null">
-            and a.typeid = #{typeid}
+                and a.typeid = #{typeid}
         </if>
 
         <if test="houseagent != null">
@@ -139,6 +156,7 @@
         <id column="id" property="id"/>
         <result column="title" property="title"/>
         <result column="pubdate" property="pubdate"/>
+        <result column="senddate" property="senddate"/>
         <result column="body" property="body"/>
         <result column="redirecturl" property="redirecturl"/>
         <result column="source" property="source"/>
@@ -149,6 +167,8 @@
         <result column="litpic" property="litpic"/>
         <result column="houseAgent" property="houseAgent"/>
         <result column="flag" property="flag"/>
+        <result column="ShareTitle" property="ShareTitle"/>
+        <result column="Upper" property="Upper"/>
         <collection property="newsRelated" ofType="com.centanet.news.entity.DedeNewsRelated">
             <id column="did" property="id"/>
             <result column="newsid" property="newsId"/>
@@ -156,10 +176,11 @@
             <result column="otype" property="oType"/>
             <result column="dpubDate" property="pubDate"/>
         </collection>
+
     </resultMap>
     <select id="getNewsContentById" parameterType="Integer" resultMap="NewsContentDTOMap">
         select
-        a.id,a.title,a.pubdate,c.body,c.redirecturl,a.source,a.writer,a.description,b.typename,a.typeid,a.litpic,b.houseAgent,a.flag,
+        a.id,a.title,a.pubdate,a.senddate,c.body,c.redirecturl,a.ShareTitle,a.upper,a.source,a.writer,a.description,b.typename,a.typeid,a.litpic,b.houseAgent,a.flag,
         d.id as 'did',d.newsid,d.oid,d.otype,d.pubdate as 'dpubDate'
         from dede_archives a
         INNER JOIN dede_addonarticle c on a.id = c.aid

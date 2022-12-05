@@ -63,7 +63,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         /*
          * 获取文章列表 接口二
          * 设置分页参数
-         * 默认page=1，pagesize=15，order=0,isdesc=1 upper默认值是1
+         * 默认page=1，pagesize=15，order=0,isdesc=0 upper默认值是1
          */
         if (archivesVO.getPage() == null) {
             archivesVO.setPage(1);
@@ -120,14 +120,13 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // limit参与查询
         List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
 
-
         /*
          * 漫天过海，进行转换
          */
 
         for (ArchivesDTO archivesDTO : list) {
             ToViewArchivesDTO toViewArchivesDTO = new ToViewArchivesDTO();
-            TranslateArchivesDTOHelper.translate(archivesDTO, toViewArchivesDTO);
+            TranslateArchivesDTOHelper.translate(archivesDTO, archivesVO, toViewArchivesDTO);
             // 这个typedir不取数据库的字段，也是拼接的
             toViewArchivesDTO.setTypeDir(toViewArchivesDTO.getFilename());
             toViewArchivesDTOList.add(toViewArchivesDTO);
@@ -136,6 +135,95 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         return Result.ok().data(NEWS_LIST,toViewArchivesDTOList)
                 .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis).machineName(MachineHelper.getMachineName());
     }
+
+    /************************************************ 测试接口，过会需要删除 BEGIN ************************************************/
+    @Override
+    public Result listArchivesByConditionTest(ArchivesVO archivesVO) {
+        // 计算耗时
+        long timeMillis = System.currentTimeMillis();
+
+        try {
+            FillVoHelper.changeVoSpaceToNull(archivesVO);
+        } catch (IllegalAccessException e) {
+            log.error("DedeArchivesServiceImpl里listArchivesByCondition()方法将archivesVO空格转化为null出错",e);
+        }
+
+        /*
+         * 获取文章列表 接口二
+         * 设置分页参数
+         * 默认page=1，pagesize=15，order=0,isdesc=0 upper默认值是1
+         */
+        if (archivesVO.getPage() == null) {
+            archivesVO.setPage(1);
+        }
+        if (archivesVO.getPagesize() == null) {
+            archivesVO.setPagesize(15);
+        }
+        if (archivesVO.getOrder() == null) {
+            archivesVO.setOrder(0);
+        }
+        if (archivesVO.getIsdesc() == null) {
+            archivesVO.setIsdesc(0);
+        }
+        if (archivesVO.getUpper() == null) {
+            archivesVO.setUpper(1);
+        }
+
+        List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
+        // 先查询数量再分页
+        // 总条数
+        int total = this.baseMapper.countArchivesByCondition(archivesVO);
+        if (total ==0) {
+            return Result.ok().msg("无数据").data(NEWS_LIST,null)
+                    .data(PAGE_TOTAL,0).machineName(MachineHelper.getMachineName()).elapsed(System.currentTimeMillis()-timeMillis);
+        }
+        int pageSize = archivesVO.getPagesize();
+        // 总页数
+        int pageTotal = 0;
+        if (total%pageSize !=0) {
+            pageTotal = (total/pageSize) + 1;
+        }
+        if (total%pageSize ==0) {
+            pageTotal = (total/pageSize);
+        }
+        /*
+         * 查询的page从0开始  limit a,b
+         * a= (page-1)*size
+         * b= size
+         */
+        if (archivesVO.getPage()<1) {
+            archivesVO.setPage(1);
+        }
+        // 当要查询的页数大于总页数的时候。返回无数据 (其实唔觉得我之前的做法可能更好。因为确实是有数据的，只是页数操过了)
+        if (archivesVO.getPage()>pageTotal) {
+            return Result.ok().msg("无数据").machineName(MachineHelper.getMachineName()).data(NEWS_LIST,null)
+                    .total(0).data(PAGE_TOTAL,0).elapsed(System.currentTimeMillis()-timeMillis);
+        }
+
+        /*
+         * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
+         */
+        archivesVO.setPage((archivesVO.getPage()-1)*pageSize);
+
+        // limit参与查询
+        List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
+
+        /*
+         * 漫天过海，进行转换
+         */
+
+        for (ArchivesDTO archivesDTO : list) {
+            ToViewArchivesDTO toViewArchivesDTO = new ToViewArchivesDTO();
+            TranslateArchivesDTOHelper.translate(archivesDTO, archivesVO, toViewArchivesDTO);
+            // 这个typedir不取数据库的字段，也是拼接的
+            toViewArchivesDTO.setTypeDir(toViewArchivesDTO.getFilename());
+            toViewArchivesDTOList.add(toViewArchivesDTO);
+        }
+        timeMillis = System.currentTimeMillis() - timeMillis;
+        return Result.ok().data(NEWS_LIST,toViewArchivesDTOList)
+                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis).machineName(MachineHelper.getMachineName());
+    }
+    /************************************************ 测试接口，过会需要删除 END ************************************************/
 
     @Override
     public ListResult getNewsContentById(Integer id) {
@@ -157,6 +245,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         BeanUtils.copyProperties(newsContentDTO.get(0),toViewNewsContentDTO);
         toViewNewsContentDTO.setTypeid2(Integer.valueOf(newsContentDTO.get(0).getTypeid()));
         toViewNewsContentDTO.setPubDate(newsContentDTO.get(0).getPubdate().toString());
+        toViewNewsContentDTO.setSenddate(newsContentDTO.get(0).getSenddate().toString());
 
 
         time = System.currentTimeMillis() - time;

@@ -7,10 +7,10 @@ import java.io.Serializable;
 /**
  * @Author: wbdengtt
  * @Date: 2020/7/7 14:10
- * 为接口 https://news.centanet.com /api /getnewslist 服务
+ * 为接口 https://news.centanet.com/api/getnewslist 服务
  */
 @Data
-public class    ArchivesDTO implements Serializable {
+public class ArchivesDTO implements Serializable {
     private static final long serialVersionUID=5L;
     /**
      * 文章id
@@ -86,4 +86,15 @@ public class    ArchivesDTO implements Serializable {
      * 更新时间
      */
     private Integer senddate;
+
+    /**
+     * 分享小标题
+     * 2021.2.2新增字段
+     */
+    private String ShareTitle;
+
+    /**
+     * 上下架
+     */
+    private Integer Upper;
 }

@@ -93,4 +93,22 @@ public class ArchivesVO {
      * 用于根据房源查询文章
      */
     private String otype;
+
+    /**
+     * 发布时间
+     * 用于根据发布时间查询文章
+     */
+    private Integer pubdate;
+
+    /**
+     * 轮播图
+     * 深圳需求：读取自【楼市头条】、【新房入市】两个栏目最近更新的4条内容进行轮播，按照最近4条更新的时间倒序排列，优先显示最新更新的资讯；
+     * 单独给深圳加个参数，用于调节轮播获取的栏目数据
+     */
+    private String banner;
+
+    /**
+     * 测试参数
+     */
+    private String testparam;
 }

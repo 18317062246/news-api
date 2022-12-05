@@ -9,6 +9,8 @@ import java.util.List;
 /**
  * @Author: wbdengtt
  * @Date: 2020/7/8 17:26
+ * 对应接口 https://news.centanet.com/api/getnewscontent
+ * 获取文章详情接口
  */
 @Data
 public class ToViewNewsContentDTO {
@@ -21,6 +23,8 @@ public class ToViewNewsContentDTO {
     private String title;
     @JsonProperty("PublishDate")
     private String pubDate;
+    @JsonProperty("SenddateTime")
+    private String senddate;
     @JsonProperty("Sources")
     private String source;
     @JsonProperty("Write")
@@ -41,7 +45,10 @@ public class ToViewNewsContentDTO {
     private String flag;
     @JsonProperty("NewsRelated")
     private List<DedeNewsRelated> newsRelated;
-
+    @JsonProperty("ShareTitle")
+    private String ShareTitle;
+    @JsonProperty("Upper")
+    private Integer Upper;
 
 
 

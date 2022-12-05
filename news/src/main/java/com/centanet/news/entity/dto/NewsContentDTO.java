@@ -9,6 +9,7 @@ import java.util.List;
  * 对应接口 https://news.centanet.com/api/getnewscontent
  * @Author: wbdengtt
  * @Date: 2020/7/8 10:54
+ * 获取文章详情接口
  */
 @Data
 public class NewsContentDTO {
@@ -29,4 +30,7 @@ public class NewsContentDTO {
     private String houseAgent;
     private String flag;
     private List<DedeNewsRelated> newsRelated;
+    private String ShareTitle;
+    private Integer Upper;
+    private Integer senddate;
 }

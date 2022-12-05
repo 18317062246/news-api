@@ -4,11 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArchives;
-import com.centanet.news.entity.vo.ArchivesVO;
-import com.centanet.news.entity.vo.NewsRelatedVO;
-import com.centanet.news.entity.vo.SendRequestVO;
-import com.centanet.news.entity.vo.WechatUpdateVO;
-
+import com.centanet.news.entity.vo.*;
 
 
 /**
@@ -26,6 +22,8 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
      * @return 返回统一格式的结果
      */
     Result listArchivesByCondition(ArchivesVO archivesVO);
+
+    Result listArchivesByConditionTest(ArchivesVO archivesVO);
 
     /**
      * 根据id查询文章内容 对应接口https://news.centanet.com/api/getnewscontent

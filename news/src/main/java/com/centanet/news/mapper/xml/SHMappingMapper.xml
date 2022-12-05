@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.centanet.news.mapper.SHMappingMapper">
+    <!--缓存 采用先进先出的方式，每120S刷新一次，最多存储256个引用，缓存只读 -->
+    <cache eviction="FIFO" flushInterval="120000" size="256" readOnly="true"/>
+
+    <resultMap id="SHMappingMap" type="com.centanet.news.entity.dto.SHMappingDTO">
+        <id column="id" property="id"/>
+        <result column="archivesid" property="archivesid"/>
+        <result column="nid" property="nid"/>
+        <result column="url" property="url"/>
+        <result column="createdate" property="createdate"/>
+    </resultMap>
+    <select id="listSHMappingByCondition" parameterType="Integer" resultMap="SHMappingMap">
+        select archivesid,url
+        from sh_mapping
+        where archivesid = #{id}
+    </select>
+</mapper>
