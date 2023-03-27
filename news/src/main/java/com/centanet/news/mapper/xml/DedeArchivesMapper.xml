@@ -60,10 +60,7 @@
             and a.writer like concat('%',#{writer},'%')
         </if>
         <if test="pubdate != null">
-            and (a.pubdate <![CDATA[ <= ]]> #{pubdate}
-                OR a.pubdate IS NULL
-                OR a.pubdate = ''
-            )
+            and a.pubdate &lt;= #{pubdate}
         </if>
         <if test="description != null &amp;&amp; title == null">
             and a.description like concat('%',#{description},'%')
