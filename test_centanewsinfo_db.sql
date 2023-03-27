@@ -4,8 +4,8 @@
  Source Server         : 资讯测试库
  Source Server Type    : MySQL
  Source Server Version : 50528
- Source Host           : 10.4.18.101:3306
- Source Schema         : test_centanewsinfo_db
+ Source Host           : 10.69.20.50:3307
+ Source Schema         : centanewsinfo_db
 
  Target Server Type    : MySQL
  Target Server Version : 50528
