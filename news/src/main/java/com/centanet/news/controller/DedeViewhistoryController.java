@@ -3,6 +3,7 @@ package com.centanet.news.controller;
 
 import com.centanet.common.Result;
 import com.centanet.news.entity.vo.ViewHistoryVO;
+import com.centanet.news.helpper.LoggerHelper;
 import com.centanet.news.helpper.NewsVerifyHelper;
 import com.centanet.news.service.IDedeViewHistoryService;
 import io.swagger.annotations.ApiImplicitParam;
@@ -38,6 +39,7 @@ public class DedeViewhistoryController {
     @ResponseBody
     @ApiOperation(value = "记录文章点击量",notes = "记录文章点击量")
     public Result addNewsVisit(HttpServletRequest request, ViewHistoryVO viewHistoryVO) {
+        LoggerHelper.logInfo(request);
 
         String isError = NewsVerifyHelper.myPretreatment(request,viewHistoryVO);
         if (isError != null) {

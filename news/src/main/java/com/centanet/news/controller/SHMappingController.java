@@ -1,4 +1,7 @@
 package com.centanet.news.controller;
+
+import io.swagger.annotations.Api;
+
 /**
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.vo.SHMappingVO;

@@ -5,7 +5,7 @@ package com.centanet.news.helpper;
  * @Date: 2021/08/05
  */
 public class PlatformSupportHelper {
-    private static final String WAP ="wap";
+    private static final String WAP = "wap";
     private static final String WECHAT = "wechat";
     private static final String IOS = "ios";
     private static final String PC = "pc";
@@ -13,7 +13,7 @@ public class PlatformSupportHelper {
 
     private PlatformSupportHelper() {}
 
-    public static boolean isPlatformSupport(String platform){
+    public static boolean isPlatformSupport(String platform) {
         platform = platform.toLowerCase();
         return WAP.equals(platform)
                 || WECHAT.equals(platform)

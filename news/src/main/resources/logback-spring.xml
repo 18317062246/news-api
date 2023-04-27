@@ -1,64 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
     <!--设置上下文名称-->
-    <contextname>logback-news</contextname>
+    <!--<contextname>logback-news</contextname>-->
     <!-- 引入默认设置 -->
-    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <!--<include resource="org/springframework/boot/logging/logback/defaults.xml"/>-->
     <!-- 控制台输出设置 -->
     <!-- 彩色日志格式，magenta：洋红，boldMagenta：粗红，yan：青色，·⊱══> -->
-    <property name="CONSOLE_LOG_PATTERN" value="%boldMagenta([%d{yyyy-MM-dd HH:mm:ss.SSS}]) %cyan([%X{requestId}]) %boldMagenta(%-5level) %blue(%logger{15}) %red([%thread]) %magenta(·⊱══>) %cyan(%msg%n)"/>
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
-            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
-            <charset>utf8</charset>
-        </encoder>
-    </appender>
-    <!-- 日志文件的存储地址，由application.yml中的logging.path配置，根路径默认同项目路径 -->
-    <property name="LOG_HOME" value="${LOG_PATH:-.}" />
-    <!-- 按天输出日志设置 -->
-    <appender name="DAY_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <!-- 日志文件输出的文件名 -->
-            <FileNamePattern>${LOG_HOME}/ls-backend.%d{yyyy-MM-dd}.log</FileNamePattern>
-            <!-- 日志文件保留天数 -->
-            <MaxHistory>30</MaxHistory>
-        </rollingPolicy>
-        <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <level>INFO</level>             <!-- 设置拦截的对象为INFO级别日志 -->
-            <onMatch>ACCEPT</onMatch>       <!-- 当遇到了INFO级别时，启用该段配置 -->
-            <onMismatch>DENY</onMismatch>   <!-- 没有遇到INFO级别日志时，屏蔽该段配置 -->
-        </filter>
-        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
-            <!-- 格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
-        </encoder>
-        <!-- 日志文件最大的大小 -->
-        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
-            <MaxFileSize>10MB</MaxFileSize>
-        </triggeringPolicy>
-    </appender>
-    <!-- 按天输出ERROR级别日志设置 -->
-    <appender name="DAY_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <!-- 日志文件输出的文件名 -->
-            <FileNamePattern>${LOG_HOME}/ls-backend-error.%d{yyyy-MM-dd}.log</FileNamePattern>
-            <!-- 日志文件保留天数 -->
-            <MaxHistory>30</MaxHistory>
-        </rollingPolicy>
-        <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <level>ERROR</level>            <!-- 设置拦截的对象为ERROR级别日志 -->
-            <onMatch>ACCEPT</onMatch>       <!-- 当遇到了ERROR级别时，启用该段配置 -->
-            <onMismatch>DENY</onMismatch>   <!-- 没有遇到ERROR级别日志时，屏蔽该段配置 -->
-        </filter>
-        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
-            <!-- 格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
-        </encoder>
-        <!-- 日志文件最大的大小 -->
-        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
-            <MaxFileSize>10MB</MaxFileSize>
-        </triggeringPolicy>
-    </appender>
+<!--    <property name="CONSOLE_LOG_PATTERN" value="%boldMagenta([%d{yyyy-MM-dd HH:mm:ss.SSS}]) %cyan([%X{requestId}]) %boldMagenta(%-5level) %blue(%logger{15}) %red([%thread]) %magenta(·⊱══>) %cyan(%msg%n)"/>-->
+    <!--<property name="CONSOLE_LOG_PATTERN" value="%date{yyyy-MM-dd HH:mm:ss} | %highlight(%-5level) | %boldYellow(%thread) | %boldGreen(%logger) | %msg | %L%n"/>-->
+    <property name="CONSOLE_LOG_PATTERN"
+              value="%date{yyyy-MM-dd HH:mm:ss} | %highlight(%-5level) | %boldYellow(%thread) | %boldGreen(%logger) | %msg | %L%n"/>
+    <property name="CONSOLE_LOG_CHARSET" value="utf-8"/>
+    <property name="FILE_LOG_PATTERN" value="%d{-yyyy-MM-dd HH:mm:ss.SSS} %5p -  --- [%t] %-40.40logger{39} : %m%n{%wEx}"/>
+    <property name="FILE_LOG_CHARSET" value="utf-8"/>
 
     <!-- 日志输出级别，OFF level > FATAL > ERROR > WARN > INFO > DEBUG > ALL level -->
     <logger name="com.apache.ibatis" level="INFO"/>
@@ -68,8 +22,95 @@
     <logger name="org.springframework" level="WARN"/>
     <logger name="com.baomidou.mybatisplus" level="WARN"/>
 
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+            <charset>${CONSOLE_LOG_CHARSET}</charset>
+        </encoder>
+    </appender>
+    <!-- 日志文件的存储地址，由application.yml中的logging.path配置，根路径默认同项目路径 -->
+    <!--<property name="LOG_HOME" value="${LOG_PATH:-.}" />-->
+    <!-- 按天输出日志设置 -->
+    <!-- 格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
+    <!--<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>-->
+    <appender name="DAY_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <encoder>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+            <charset>${FILE_LOG_CHARSET}</charset>
+        </encoder>
+        <file>logs/info/news-info.log</file>
+        <!--<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            &lt;!&ndash; 日志文件输出的文件名 &ndash;&gt;
+&lt;!&ndash;            <FileNamePattern>${LOG_HOME}/ls-backend.%d{yyyy-MM-dd}.log</FileNamePattern>&ndash;&gt;
+            <FileNamePattern>logs/news-info.%d{yyyy-MM-dd}.log.gz</FileNamePattern>
+            &lt;!&ndash; 日志文件保留天数 &ndash;&gt;
+            <MaxHistory>30</MaxHistory>
+        </rollingPolicy>-->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>logs/info/news-info.log.%d{yyyy-MM-dd}.%i.gz</fileNamePattern>
+            <cleanHistoryOnStart>false</cleanHistoryOnStart>
+            <maxFileSize>10MB</maxFileSize>
+            <totalSizeCap>300MB</totalSizeCap>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>INFO</level>             <!-- 设置拦截的对象为INFO级别日志 -->
+            <onMatch>ACCEPT</onMatch>       <!-- 当遇到了INFO级别时，启用该段配置 -->
+            <onMismatch>DENY</onMismatch>   <!-- 没有遇到INFO级别日志时，屏蔽该段配置 -->
+        </filter>
+        <!--<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">-->
+
+        <!-- 日志文件最大的大小 -->
+        <!--<triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <MaxFileSize>10MB</MaxFileSize>
+        </triggeringPolicy>-->
+    </appender>
+    <!-- 按天输出ERROR级别日志设置 -->
+    <appender name="DAY_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <encoder>
+            <!-- 格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
+            <!--            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>-->
+            <!--<pattern>[%-5level] %d{yyyy-MM-dd HH:mm:ss} %c %M %L [%thread] %m %n</pattern>
+            <charset>utf-8</charset>-->
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+            <charset>${FILE_LOG_CHARSET}</charset>
+        </encoder>
+        <file>logs/error/news-error.log</file>
+        <!--<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            &lt;!&ndash; 日志文件输出的文件名 &ndash;&gt;
+&lt;!&ndash;            <FileNamePattern>${LOG_HOME}/ls-backend-error.%d{yyyy-MM-dd}.log</FileNamePattern>&ndash;&gt;
+            <FileNamePattern>logs/news-error.%d{yyyy-MM-dd}.log.gz</FileNamePattern>
+            &lt;!&ndash; 日志文件保留天数 &ndash;&gt;
+            <MaxHistory>30</MaxHistory>
+        </rollingPolicy>-->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>logs/error/news-error.log.%d{yyyy-MM-dd}.%i.gz</fileNamePattern>
+            <cleanHistoryOnStart>false</cleanHistoryOnStart>
+            <maxFileSize>10MB</maxFileSize>
+            <totalSizeCap>300MB</totalSizeCap>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <!-- 设置拦截的对象为ERROR级别日志 -->
+        <!-- 当遇到了ERROR级别时，启用该段配置 -->
+        <!-- 没有遇到ERROR级别日志时，屏蔽该段配置 -->
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <!--<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">-->
+
+        <!-- 日志文件最大的大小 -->
+        <!--<triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <MaxFileSize>10MB</MaxFileSize>
+        </triggeringPolicy>-->
+    </appender>
+
+
+
     <!-- 开发环境：打印控制台和输出到文件 -->
-    <springProfile name="dev"><!-- 由application.yml中的spring.profiles.active配置 -->
+    <!-- 由application.yml中的spring.profiles.active配置 -->
+    <springProfile name="dev">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="DAY_FILE"/>
@@ -77,7 +118,8 @@
         </root>
     </springProfile>
     <!-- 测试环境：打印控制台和输出到文件 -->
-    <springProfile name="test"><!-- 由application.yml中的spring.profiles.active配置 -->
+    <!-- 由application.yml中的spring.profiles.active配置 -->
+    <springProfile name="test">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="DAY_FILE"/>
@@ -85,8 +127,9 @@
         </root>
     </springProfile>
     <!-- 生产环境：打印控制台和输出到文件 -->
-    <springProfile name="pro"><!-- 由application.yml中的spring.profiles.active配置 -->
-        <root level="WARN">
+    <!-- 由application.yml中的spring.profiles.active配置 -->
+    <springProfile name="prod">
+        <root level="INFO">
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="DAY_FILE"/>
             <appender-ref ref="DAY_ERROR_FILE"/>

@@ -3,6 +3,7 @@ package com.centanet.news.controller;
 
 import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.vo.ArcTypeVO;
+import com.centanet.news.helpper.LoggerHelper;
 import com.centanet.news.helpper.NewsVerifyHelper;
 import com.centanet.news.service.IDedeArcTypeService;
 import io.swagger.annotations.ApiOperation;
@@ -37,6 +38,7 @@ public class DedeArctypeController {
     @GetMapping("/api/getcolumnlist")
     @ApiOperation(value = "获取栏目列表",notes = "获取栏目列表")
     public ListResult getColumnList(HttpServletRequest request, ArcTypeVO arcTypeVO) {
+        LoggerHelper.logInfo(request);
         String isError = NewsVerifyHelper.myPretreatment(request,arcTypeVO);
         if (isError != null) {
             return ListResult.error().msg(isError);

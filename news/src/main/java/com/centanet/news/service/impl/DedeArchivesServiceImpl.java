@@ -2,17 +2,16 @@ package com.centanet.news.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
+import com.centanet.news.constant.SpecialTopicEnum;
 import com.centanet.news.entity.DedeAddonArticle;
 import com.centanet.news.entity.DedeArcType;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.dto.*;
-import com.centanet.news.entity.vo.ArchivesVO;
-import com.centanet.news.entity.vo.NewsRelatedVO;
-import com.centanet.news.entity.vo.SendRequestVO;
-import com.centanet.news.entity.vo.WechatUpdateVO;
+import com.centanet.news.entity.vo.*;
 import com.centanet.news.helpper.FillVoHelper;
 import com.centanet.news.helpper.MachineHelper;
 import com.centanet.news.helpper.TranslateArchivesDTOHelper;
@@ -21,25 +20,33 @@ import com.centanet.news.mapper.DedeArchivesMapper;
 import com.centanet.news.service.IDedeAddonArticleService;
 import com.centanet.news.service.IDedeArcTypeService;
 import com.centanet.news.service.IDedeArchivesService;
+import com.centanet.news.service.IDedeNewsRelatedService;
+import com.google.gson.Gson;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.jsoup.nodes.Document;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static com.centanet.news.constant.SpecialTopicEnum.TOPICLIST;
 
 /**
  * <p>
- *  服务实现类
+ * 服务实现类
  * </p>
  *
  * @author 邓天天
  * @since 2020-07-06
  */
 @Service
-@Transactional(rollbackFor=Exception.class)
+@Transactional(rollbackFor = Exception.class)
+@Slf4j
 public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, DedeArchives> implements IDedeArchivesService {
     private static final String PAGE_TOTAL = "PageTotal";
     private static final String NEWS_LIST = "NewsList";
@@ -49,6 +56,9 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
     @Autowired
     IDedeAddonArticleService dedeAddonArticleService;
 
+    @Autowired
+    IDedeNewsRelatedService dedeNewsRelatedService;
+
     @Override
     public Result listArchivesByCondition(ArchivesVO archivesVO) {
         // 计算耗时
@@ -57,7 +67,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         try {
             FillVoHelper.changeVoSpaceToNull(archivesVO);
         } catch (IllegalAccessException e) {
-            log.error("DedeArchivesServiceImpl里listArchivesByCondition()方法将archivesVO空格转化为null出错",e);
+            log.error("DedeArchivesServiceImpl里listArchivesByCondition()方法将archivesVO空格转化为null出错", e);
         }
 
         /*
@@ -80,42 +90,102 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         if (archivesVO.getUpper() == null) {
             archivesVO.setUpper(1);
         }
+        // 如果查询的是专题则返回专题
+        if (Objects.nonNull(archivesVO.getOtype())&&archivesVO.getOtype().equals(SpecialTopicEnum.CGJZT.getValue())) {
 
+            Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city", archivesVO.getCityen())
+                    .eq("houseagent", "cgjzt").eq("typename", "C管家专题");
+
+            DedeArcType dedeArcTypeTemp = dedeArcTypeService.getBaseMapper().selectOne(queryArcTypeWrapper);
+            if (dedeArcTypeTemp == null) {
+                return Result.ok()
+                        .msg("无数据")
+                        .data(TOPICLIST.getValue(), null)
+                        .data(PAGE_TOTAL, 0)
+                        .machineName(MachineHelper.getMachineName())
+                        .elapsed(System.currentTimeMillis() - timeMillis);
+            }
+
+            String writer = archivesVO.getWriter();
+            if (StringUtils.isEmpty(writer)) {
+                return Result.error().msg("工号不可为空!!");
+            }
+            List<DedeArchives> dedeArchives = this.list(new QueryWrapper<DedeArchives>()
+                    .eq("writer", writer)
+                    .eq("Upper", 1)
+                    .eq("typeid", dedeArcTypeTemp.getId())
+                    .orderByDesc("id")
+                    .last("limit " + (archivesVO.getPage()-1)*archivesVO.getPagesize() + "," + archivesVO.getPagesize()));
+            if (CollectionUtils.isEmpty(dedeArchives)) {
+                return Result.ok()
+                        .msg("无数据")
+                        .data(TOPICLIST.getValue(), null)
+                        .data(PAGE_TOTAL, 0)
+                        .machineName(MachineHelper.getMachineName())
+                        .elapsed(System.currentTimeMillis() - timeMillis);
+            } else {
+                List<Integer> archivesIds = dedeArchives.stream()
+                        .map(DedeArchives::getId)
+                        .filter(Objects::nonNull)
+                        .collect(Collectors.toList());
+                List<DedeAddonArticle> addonArticles = dedeAddonArticleService.list(new QueryWrapper<DedeAddonArticle>()
+                        .in("aid", archivesIds)
+                        .orderByDesc("aid"));
+                if (!CollectionUtils.isEmpty(addonArticles)) {
+                    ArrayList<String> list = new ArrayList<>();
+                    addonArticles.forEach(e -> {
+                        String body = e.getBody();
+                        list.add(body);
+                    });
+                    return Result.ok().msg("成功").data(TOPICLIST.getValue(), list)
+                            .total(list.size())
+                            .data(PAGE_TOTAL, Math.ceil(list.size() / archivesVO.getPagesize()))
+                            .data("upper",1)
+                            .machineName(MachineHelper.getMachineName())
+                            .elapsed(System.currentTimeMillis() - timeMillis);
+                }else{
+                    return Result.ok().msg("无数据");
+                }
+            }
+
+        }
+
+        // 如果查询的是资讯 则返回资讯
         List<ToViewArchivesDTO> toViewArchivesDTOList = new ArrayList<>();
         // 先查询数量再分页
         // 总条数
         int total = this.baseMapper.countArchivesByCondition(archivesVO);
-        if (total ==0) {
-            return Result.ok().msg("无数据").data(NEWS_LIST,null)
-                    .data(PAGE_TOTAL,0).machineName(MachineHelper.getMachineName()).elapsed(System.currentTimeMillis()-timeMillis);
+        if (total == 0) {
+            return Result.ok().msg("无数据").data(NEWS_LIST, null)
+                    .data(PAGE_TOTAL, 0).machineName(MachineHelper.getMachineName()).elapsed(System.currentTimeMillis() - timeMillis);
         }
         int pageSize = archivesVO.getPagesize();
         // 总页数
         int pageTotal = 0;
-        if (total%pageSize !=0) {
-            pageTotal = (total/pageSize) + 1;
+        if (total % pageSize != 0) {
+            pageTotal = (total / pageSize) + 1;
         }
-        if (total%pageSize ==0) {
-            pageTotal = (total/pageSize);
+        if (total % pageSize == 0) {
+            pageTotal = (total / pageSize);
         }
         /*
          * 查询的page从0开始  limit a,b
          * a= (page-1)*size
          * b= size
          */
-        if (archivesVO.getPage()<1) {
+        if (archivesVO.getPage() < 1) {
             archivesVO.setPage(1);
         }
         // 当要查询的页数大于总页数的时候。返回无数据 (其实唔觉得我之前的做法可能更好。因为确实是有数据的，只是页数操过了)
-        if (archivesVO.getPage()>pageTotal) {
-            return Result.ok().msg("无数据").machineName(MachineHelper.getMachineName()).data(NEWS_LIST,null)
-                    .total(0).data(PAGE_TOTAL,0).elapsed(System.currentTimeMillis()-timeMillis);
+        if (archivesVO.getPage() > pageTotal) {
+            return Result.ok().msg("无数据").machineName(MachineHelper.getMachineName()).data(NEWS_LIST, null)
+                    .total(0).data(PAGE_TOTAL, 0).elapsed(System.currentTimeMillis() - timeMillis);
         }
 
         /*
          * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
          */
-        archivesVO.setPage((archivesVO.getPage()-1)*pageSize);
+        archivesVO.setPage((archivesVO.getPage() - 1) * pageSize);
 
         // limit参与查询
         List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
@@ -132,8 +202,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
         timeMillis = System.currentTimeMillis() - timeMillis;
-        return Result.ok().data(NEWS_LIST,toViewArchivesDTOList)
-                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis).machineName(MachineHelper.getMachineName());
+        return Result.ok().data(NEWS_LIST, toViewArchivesDTOList)
+                .total(total).data(PAGE_TOTAL, pageTotal).elapsed(timeMillis).machineName(MachineHelper.getMachineName());
     }
 
     /************************************************ 测试接口，过会需要删除 BEGIN ************************************************/
@@ -145,7 +215,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         try {
             FillVoHelper.changeVoSpaceToNull(archivesVO);
         } catch (IllegalAccessException e) {
-            log.error("DedeArchivesServiceImpl里listArchivesByCondition()方法将archivesVO空格转化为null出错",e);
+            log.error("DedeArchivesServiceImpl里listArchivesByCondition()方法将archivesVO空格转化为null出错", e);
         }
 
         /*
@@ -173,37 +243,37 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // 先查询数量再分页
         // 总条数
         int total = this.baseMapper.countArchivesByCondition(archivesVO);
-        if (total ==0) {
-            return Result.ok().msg("无数据").data(NEWS_LIST,null)
-                    .data(PAGE_TOTAL,0).machineName(MachineHelper.getMachineName()).elapsed(System.currentTimeMillis()-timeMillis);
+        if (total == 0) {
+            return Result.ok().msg("无数据").data(NEWS_LIST, null)
+                    .data(PAGE_TOTAL, 0).machineName(MachineHelper.getMachineName()).elapsed(System.currentTimeMillis() - timeMillis);
         }
         int pageSize = archivesVO.getPagesize();
         // 总页数
         int pageTotal = 0;
-        if (total%pageSize !=0) {
-            pageTotal = (total/pageSize) + 1;
+        if (total % pageSize != 0) {
+            pageTotal = (total / pageSize) + 1;
         }
-        if (total%pageSize ==0) {
-            pageTotal = (total/pageSize);
+        if (total % pageSize == 0) {
+            pageTotal = (total / pageSize);
         }
         /*
          * 查询的page从0开始  limit a,b
          * a= (page-1)*size
          * b= size
          */
-        if (archivesVO.getPage()<1) {
+        if (archivesVO.getPage() < 1) {
             archivesVO.setPage(1);
         }
         // 当要查询的页数大于总页数的时候。返回无数据 (其实唔觉得我之前的做法可能更好。因为确实是有数据的，只是页数操过了)
-        if (archivesVO.getPage()>pageTotal) {
-            return Result.ok().msg("无数据").machineName(MachineHelper.getMachineName()).data(NEWS_LIST,null)
-                    .total(0).data(PAGE_TOTAL,0).elapsed(System.currentTimeMillis()-timeMillis);
+        if (archivesVO.getPage() > pageTotal) {
+            return Result.ok().msg("无数据").machineName(MachineHelper.getMachineName()).data(NEWS_LIST, null)
+                    .total(0).data(PAGE_TOTAL, 0).elapsed(System.currentTimeMillis() - timeMillis);
         }
 
         /*
          * 按道理不应该这么操作。但是我不想在sql语句里面计算。就把计算挪到这里
          */
-        archivesVO.setPage((archivesVO.getPage()-1)*pageSize);
+        archivesVO.setPage((archivesVO.getPage() - 1) * pageSize);
 
         // limit参与查询
         List<ArchivesDTO> list = this.baseMapper.listArchivesByCondition(archivesVO);
@@ -220,9 +290,10 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             toViewArchivesDTOList.add(toViewArchivesDTO);
         }
         timeMillis = System.currentTimeMillis() - timeMillis;
-        return Result.ok().data(NEWS_LIST,toViewArchivesDTOList)
-                .total(total).data(PAGE_TOTAL,pageTotal).elapsed(timeMillis).machineName(MachineHelper.getMachineName());
+        return Result.ok().data(NEWS_LIST, toViewArchivesDTOList)
+                .total(total).data(PAGE_TOTAL, pageTotal).elapsed(timeMillis).machineName(MachineHelper.getMachineName());
     }
+
     /************************************************ 测试接口，过会需要删除 END ************************************************/
 
     @Override
@@ -242,7 +313,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
          * 本来可以不需要的，但是因为弄错了文档。多写点冗余的东西
          */
 
-        BeanUtils.copyProperties(newsContentDTO.get(0),toViewNewsContentDTO);
+        BeanUtils.copyProperties(newsContentDTO.get(0), toViewNewsContentDTO);
         toViewNewsContentDTO.setTypeid2(Integer.valueOf(newsContentDTO.get(0).getTypeid()));
         toViewNewsContentDTO.setPubDate(newsContentDTO.get(0).getPubdate().toString());
         toViewNewsContentDTO.setSenddate(newsContentDTO.get(0).getSenddate().toString());
@@ -259,6 +330,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
     /**
      * 将文章状态改为上架状态 对接接口https://news.centanet.com/api/WechatUpdate
+     *
      * @param wechatUpdateVO 封装页面参数
      * @return 返回统一返回格式
      */
@@ -269,11 +341,11 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         DedeArchives dedeArchives = new DedeArchives();
         dedeArchives.setId(wechatUpdateVO.getNewsid());
         // 标题
-        if (wechatUpdateVO.getTitle() !=null) {
+        if (wechatUpdateVO.getTitle() != null) {
             dedeArchives.setTitle(wechatUpdateVO.getTitle());
         }
         // 资讯摘要
-        if (wechatUpdateVO.getDescription() != null){
+        if (wechatUpdateVO.getDescription() != null) {
             dedeArchives.setDescription(wechatUpdateVO.getDescription());
         }
         // 经纪人对应writer字段
@@ -284,7 +356,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // 上架状态
         dedeArchives.setUpper(1);
         //取当前时间的前10位
-        Integer tempTime = Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0,10));
+        Integer tempTime = Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0, 10));
         dedeArchives.setPubDate(tempTime);
         dedeArchives.setSendDate(tempTime);
         boolean arch = this.updateById(dedeArchives);
@@ -292,12 +364,13 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             return Result.error().msg("该资讯id不存在");
         }
         time = System.currentTimeMillis() - time;
-        return Result.ok().msg("更新成功").data("Status",1).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
+        return Result.ok().msg("更新成功").data("Status", 1).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
     }
 
     /**
      * 删除文章（文章下架）
      * 对应接口：https://news.centanet.com/api/WechatDelete
+     *
      * @param id 文章id
      * @return 返回统一返回格式的结果
      */
@@ -312,9 +385,189 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         time = System.currentTimeMillis() - time;
         if (deleted) {
-            return Result.ok().msg("删除成功").data("Status",0).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
+            return Result.ok().msg("删除成功").data("Status", 0).machineName(MachineHelper.getMachineName()).elapsed(time).total(1);
         }
         return Result.error().msg("该文章id不存在，请检查参数").machineName(MachineHelper.getMachineName()).elapsed(time);
+    }
+
+    @Override
+    public Result createOrUpdateSpecialTopic(Map<String, Object> map) {
+        if (map.get("id") == null) {
+            return this.createSpecialTopic(map);
+        } else {
+            return this.updateSpecialTopic(map);
+        }
+    }
+
+    private Result updateSpecialTopic(Map<String, Object> map) {
+
+        Integer aid = (Integer)map.get("id");
+        String writer = (String)map.get("writer");
+        String cityen = (String) map.get("cityen");
+        DedeArcType arcType = dedeArcTypeService.query()
+                .eq("city", cityen)
+                .eq("houseAgent", "cgjzt")
+                .eq( "typename", "C管家专题")
+                .one();
+        if (Objects.isNull(arcType)) {
+            return Result.error().msg("该城市未开通专题!!");
+        }
+        List<DedeArchives> list = this.list(new QueryWrapper<DedeArchives>().eq("writer", writer).eq("typeid",arcType.getId()));
+        // 每个经纪人只能修改自己创建的专题
+        if (!CollectionUtils.isEmpty(list)) {
+            Set<Integer> set = list.stream().map(DedeArchives::getId).collect(Collectors.toSet());
+            if (!set.contains(aid)) {
+                log.error("工号：{}试图修改别人创建的专题");
+                return Result.error().msg("此专题的不存在或者不是您创建的!!");
+            }
+            List<DedeArchives> collect = list.stream().filter(
+                    e -> e.getId().equals(aid)  && e.getUpper().equals(1)).collect(Collectors.toList());
+            DedeArchives dedeArchives = collect.get(0);
+            if (Objects.isNull(dedeArchives)) {
+                return Result.error().msg("此专题已下架!!");
+            }
+            Gson gson = new Gson();
+            String s = gson.toJson(map);
+            boolean b = dedeAddonArticleService.update(new UpdateWrapper<DedeAddonArticle>().eq("aid", aid).set("body", s));
+            return  b?Result.ok().data("topicId",aid):Result.error();
+        }
+        return Result.error().msg("你没有可更新的专题");
+    }
+
+    private Result createSpecialTopic(Map<String, Object> map) {
+        // c管家保存的专题类型
+        // 先更新或插入type表,获取type的id
+        // 查询是否存在，如果存在，则更新。否则插入
+        Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city", map.get("cityen"))
+                .eq("houseAgent", "cgjzt").eq("typename", "C管家专题");
+
+        DedeArcType dedeArcTypeTemp = dedeArcTypeService.getBaseMapper().selectOne(queryArcTypeWrapper);
+        // 如果为空说明没有数据。我需要手动插入
+        if (dedeArcTypeTemp == null) {
+            DedeArcType dedeArcType = new DedeArcType();
+            dedeArcType.setSortRank(51);
+            dedeArcType.setTypename("C管家专题");
+            dedeArcType.setCity((String)map.get("cityen"));
+            dedeArcType.setHouseAgent("cgjzt");
+            dedeArcType.setTopId(0);
+            dedeArcTypeService.save(dedeArcType);
+            dedeArcTypeTemp = dedeArcType;
+        }
+        // type表搞定.最后获取typeid
+        Integer arcTypeId = dedeArcTypeTemp.getId();
+        DedeArchives dedeArchives = new DedeArchives();
+        Integer tempTime = Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0, 10));
+        dedeArchives.setTypeId(arcTypeId)
+                .setWriter((String)map.get("writer"))
+                .setSortRank(0)
+                .setFlag("content")
+                .setClick(0)
+                .setTitle("中原找房助手业务专家专题")
+                .setSource("cmanager")
+                .setLitPic("")
+                .setPubDate(tempTime)
+                .setSendDate(tempTime)
+                .setKeywords("")
+                .setDescription("")
+                .setLabel("")
+                .setUpper(1)
+                .setShareTitle("");
+        boolean save = this.save(dedeArchives);
+        if (save) {
+            Integer topicId = dedeArchives.getId();
+            DedeAddonArticle addonArticle = new DedeAddonArticle();
+            Gson gson = new Gson();
+            map.put("id", String.valueOf(topicId));
+            String s = gson.toJson(map);
+            addonArticle.setBody(s);
+            addonArticle.setAid(topicId);
+            boolean b = dedeAddonArticleService.save(addonArticle);
+            return b?Result.ok().data("topicId",topicId):Result.error();
+        } else {
+            return Result.error();
+        }
+    }
+
+    @Override
+    public Result deleteTopic(String writer, String id, String cityen) {
+        DedeArcType arcType = dedeArcTypeService.query()
+                .eq("city", cityen)
+                .eq("houseAgent", "cgjzt")
+                .eq( "typename", "C管家专题")
+                .one();
+        if (Objects.isNull(arcType)) {
+            return Result.error().msg("该城市没有开通专题");
+
+        }
+        List<DedeArchives> list = this.list(new QueryWrapper<DedeArchives>()
+                .eq("writer", writer)
+                .eq("typeid",arcType.getId()));
+        // 每个经纪人只能修改自己创建的专题
+        if (!CollectionUtils.isEmpty(list)) {
+            Set<Integer> set = list.stream().map(DedeArchives::getId).collect(Collectors.toSet());
+            if (!set.contains(Integer.valueOf(id))) {
+                log.error("工号：{} 试图删除别人创建的主题", writer);
+               return Result.error().msg("此专题不存在或者不是您创建的");
+            }
+            List<DedeArchives> list2 = list.stream().filter(e -> e.getId().equals(Integer.valueOf(id)) && e.getUpper().equals(0)).collect(Collectors.toList());
+            if (!CollectionUtils.isEmpty(list2)) {
+                return Result.error().msg("此专题已下架!!");
+            }
+            boolean update = this.update().eq("id", id).set("Upper", 0).update();
+            if (update) {
+                log.info("删除(下架)专题成功");
+                return  Result.ok().data("id",id);
+            }
+        }
+        log.error("删除(下架)专题失败");
+        return Result.error();
+    }
+
+
+    @Override
+    public ListResult getSpecialTopicById(String writer, String id, String cityen) {
+        long l = System.currentTimeMillis();
+        DedeArcType dedeArcType = dedeArcTypeService.query()
+                .eq("city", cityen)
+                .eq("typename", "C管家专题")
+                .eq("houseAgent", "cgjzt")
+                .select("id")
+                .one();
+        if (dedeArcType==null) {
+            return ListResult.error()
+                    .msg("该城市没有专题")
+                    .elapsed(System.currentTimeMillis() - l);
+        }
+        Integer typeId = dedeArcType.getId();
+        List<DedeArchives> list = this.query()
+                .eq("writer", writer)
+                .eq("typeid",typeId)
+                .eq("id",id)
+                .select("id","Upper")
+                .list();
+        if (CollectionUtils.isEmpty(list)) {
+            return ListResult.error()
+                    .msg("此专题不存在!!")
+                    .elapsed(System.currentTimeMillis() - l);
+        }
+        Set<Integer> set = list.stream().map(DedeArchives::getId).filter(Objects::nonNull).collect(Collectors.toSet());
+        if (!set.contains(Integer.valueOf(id))) {
+            return ListResult.error()
+                    .msg("您没有查询此专题的权限")
+                    .elapsed(System.currentTimeMillis() - l);
+        }
+        DedeAddonArticle dedeAddonArticle = dedeAddonArticleService.query().select("body").eq("aid", id).one();
+
+        if (dedeAddonArticle == null) {
+            log.error("出现脏数据 专题详情aid：{}", id);
+            return ListResult.error()
+                    .msg("该专题不存在: id={}"+id)
+                    .elapsed(System.currentTimeMillis() - l);
+
+        }
+        SpecialTopicDetailVo specialTopicDetailVo = new SpecialTopicDetailVo().setBody(dedeAddonArticle.getBody()).setUpper(list.get(0).getUpper());
+        return  ListResult.ok()
+                .result(specialTopicDetailVo);
     }
 
     /**
@@ -322,7 +575,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
      *
      * @param sendRequestVO 参数列表
      * @return 直接返回结果。不用二次处理
-     *
+     * <p>
      * 这里要更新或插入三张表（有先后顺序）：arctype表，archives表，addonarticle表
      */
     @Override
@@ -332,7 +585,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // 默认的封面图片
         String myLitPic = "https://pic.centanet.com/other/news/uploads/170217/211f21f95201442.jpg";
         // 如果文章有封面图片，就设置一个封面图片
-        if (JsoupHelper.getFirstImage(document) != null){
+        if (JsoupHelper.getFirstImage(document) != null) {
             myLitPic = JsoupHelper.getFirstImage(document);
         }
         String text = document.text();
@@ -343,8 +596,8 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         // 手写 先更新或插入type表,获取type的id
         // 查询是否存在，如果存在，则更新。否则插入
-        Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city",sendRequestVO.getCityen())
-                .eq("houseagent","cgj").eq("typename","C管家");
+        Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city", sendRequestVO.getCityen())
+                .eq("houseagent", "cgj").eq("typename", "C管家");
 
         DedeArcType dedeArcTypeTemp = dedeArcTypeService.getBaseMapper().selectOne(queryArcTypeWrapper);
         // 如果为空说明没有数据。我需要手动插入
@@ -366,13 +619,13 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         dedeArchives.setTypeId(typeId);
         dedeArchives.setFlag("content");
         //dedeArchives.setTitle(text);   //完整标题
-        dedeArchives.setTitle(text.substring(0,Math.min(29, text.indexOf(' '))));
+        dedeArchives.setTitle(text.substring(0, Math.min(29, text.indexOf(' '))));
         // 这个HouseAgent才是作者。接口设计的不是很合理 下次这种东西如果开开始就规定好。也不用现在去校验了
-        if (sendRequestVO.getHouseagent()!=null && (!"".equals(sendRequestVO.getHouseagent()))){
+        if (sendRequestVO.getHouseagent() != null && (!"".equals(sendRequestVO.getHouseagent()))) {
             dedeArchives.setWriter(sendRequestVO.getHouseagent());
         }
         // 进行非空判断
-        if (sendRequestVO.getSource()!=null && (!"".equals(sendRequestVO.getSource()))) {
+        if (sendRequestVO.getSource() != null && (!"".equals(sendRequestVO.getSource()))) {
             dedeArchives.setSource(sendRequestVO.getSource());
         }
 
@@ -381,7 +634,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         dedeArchives.setUpper(0);
 
         boolean b = this.save(dedeArchives);
-        if (!b){
+        if (!b) {
             Result.error().msg("插入DedeArchives表失败");
         }
         // 这个就是那个要返回的文章id
@@ -399,17 +652,122 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
         time = System.currentTimeMillis() - time;
         // 接口定义有点奇怪，明明返回的是文章id，但是返回参数叫typeid
-        return Result.ok().data("typeid",archiveId).machineName(MachineHelper.getMachineName()).elapsed(time);
+        return Result.ok().data("typeid", archiveId).machineName(MachineHelper.getMachineName()).elapsed(time);
     }
 
     @Override
-    public Result getnewsrelaterID(NewsRelatedVO newsRelatedVO){
-        long timeMill=System.currentTimeMillis();
-        Integer ListNewsID=this.baseMapper.NewsContentID(newsRelatedVO);
-        if(ListNewsID ==null){
-            return Result.ok().msg("无数据").data("newsid",ListNewsID).total(0).elapsed(0L);
+    @Transactional
+    public Result createOrUpdateSpecialTopic(SpecialTopicVo vo) {
+        if (vo.getId() == null) {
+            return this.createSpecialTopic(vo);
+        } else {
+            return this.updateSpecialTopic(vo);
         }
-        timeMill=System.currentTimeMillis()-timeMill;
-        return Result.ok().data("newsid",ListNewsID).msg("成功").machineName(MachineHelper.getMachineName()).elapsed(timeMill);
+    }
+
+    private Result updateSpecialTopic(SpecialTopicVo vo) {
+        Integer aid = vo.getId();
+        String writer = vo.getWriter();
+        String cityen = vo.getCityen();
+        DedeArcType arcType = dedeArcTypeService.query()
+                .eq("city", cityen)
+                .eq("houseAgent", "cgjzt")
+                .eq( "typename", "C管家专题")
+                .one();
+        if (Objects.isNull(arcType)) {
+            return Result.error().msg("该城市未开通专题!!");
+        }
+        List<DedeArchives> list = this.list(new QueryWrapper<DedeArchives>().eq("writer", writer).eq("typeid",arcType.getId()));
+        // 每个经纪人只能修改自己创建的专题
+        if (!CollectionUtils.isEmpty(list)) {
+            Set<Integer> set = list.stream().map(DedeArchives::getId).collect(Collectors.toSet());
+            if (!set.contains(aid)) {
+                log.error("工号：{}试图修改别人创建的专题");
+                return Result.error().msg("此专题的不存在或者不是您创建的!!");
+            }
+            List<DedeArchives> collect = list.stream().filter(
+                    e -> e.getId().equals(aid)  && e.getUpper().equals(1)).collect(Collectors.toList());
+            DedeArchives dedeArchives = collect.get(0);
+            if (Objects.isNull(dedeArchives)) {
+                return Result.error().msg("此专题已下架!!");
+            }
+            Gson gson = new Gson();
+            String s = gson.toJson(vo);
+            boolean b = dedeAddonArticleService.update(new UpdateWrapper<DedeAddonArticle>().eq("aid", aid).set("body", s));
+            return  b?Result.ok().data("topicId",aid):Result.error();
+        }
+        return Result.error().msg("你没有可更新的专题");
+
+    }
+
+    /**
+     * 创建专题
+     *
+     * @param vo
+     * @return
+     */
+    private Result createSpecialTopic(SpecialTopicVo vo) {
+        // c管家保存的专题类型
+        // 先更新或插入type表,获取type的id
+        // 查询是否存在，如果存在，则更新。否则插入
+        Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city", vo.getCityen())
+                .eq("houseAgent", "cgjzt").eq("typename", "C管家专题");
+
+        DedeArcType dedeArcTypeTemp = dedeArcTypeService.getBaseMapper().selectOne(queryArcTypeWrapper);
+        // 如果为空说明没有数据。我需要手动插入
+        if (dedeArcTypeTemp == null) {
+            DedeArcType dedeArcType = new DedeArcType();
+            dedeArcType.setSortRank(51);
+            dedeArcType.setTypename("C管家专题");
+            dedeArcType.setCity(vo.getCityen());
+            dedeArcType.setHouseAgent("cgjzt");
+            dedeArcType.setTopId(0);
+            dedeArcTypeService.save(dedeArcType);
+            dedeArcTypeTemp = dedeArcType;
+        }
+        // type表搞定.最后获取typeid
+        Integer arcTypeId = dedeArcTypeTemp.getId();
+        DedeArchives dedeArchives = new DedeArchives();
+        Integer tempTime = Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0, 10));
+        dedeArchives.setTypeId(arcTypeId)
+                .setWriter(vo.getWriter())
+                .setSortRank(0)
+                .setFlag("content")
+                .setClick(0)
+                .setTitle("中原找房助手业务专家专题")
+                .setSource("cmanager")
+                .setLitPic("")
+                .setPubDate(tempTime)
+                .setSendDate(tempTime)
+                .setKeywords("")
+                .setDescription("")
+                .setLabel("")
+                .setUpper(1)
+                .setShareTitle("");
+        boolean save = this.save(dedeArchives);
+        if (save) {
+            Integer topicId = dedeArchives.getId();
+            DedeAddonArticle addonArticle = new DedeAddonArticle();
+            Gson gson = new Gson();
+            vo.setId(topicId);
+            String s = gson.toJson(vo);
+            addonArticle.setBody(s);
+            addonArticle.setAid(topicId);
+            boolean b = dedeAddonArticleService.save(addonArticle);
+            return b?Result.ok().data("topicId",topicId):Result.error();
+        } else {
+            return Result.error();
+        }
+    }
+
+    @Override
+    public Result getnewsrelaterID(NewsRelatedVO newsRelatedVO) {
+        long timeMill = System.currentTimeMillis();
+        Integer ListNewsID = this.baseMapper.NewsContentID(newsRelatedVO);
+        if (ListNewsID == null) {
+            return Result.ok().msg("无数据").data("newsid", ListNewsID).total(0).elapsed(0L);
+        }
+        timeMill = System.currentTimeMillis() - timeMill;
+        return Result.ok().data("newsid", ListNewsID).msg("成功").machineName(MachineHelper.getMachineName()).elapsed(timeMill);
     }
 }

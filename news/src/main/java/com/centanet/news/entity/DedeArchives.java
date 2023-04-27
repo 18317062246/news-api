@@ -10,6 +10,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.experimental.Accessors;
 
 /**
  * <p>
@@ -23,6 +24,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = false)
 @ApiModel(value="DedeArchives对象", description="文章相关信息")
 @TableName("dede_archives")
+@Accessors(chain=true)
 public class DedeArchives implements Serializable {
 
     private static final long serialVersionUID=1L;

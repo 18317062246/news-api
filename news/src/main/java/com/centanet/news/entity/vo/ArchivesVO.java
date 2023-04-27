@@ -1,6 +1,7 @@
 package com.centanet.news.entity.vo;
 
 import lombok.Data;
+import lombok.experimental.Accessors;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
@@ -8,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
  * @Date: 2020/7/7 13:40
  */
 @Data
+@Accessors(chain=true)
 public class ArchivesVO {
     /**
      * 平台

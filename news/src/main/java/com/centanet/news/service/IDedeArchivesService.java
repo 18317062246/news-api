@@ -6,6 +6,8 @@ import com.centanet.news.commom.ListResult;
 import com.centanet.news.entity.DedeArchives;
 import com.centanet.news.entity.vo.*;
 
+import java.util.Map;
+
 
 /**
  * <p>
@@ -64,4 +66,12 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
     Result sendRequest(SendRequestVO sendRequestVO);
 
     Result getnewsrelaterID (NewsRelatedVO newsRelatedVO);
+
+    Result createOrUpdateSpecialTopic(SpecialTopicVo vo);
+
+    ListResult getSpecialTopicById( String writer, String id,String cityen);
+
+    Result deleteTopic(String writer, String id, String cityen);
+
+    Result createOrUpdateSpecialTopic(Map<String, Object> map);
 }
