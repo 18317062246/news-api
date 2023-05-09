@@ -22,6 +22,9 @@ import com.centanet.news.service.IDedeArcTypeService;
 import com.centanet.news.service.IDedeArchivesService;
 import com.centanet.news.service.IDedeNewsRelatedService;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.jsoup.nodes.Document;
@@ -110,6 +113,11 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
             if (StringUtils.isEmpty(writer)) {
                 return Result.error().msg("工号不可为空!!");
             }
+            // 查询总记录数
+            int totalCount = this.count(new QueryWrapper<DedeArchives>().eq("writer", writer)
+                    .eq("Upper", 1)
+                    .eq("typeid", dedeArcTypeTemp.getId())
+                    .orderByDesc("id"));
             List<DedeArchives> dedeArchives = this.list(new QueryWrapper<DedeArchives>()
                     .eq("writer", writer)
                     .eq("Upper", 1)
@@ -135,12 +143,14 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
                     ArrayList<String> list = new ArrayList<>();
                     addonArticles.forEach(e -> {
                         String body = e.getBody();
-                        list.add(body);
+                        StringBuilder sb = new StringBuilder(body);
+                        // 前面已过滤 所有的专题都是上架(Upper=1)的 直接设置uppper:1
+                        sb.insert(sb.indexOf("{")+1,"\"upper\":1,");
+                        list.add(sb.toString());
                     });
                     return Result.ok().msg("成功").data(TOPICLIST.getValue(), list)
-                            .total(list.size())
-                            .data(PAGE_TOTAL, Math.ceil(list.size() / archivesVO.getPagesize()))
-                            .data("upper",1)
+                            .total(totalCount)
+                            .data(PAGE_TOTAL, (int)Math.ceil((double)totalCount / archivesVO.getPagesize()))
                             .machineName(MachineHelper.getMachineName())
                             .elapsed(System.currentTimeMillis() - timeMillis);
                 }else{
@@ -565,9 +575,11 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
                     .elapsed(System.currentTimeMillis() - l);
 
         }
-        SpecialTopicDetailVo specialTopicDetailVo = new SpecialTopicDetailVo().setBody(dedeAddonArticle.getBody()).setUpper(list.get(0).getUpper());
+        StringBuilder sb = new StringBuilder(dedeAddonArticle.getBody());
+        sb.insert(sb.indexOf("{") + 1, "\"upper\":" + list.get(0).getUpper()+",");
+        String detail = sb.toString();
         return  ListResult.ok()
-                .result(specialTopicDetailVo);
+                .result(detail);
     }
 
     /**

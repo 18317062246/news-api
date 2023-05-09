@@ -32,32 +32,33 @@
 
     <select id="listArcType" parameterType="com.centanet.news.entity.vo.ArcTypeVO" resultMap="ArcTypeDTOMap">
         SELECT
-             a.id
-            ,a.typename AS 'columnsName'
-            ,a.typedir  AS 'url'
-            ,a.location
-            ,a.topid
-            ,a.iconurl
-            ,a.color
-            ,b.id       AS 'bid'
-            ,b.typename AS 'bcolumnsName'
-            ,b.typedir  AS 'burl'
-            ,b.location AS 'blocation'
-            ,b.topid    AS 'btopid'
-            ,b.iconurl  AS 'biconurl'
-            ,b.color    AS 'bcolor'
-            ,c.id       AS 'cid'
-            ,c.typename AS 'ccolumnsName'
-            ,c.typedir  AS 'curl'
-            ,c.location AS 'clocation'
-            ,c.topid    AS 'ctopid'
-            ,c.iconurl  AS 'ciconurl'
-            ,c.color    AS 'ccolor'
+        a.id
+        ,a.typename AS 'columnsName'
+        ,a.typedir AS 'url'
+        ,a.location
+        ,a.topid
+        ,a.iconurl
+        ,a.color
+        ,b.id AS 'bid'
+        ,b.typename AS 'bcolumnsName'
+        ,b.typedir AS 'burl'
+        ,b.location AS 'blocation'
+        ,b.topid AS 'btopid'
+        ,b.iconurl AS 'biconurl'
+        ,b.color AS 'bcolor'
+        ,c.id AS 'cid'
+        ,c.typename AS 'ccolumnsName'
+        ,c.typedir AS 'curl'
+        ,c.location AS 'clocation'
+        ,c.topid AS 'ctopid'
+        ,c.iconurl AS 'ciconurl'
+        ,c.color AS 'ccolor'
         FROM
         dede_arctype a
         LEFT JOIN dede_arctype b ON b.topid = a.id
         LEFT JOIN dede_arctype c ON c.topid = b.id
         WHERE
+        a.isshow=1 AND
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
             (a.city = #{cityen} OR a.city = 'dss')
         </if>

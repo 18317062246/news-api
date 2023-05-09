@@ -9,9 +9,12 @@ import com.centanet.news.helpper.LoggerHelper;
 import com.centanet.news.helpper.NewsVerifyHelper;
 import com.centanet.news.helpper.RequestHelper;
 import com.centanet.news.service.IDedeArchivesService;
+import com.google.gson.Gson;
 import io.swagger.annotations.*;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.http.converter.json.GsonHttpMessageConverter;
 import org.springframework.util.StopWatch;
 import org.springframework.web.bind.annotation.*;
 

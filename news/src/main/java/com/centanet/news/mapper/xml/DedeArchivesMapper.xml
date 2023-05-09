@@ -12,7 +12,7 @@
         <if test="oid != null or otype != null">
         LEFT JOIN dede_newsrelated d ON d.newsid = a.id
         </if>
-        where a.upper = #{upper}
+        where b.isshow=1 AND a.upper = #{upper}
         <if test="cityen == 'dl' or cityen =='cc' or cityen =='hrb' or cityen=='sy'">
             and (b.city = #{cityen} or b.city = 'dss')
         </if>
