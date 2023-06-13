@@ -644,6 +644,10 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         // 设置图片
         dedeArchives.setLitPic(myLitPic);
         dedeArchives.setUpper(0);
+        //设置创建时间
+        Integer tempTime = Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0, 10));
+        dedeArchives.setPubDate(tempTime);
+        dedeArchives.setSendDate(tempTime);
 
         boolean b = this.save(dedeArchives);
         if (!b) {
