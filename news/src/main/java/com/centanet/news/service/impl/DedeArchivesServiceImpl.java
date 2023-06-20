@@ -608,15 +608,28 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
 
         // 手写 先更新或插入type表,获取type的id
         // 查询是否存在，如果存在，则更新。否则插入
-        Wrapper<DedeArcType> queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city", sendRequestVO.getCityen())
-                .eq("houseagent", "cgj").eq("typename", "C管家");
+        // 之前typename是c管家 现在改成中原找房助手
+        Wrapper<DedeArcType> queryArcTypeWrapper;
+        if (sendRequestVO.getSource().equals("cmanager_bjfx")) {
+            queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city", sendRequestVO.getCityen())
+                    .eq("houseagent", "cgj").eq("typename", "京找房");
+        }else{
+            queryArcTypeWrapper = new QueryWrapper<DedeArcType>().eq("city", sendRequestVO.getCityen())
+                    .eq("houseagent", "cgj").eq("typename", "中原找房助手");
+        }
+
 
         DedeArcType dedeArcTypeTemp = dedeArcTypeService.getBaseMapper().selectOne(queryArcTypeWrapper);
         // 如果为空说明没有数据。我需要手动插入
         if (dedeArcTypeTemp == null) {
             DedeArcType dedeArcType = new DedeArcType();
             dedeArcType.setSortRank(50);
-            dedeArcType.setTypename("C管家");
+            // 之前typename是c管家 现在改成中原找房助手 另外根据source判断是京找房还是中原找房助手
+            if (sendRequestVO.getSource().equals("cmanager_bjfx")){
+                dedeArcType.setTypename("京找房");
+            }else{
+                dedeArcType.setTypename("中原找房助手");
+            }
             dedeArcType.setCity(sendRequestVO.getCityen());
             dedeArcType.setHouseAgent("cgj");
             dedeArcType.setTopId(0);
