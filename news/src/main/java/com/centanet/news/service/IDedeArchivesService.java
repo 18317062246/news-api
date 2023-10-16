@@ -69,9 +69,8 @@ public interface IDedeArchivesService extends IService<DedeArchives> {
 
     Result createOrUpdateSpecialTopic(SpecialTopicVo vo);
 
-    ListResult getSpecialTopicById( String writer, String id,String cityen);
+    ListResult getSpecialTopicById( String writer, String id,String cityen,String type);
 
-    Result deleteTopic(String writer, String id, String cityen);
+    Result deleteTopic(String writer, String id, String cityen, String otype);
 
-    Result createOrUpdateSpecialTopic(Map<String, Object> map);
 }

@@ -2,6 +2,7 @@ package com.centanet.news.controller;
 
 import com.centanet.common.Result;
 import com.centanet.news.commom.ListResult;
+import com.centanet.news.constant.SpecialTopicEnum;
 import com.centanet.news.entity.vo.*;
 import com.centanet.news.handler.NewsException;
 import com.centanet.news.helpper.FillVoHelper;
@@ -23,6 +24,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import static com.centanet.news.constant.SpecialTopicEnum.CGJZT;
+import static com.centanet.news.constant.SpecialTopicEnum.CGJZTHJ;
 
 /**
  * <p>
@@ -133,7 +135,7 @@ public class DedeArchivesController {
             @ApiImplicitParam(name = "platform", value = "平台", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "newsid", value = "文章id 查询专题时表示专题id", paramType = "query", dataType = "Integer"),
             @ApiImplicitParam(name = "writer", value = "工号 用于专题查询", paramType = "query", dataType = "Integer"),
-            @ApiImplicitParam(name = "type", value = "cgjzt 用于表示查询专题无其他用处", paramType = "query", dataType = "Integer")
+            @ApiImplicitParam(name = "type", value = "cgjzt或者cgjzthj 用于表示查询专题或合集", paramType = "query", dataType = "String")
     })
     public ListResult getNewsContent(HttpServletRequest request) {
         LoggerHelper.logInfo(request);
@@ -152,13 +154,14 @@ public class DedeArchivesController {
         }
         String type = allParameterMap.get("type");
         // 如果type=cgjzt 表示查询的是专题
-        if (type!=null&&CGJZT.getValue().equals(type)) {
+        // 如果type=cgjzthj 表示查询的是专题对比单合集
+        if (type != null && (CGJZT.getValue().equals(type)||CGJZTHJ.getValue().equals(type))) {
             String writer = allParameterMap.get("writer");
             String cityen = allParameterMap.get("cityen");
-            if (type == null || writer == null ) {
+            if (type == null || writer == null) {
                 return ListResult.error().msg("必须上传type writer 等参数");
             }
-            ListResult listResult = dedeArchivesService.getSpecialTopicById(writer, id, cityen);
+            ListResult listResult = dedeArchivesService.getSpecialTopicById(writer, id, cityen,type);
             return listResult;
         }
 
@@ -219,6 +222,7 @@ public class DedeArchivesController {
             @ApiImplicitParam(name = "cityen", value = "城市", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "platform", value = "平台", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "writer", value = "工号 --用于删除专题", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "otype", value = "类型 --用于区分删除专题或对比单合集", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "newsid", value = "文章id --删除专题时表示专题id", paramType = "query", dataType = "java.lang.Integer")
     })
     public Result weChatDelete(HttpServletRequest request) {
@@ -236,7 +240,8 @@ public class DedeArchivesController {
         // 有工号表示删除的是专题
         if (StringUtils.isNotEmpty(writer)) {
             String cityen = allParameterMap.get("cityen");
-            Result resultA = dedeArchivesService.deleteTopic(writer, id, cityen);
+            String otype = allParameterMap.get("otype");
+            Result resultA = dedeArchivesService.deleteTopic(writer, id, cityen,otype);
             return resultA;
         }
         if (id != null && !"".equals(id.trim())) {
@@ -306,6 +311,7 @@ public class DedeArchivesController {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(name = "writer", value = "工号", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "id", value = "专题id 可选", paramType = "query", dataType = "int", example = "0"),
+            @ApiImplicitParam(name = "otype", value = "cgjzt或cgjzthj 可选用于区分专题或专题合集", paramType = "query", dataType = "String", example = "cgjzt或cgjzthj"),
             @ApiImplicitParam(name = "specialTopicName", value = "专题名", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "specialTopicType", value = "专题类型", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "topicTemplate.color", value = "专题背景色", paramType = "query", dataType = "String"),
@@ -346,64 +352,15 @@ public class DedeArchivesController {
             stopWatch.stop();
             return Result.error().msg("专题类型!! 不可为空").elapsed(stopWatch.getTotalTimeMillis());
         }
-        TopicTemplate topicTemplate = vo.getTopicTemplate();
-        if (Objects.nonNull(topicTemplate) && (StringUtils.isEmpty(topicTemplate.getColor())
-                || StringUtils.isEmpty(topicTemplate.getIconurl()))) {
-            stopWatch.stop();
-            return Result.error().msg("模板背景色或图片地址!! 不可为空").elapsed(stopWatch.getTotalTimeMillis());
+        if (vo.getOtype() != null && vo.getOtype().equals(SpecialTopicEnum.CGJZT.getValue())){
+            TopicTemplate topicTemplate = vo.getTopicTemplate();
+            if (Objects.nonNull(topicTemplate) && (StringUtils.isEmpty(topicTemplate.getColor())
+                    || StringUtils.isEmpty(topicTemplate.getIconurl()))) {
+                stopWatch.stop();
+                return Result.error().msg("模板背景色或图片地址!! 不可为空").elapsed(stopWatch.getTotalTimeMillis());
+            }
         }
         Result result = dedeArchivesService.createOrUpdateSpecialTopic(vo);
-        stopWatch.stop();
-        return result.elapsed(stopWatch.getTotalTimeMillis());
-
-    }
-
-    /**
-     * 应领导要求 重新修改一版  因为前端没时间测试  先搁置
-     * @param request
-     * @param map
-     * @return
-     */
-//    @PostMapping("createOrUpdateSpecialTopic")
-    @ResponseBody
-    @ApiOperation(value = "创建专题", notes = "注意字段的值要合法")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(name = "writer", value = "工号", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "id", value = "专题id 可选", paramType = "query", dataType = "int", example = "0"),
-            @ApiImplicitParam(name = "specialTopicName", value = "专题名", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "specialTopicType", value = "专题类型", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "topicTemplate.color", value = "专题背景色", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "topicTemplate.iconUrl", value = "专题图片地址", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "houseList[0].houseId", value = "房源id", paramType = "query", dataType = "String"),
-
-    })
-    @ApiResponses(value = {
-            @ApiResponse(code = 200,
-                    message = "成功",
-                    response = Result.class,
-                    examples = @Example(value = @ExampleProperty(value = "100",
-                            mediaType = "Result.topicId")))
-    })
-    public Result createSpecialTopic2(HttpServletRequest request, @RequestBody Map<String,Object> map) {
-        StopWatch stopWatch = new StopWatch();
-        stopWatch.start();
-        LoggerHelper.logInfo(request);
-        Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
-        String isError = RequestHelper.basicVerify(allParameterMap);
-        String cityen = allParameterMap.get("cityen");
-        if (Objects.nonNull(cityen)) {
-            map.put("cityen",cityen);
-        }
-        if (StringUtils.isNotEmpty(isError)) {
-            return Result.error().msg(isError);
-        }
-        String writer = (String)map.get("writer");
-        if (StringUtils.isEmpty(writer)) {
-            stopWatch.stop();
-            return Result.error().msg("工号!! 不可为空").elapsed(stopWatch.getTotalTimeMillis());
-        }
-
-        Result result = dedeArchivesService.createOrUpdateSpecialTopic(map);
         stopWatch.stop();
         return result.elapsed(stopWatch.getTotalTimeMillis());
 

@@ -49,6 +49,8 @@ public class JsoupHelper{
         doc.getElementsByTag("meta").remove();
         //移除标题
         doc.getElementsByTag("h2").remove();
+        doc.getElementsByTag("h1").remove();
+        doc.getElementsByTag("h3").remove();
         // 将visibility 为隐藏的找出来，并且将其设置成visible
         Elements elements = doc.select("[style=\"visibility: hidden;\"]");
         elements.attr("style","visibility: visible;");
