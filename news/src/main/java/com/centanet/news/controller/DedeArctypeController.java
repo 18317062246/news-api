@@ -52,8 +52,9 @@ public class DedeArctypeController {
         // 广州新增一个 楼市小知识 分类 在该分类下上传的文章不显示在中原找房外网，仅供经纪人转发分享至朋友圈或客户
         Map<String, String> allParameterMap = RequestHelper.getAllParameterMap(request);
         String platform = allParameterMap.get("platform");
+        String city = allParameterMap.get("cityen");
         ListResult result = dedeArcTypeService.listArcType(arcTypeVO);
-        if(!platform.equals("wechat")){
+        if(city.equals("gz")&&!platform.equals("wechat")){
             List<ArcTypeDTO> list = (List<ArcTypeDTO>)result.getResult();
             if (CollectionUtils.isNotEmpty(list)) {
                 list = list.stream().filter(e-> !e.getColumnsName().equals("楼市小知识")).collect(Collectors.toList());
