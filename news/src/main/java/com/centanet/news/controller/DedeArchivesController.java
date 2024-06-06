@@ -317,6 +317,9 @@ public class DedeArchivesController {
             @ApiImplicitParam(name = "topicTemplate.color", value = "专题背景色", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "topicTemplate.iconUrl", value = "专题图片地址", paramType = "query", dataType = "String"),
             @ApiImplicitParam(name = "houseList[0].houseId", value = "房源id", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "brokerSay", value = "经纪人说", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "cityen", value = "城市名", paramType = "query", dataType = "String"),
+            @ApiImplicitParam(name = "platform", value = "平台", paramType = "query", dataType = "String"),
 
     })
     @ApiResponses(value = {

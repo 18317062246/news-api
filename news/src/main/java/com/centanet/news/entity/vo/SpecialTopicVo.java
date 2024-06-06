@@ -19,7 +19,7 @@ public class SpecialTopicVo implements Serializable {
     private List<String> houseList;
     private String cityen;
     private String otype;
-
+    private String brokerSay;
 
 
 }

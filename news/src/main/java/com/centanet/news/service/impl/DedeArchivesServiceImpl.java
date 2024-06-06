@@ -769,6 +769,7 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         }
         // type表搞定.最后获取typeid
         Integer arcTypeId = dedeArcTypeTemp.getId();
+        //此处是对archives表做处理
         DedeArchives dedeArchives = new DedeArchives();
         Integer tempTime = Integer.valueOf(String.valueOf(System.currentTimeMillis()).substring(0, 10));
         dedeArchives.setTypeId(arcTypeId)
