@@ -654,7 +654,12 @@ public class DedeArchivesServiceImpl extends ServiceImpl<DedeArchivesMapper, Ded
         dedeAddonArticle.setAid(archiveId);
         dedeAddonArticle.setTypeId(typeId);
 
-        dedeAddonArticle.setBody(documentWithoutScriptAndMeta.toString());
+        //文章主体部分(2026.2.27日注释 因为其会导入一些不是文章主体的内容在页头以及页尾部分 需做正文提取)
+        //dedeAddonArticle.setBody(documentWithoutScriptAndMeta.toString());
+
+        //入库前做一次正文提取:优先微信js_content 避免将页头以及页尾部分存进去
+        dedeAddonArticle.setBody(JsoupHelper.getArticleBodyHtml(documentWithoutScriptAndMeta, sendRequestVO.getUrl()));
+
         boolean b2 = dedeAddonArticleService.save(dedeAddonArticle);
         if (!b2) {
             return Result.error().msg("插入表dede_addonarticle失败");
